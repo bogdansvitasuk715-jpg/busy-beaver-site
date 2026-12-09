@@ -84,8 +84,8 @@
     area: () => say("We're based in Lexington and work in Nicholasville, Georgetown, Versailles, Winchester, Richmond and Paris. Close by but not on the list? Ask us, we'll check your address."),
     price: () => say("Every job is different, so we price it after a quick look. Send a few photos and you'll get a clear price before any work starts. The estimate is free.", "bot", [act("Send photos for a quote", toQuote, true)]),
     offer: () => CONFIG.offer.enabled ? say(`New customers get ${CONFIG.offer.amount.toLowerCase()} their first handyman job.`, "bot", [act("Claim offer", () => { setHelper(false); applyOffer(); goQuote(); }, true)]) : say("Ask about current specials when you request your estimate."),
-    when: () => say("We reply to every request within 1 business day, then offer you the next open time that fits your schedule."),
-    insured: () => say("Yes, Busy Beaver Handyman is insured. We're happy to send proof of coverage before the job."),
+    when: () => say("We reply as soon as we can, usually within a business day, then offer you the next open time that fits your schedule."),
+    insured: () => say("Good question. Please ask us directly by phone or with the quote form, and we'll answer it for your specific job."),
     book: () => { say("On it! Taking you to the quote form."); setTimeout(toQuote, 700); },
     human: () => say(CONFIG.phoneTel ? `Call or text us at ${CONFIG.phoneDisplay}.` : "Our phone line is being set up. For now, the quote form is the fastest way to reach us.", "bot", [act("Open the quote form", toQuote, true)])
   };
@@ -101,7 +101,7 @@
   ];
   const ask = (q, label) => {
     say(label, "me");
-    setTimeout(() => (answers[q] || (() => say("Good question, and I don't want to guess. Send it with the quote form and a real person will answer within 1 business day.", "bot", [act("Open the quote form", toQuote, true)])))(), 350);
+    setTimeout(() => (answers[q] || (() => say("Good question, and I don't want to guess. Send it with the quote form and a real person will answer.", "bot", [act("Open the quote form", toQuote, true)])))(), 350);
   };
   const setHelper = open => {
     helper.hidden = !open; helperBtn.setAttribute("aria-expanded", String(open));
@@ -256,7 +256,7 @@
       const res = await fetch("/thank-you", { method: "POST", body: data });
       if (res.status >= 500) throw new Error(res.status);
       form.reset(); photos = []; render(); offerChip.hidden = true;
-      status.classList.add("ok"); status.textContent = "Got it! We'll reply within 1 business day.";
+      status.classList.add("ok"); status.textContent = "Got it! We'll get back to you soon.";
       // Thank-you page: Google Ads counts a lead when it loads
       location.assign("/thank-you");
     } catch {
