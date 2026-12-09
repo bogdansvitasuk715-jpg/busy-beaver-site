@@ -368,7 +368,7 @@ def area_checker(root):
         {map_svg(root)}
         <div class="map-beaver" aria-hidden="true">
           <span class="bubble">We might be right<br>down the road!</span>
-          <img src="{root}images/brand/mascot.webp" width="613" height="678" alt="" loading="lazy">
+          <img src="{root}images/brand/mascot.webp" width="626" height="693" alt="" loading="lazy">
         </div>
       </div>
     </div>
@@ -693,7 +693,7 @@ def post_cards(root, posts, cta=False):
         </article></li>""")
     if cta and len(posts) % 3:
         items.append(f"""        <li><div class="post post-cta">
-          <img src="{root}images/brand/mascot.webp" width="613" height="678" alt="" loading="lazy">
+          <img src="{root}images/brand/mascot.webp" width="626" height="693" alt="" loading="lazy">
           <h3>Rather not DIY it?</h3>
           <p>Send us a few photos of the job and we'll get back to you with a clear price.</p>
           <a class="btn btn-yellow" href="#quote">Get a Free Estimate</a>
@@ -762,7 +762,7 @@ def build_post(post):
         <article class="prose">
 {post_body(root, post)}
           <div class="callout">
-            <img src="{root}images/brand/mascot.webp" width="613" height="678" alt="">
+            <img src="{root}images/brand/mascot.webp" width="626" height="693" alt="">
             <div>
               <strong>Rather not DIY it?</strong>
               <p>Busy Beaver can take care of it. Send a few photos and get a clear price before any work starts.</p>
@@ -937,7 +937,7 @@ def build_about():
         <p>Repairs, installations and everyday upkeep: drywall and painting, TV mounting, doors and locks, light fixtures, furniture assembly, gutter cleaning and junk removal. See all <a href="services.html">services</a>.</p>
         <!-- OWNER STORY: add the owner's name, a short real story and a real photo here -->
       </div>
-      <img class="about-mascot" src="{root}images/brand/mascot.webp" width="613" height="678" alt="Busy Beaver mascot" loading="lazy">
+      <img class="about-mascot" src="{root}images/brand/mascot.webp" width="626" height="693" alt="Busy Beaver mascot" loading="lazy">
     </div>
   </section>
 
@@ -986,7 +986,7 @@ def build_thank_you():
         </div>
         <p class="ty-offer" data-offer-only>Claimed the new customer deal? It's noted on your request. You'll see $50 off your first job.</p>
       </div>
-      <img class="ty-beaver" src="{root}images/brand/mascot.webp" width="613" height="678" alt="Busy Beaver mascot giving a thumbs up">
+      <img class="ty-beaver" src="{root}images/brand/mascot.webp" width="626" height="693" alt="Busy Beaver mascot giving a thumbs up">
     </div>
   </div>
 
@@ -1174,7 +1174,7 @@ def build_404():
           <li><a href="#quote">Get a free estimate</a></li>
         </ul>
       </div>
-      <img class="ty-beaver" src="{root}images/brand/mascot.webp" width="613" height="678" alt="">
+      <img class="ty-beaver" src="{root}images/brand/mascot.webp" width="626" height="693" alt="">
     </div>
   </div>"""
     render("404.html", "Page Not Found | Busy Beaver Handyman", "This page could not be found.", main, root, noindex=True)
