@@ -191,39 +191,6 @@ def work_gallery(root):
   </section>"""
 
 
-# ---------- hero: looping workbench video behind the headline ----------
-
-HERO_VIDEO = ROOT / "images" / "hero" / "workbench-loop.mp4"
-
-
-def video_hero(root):
-    return f"""<!-- a) Hero: the workbench video plays on a loop behind the headline (still frame with reduced motion) -->
-  <section class="video-hero on-choc" aria-labelledby="hero-title">
-    <video class="hero-video" muted loop playsinline preload="none" poster="{root}images/hero/workbench-poster.jpg"
-           data-src="{root}images/hero/workbench-loop.mp4" aria-hidden="true" tabindex="-1"></video>
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="hero-kicker">{icon("i-pin")}Handyman in Lexington, KY</p>
-        <h1 id="hero-title">Busy fixing <span class="hl">Lexington</span>, one home at a time.</h1>
-        <p class="lede">Repairs, installs and small upgrades for homes in Lexington and nearby Central Kentucky towns. Send us a few photos and get a clear price before we start.</p>
-        <div class="hero-actions">
-          <a class="btn btn-yellow" href="#quote">Get a Free Estimate{icon("i-arrow")}</a>
-          <a class="btn btn-outline" data-tel href="#">{icon("i-phone")}Call Now</a>
-        </div>
-        <ul class="trust-line">
-          <li>{icon("i-check")}Reliable</li>
-          <li>{icon("i-check")}Local</li>
-          <li>{icon("i-check")}Quality Work</li>
-        </ul>
-      </div>
-    </div>
-    <button class="video-toggle" type="button" aria-label="Pause background video" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="ic-play" d="M8 5v14l11-7z"/></svg>
-    </button>
-  </section>"""
-
-
 # ---------- reviews: Thumbtack rating + scrolling review cards ----------
 
 def stars_row(label=True):
@@ -439,8 +406,6 @@ def build_home():
                           '<a class="btn btn-yellow" href="service-areas.html">See all service areas</a>')
     before = before.replace("{{work_gallery}}", work_gallery(root))
     before = before.replace("{{reviews}}", reviews_section(root))
-    if HERO_VIDEO.exists():
-        before = re.sub(r"  <!-- a\) Hero -->.*?\n  </div>\n(?=\n  <!-- b\))", lambda m: "  " + video_hero(root) + "\n", before, count=1, flags=re.S)
     main = before + "\n\n" + quote_block(root) + "\n\n" + after
     render("index.html", "Busy Beaver Handyman | Handyman in Lexington, KY",
            "Busy Beaver Handyman fixes, installs and maintains homes in Lexington, KY and nearby towns: Nicholasville, Georgetown, Versailles, Winchester, Richmond and Paris. Send photos for a free estimate.",

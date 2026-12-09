@@ -119,33 +119,6 @@
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !helper.hidden) setHelper(false); });
 
-  // Video hero (homepage): start the looping clip unless the visitor prefers reduced motion or saves data
-  const heroVideo = document.querySelector(".hero-video");
-  if (heroVideo) {
-    const toggle = document.querySelector(".video-toggle");
-    const calm = matchMedia("(prefers-reduced-motion: reduce)");
-    const saveData = navigator.connection && navigator.connection.saveData;
-    const setPaused = paused => {
-      toggle.classList.toggle("is-paused", paused);
-      toggle.setAttribute("aria-label", paused ? "Play background video" : "Pause background video");
-    };
-    const start = () => {
-      if (calm.matches || saveData) return;
-      if (!heroVideo.src) heroVideo.src = heroVideo.dataset.src;
-      heroVideo.play().then(() => { toggle.hidden = false; setPaused(false); }).catch(() => {});
-    };
-    toggle.addEventListener("click", () => {
-      if (heroVideo.paused) { heroVideo.play(); setPaused(false); } else { heroVideo.pause(); setPaused(true); }
-    });
-    calm.addEventListener("change", () => { if (calm.matches) { heroVideo.pause(); setPaused(true); } else start(); });
-    // Pause while the hero is off screen
-    new IntersectionObserver(([e]) => {
-      if (!heroVideo.src || toggle.classList.contains("is-paused")) return;
-      if (e.isIntersecting) heroVideo.play().catch(() => {}); else heroVideo.pause();
-    }).observe(heroVideo);
-    start();
-  }
-
   // Scrolling reviews: pause button (hover and keyboard focus pause too, in CSS)
   const reviewsToggle = document.querySelector(".marquee-toggle");
   if (reviewsToggle) {
