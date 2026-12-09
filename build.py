@@ -186,12 +186,13 @@ def work_gallery(root):
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">{icon("i-camera")}Our work</p>
-        <h2 id="work-title">Before and after</h2>
-        <p>Real jobs, real homes. Tap a photo to open it, then tap again to zoom in on the details.</p>
+        <h2 id="work-title">Real Work. Real Results.</h2>
+        <p>See the difference Busy Beaver makes in homes across Central Kentucky.</p>
       </div>
       <ul class="gallery">
 {chr(10).join(items)}
       </ul>
+      <div class="work-foot"><a class="btn btn-yellow" href="{root}services.html">Explore Our Services</a></div>
     </div>
   </section>"""
 
@@ -216,11 +217,11 @@ def review_card(r, hidden=False):
 
 def reviews_section(root):
     r = RATING
-    head = f"""<section id="reviews" class="reviews" aria-labelledby="reviews-title">
+    head = f"""<section id="reviews" class="reviews alt" aria-labelledby="reviews-title">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">{icon("i-star")}Reviews</p>
-        <h2 id="reviews-title">What our neighbors say</h2>
+        <h2 id="reviews-title">What Our Customers Say.</h2>
       </div>"""
     if not REVIEWS:
         return f"""<!-- c) Reviews: rating from our Thumbtack profile; add review texts in src/reviews.py -->
@@ -257,7 +258,7 @@ def reviews_section(root):
     </div>
 {chr(10).join(tracks)}
     <div class="wrap">
-      <div class="rating-line">{stars_row()}<p><strong>{r["score"]} out of 5</strong> · {r["count"]} reviews on {r["source"]} · {r["badge"]}</p></div>
+      <p class="rating-line">Reviews copied word for word from our customers on {r["source"]}.</p>
     </div>
   </section>"""
 
@@ -320,7 +321,7 @@ def map_svg(root):
 def area_checker(root):
     zips = ";".join(f"{town}:{','.join(z)}" for town, z in SERVED_ZIPS.items())
     return f"""  <!-- g) Service area: ZIP check + map -->
-  <section class="area-check" id="areas" aria-labelledby="areas-title">
+  <section class="area-check alt" id="areas" aria-labelledby="areas-title">
     <div class="wrap area-check-grid">
       <div class="area-copy">
         <p class="eyebrow">{icon("i-pin")}Ready when you are</p>
@@ -411,7 +412,9 @@ def build_home():
                           '<a class="btn btn-yellow" href="service-areas.html">See all service areas</a>')
     before = before.replace("{{work_gallery}}", work_gallery(root))
     before = before.replace("{{reviews}}", reviews_section(root))
-    main = before + "\n\n" + quote_block(root) + "\n\n" + after
+    # Blog preview stays on the blog page; the homepage ends with the estimate form
+    after = re.sub(r'\n*  <!-- i\) Blog preview.*', "", after, flags=re.S)
+    main = before + "\n\n" + after + "\n\n" + quote_block(root)
     render("index.html", "Busy Beaver Handyman | Handyman in Lexington, KY",
            "Busy Beaver Handyman fixes, installs and maintains homes in Lexington, KY and nearby towns: Nicholasville, Georgetown, Versailles, Winchester, Richmond and Paris. Send photos for a free estimate.",
            main, root, schema=part("schema.html"))
