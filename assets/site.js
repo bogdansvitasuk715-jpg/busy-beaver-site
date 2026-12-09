@@ -49,12 +49,12 @@
   const offer = document.getElementById("offer");
   const offerChip = document.getElementById("offer-chip");
   const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
-  const goQuote = () => {
-    if (!document.getElementById("quote")) { location.href = (document.querySelector(".logo")?.getAttribute("href") || "index.html") + "#quote"; return; }
-    document.getElementById("quote").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  // Estimate buttons open the dedicated estimate page (same folder as the logo link)
+  const goQuote = (query = "") => {
+    const base = (document.querySelector(".logo")?.getAttribute("href") || "index.html").replace(/index\.html$/, "");
+    location.href = base + "request-estimate.html" + query;
     setTimeout(() => document.getElementById("q-name").focus({ preventScroll: true }), 550);
   };
-  const applyOffer = () => { const f = document.getElementById("q-offer"); if (f) { f.value = CONFIG.offer.summary; offerChip.hidden = false; } };
   if (!CONFIG.offer.enabled) document.querySelectorAll("[data-offer-only]").forEach(el => el.hidden = true);
   if (CONFIG.offer.enabled) {
     document.querySelectorAll("[data-offer]").forEach(el => el.textContent = CONFIG.offer[el.dataset.offer]);
@@ -64,7 +64,7 @@
     else if (!store.get("bb-offer-seen")) setTimeout(openOffer, CONFIG.offer.delaySeconds * 1000);
     offer.addEventListener("close", () => store.set("bb-offer-seen", "1"));
     offer.addEventListener("click", e => { if (e.target === offer || e.target.closest("[data-offer-close]")) offer.close(); });
-    offer.querySelector("[data-offer-claim]").addEventListener("click", () => { offer.close(); applyOffer(); goQuote(); });
+    offer.querySelector("[data-offer-claim]").addEventListener("click", () => { offer.close(); goQuote("?offer=1"); });
     document.getElementById("offer-remove")?.addEventListener("click", () => { document.getElementById("q-offer").value = ""; offerChip.hidden = true; });
   }
 
@@ -83,10 +83,10 @@
     services: () => say("General repairs, drywall, painting, TV mounting, furniture assembly, doors and locks, gutter cleaning, lights and fixtures, and junk removal. Send the whole list and we'll knock out several jobs in one visit.", "bot", [act("Get a free estimate", toQuote, true)]),
     area: () => say("We're based in Lexington and work in Nicholasville, Georgetown, Versailles, Winchester, Richmond and Paris. Close by but not on the list? Ask us, we'll check your address."),
     price: () => say("Every job is different, so we price it after a quick look. Send a few photos and you'll get a clear price before any work starts. The estimate is free.", "bot", [act("Send photos for a quote", toQuote, true)]),
-    offer: () => CONFIG.offer.enabled ? say(`New customers get ${CONFIG.offer.amount.toLowerCase()} their first handyman job.`, "bot", [act("Claim offer", () => { setHelper(false); applyOffer(); goQuote(); }, true)]) : say("Ask about current specials when you request your estimate."),
+    offer: () => CONFIG.offer.enabled ? say(`New customers get ${CONFIG.offer.amount.toLowerCase()} their first handyman job.`, "bot", [act("Claim offer", () => { setHelper(false); goQuote("?offer=1"); }, true)]) : say("Ask about current specials when you request your estimate."),
     when: () => say("We reply as soon as we can, usually within a business day, then offer you the next open time that fits your schedule."),
     insured: () => say("Good question. Please ask us directly by phone or with the quote form, and we'll answer it for your specific job."),
-    book: () => { say("On it! Taking you to the quote form."); setTimeout(toQuote, 700); },
+    book: () => { say("On it! Taking you to the estimate form."); setTimeout(toQuote, 700); },
     human: () => say(CONFIG.phoneTel ? `Call or text us at ${CONFIG.phoneDisplay}.` : "Our phone line is being set up. For now, the quote form is the fastest way to reach us.", "bot", [act("Open the quote form", toQuote, true)])
   };
   const keywords = [
@@ -171,19 +171,14 @@
     const result = document.getElementById("zip-result");
     const input = document.getElementById("zip-input");
     input.addEventListener("input", () => { input.value = input.value.replace(/\D/g, "").slice(0, 5); });
-    const toForm = (town, zip) => {
-      const sel = document.getElementById("q-town");
-      if (town) sel.value = town; else sel.value = "Somewhere else nearby";
-      document.getElementById("q-zip").value = zip;
-      setTimeout(goQuote, 900);
-    };
+    const toForm = (town, zip) => setTimeout(() => goQuote(`?zip=${zip}` + (town ? `&city=${encodeURIComponent(town)}` : "")), 900);
     zipForm.addEventListener("submit", e => {
       e.preventDefault();
       const zip = input.value.trim();
       result.className = "zip-result";
       if (!/^\d{5}$/.test(zip)) { result.classList.add("bad"); result.textContent = "Enter a 5-digit ZIP code, like 40502."; input.focus(); return; }
       const town = zipMap[zip];
-      if (town) { result.classList.add("ok"); result.textContent = `Good news! We work in ${town}. Taking you to the quote form…`; toForm(town, zip); }
+      if (town) { result.classList.add("ok"); result.textContent = `Good news! We work in ${town}. Taking you to the estimate form…`; toForm(town, zip); }
       else if (zip.startsWith("40")) { result.classList.add("maybe"); result.textContent = "You're close to our area. Send your request and we'll confirm your address."; toForm(null, zip); }
       else { result.classList.add("bad"); result.textContent = "That ZIP looks outside Central Kentucky. We work around Lexington, KY."; }
     });
