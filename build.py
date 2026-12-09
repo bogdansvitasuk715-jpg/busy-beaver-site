@@ -1051,7 +1051,7 @@ def build_request_estimate():
 
       <section class="est-step" data-step="1" data-name="Your project" aria-labelledby="h-step1">
         <h1 id="h-step1" tabindex="-1">How can we help?</h1>
-        <p class="est-sub">Choose one or more services.</p>
+        <p class="est-sub">Select the service you need.</p>
         <fieldset class="est-tiles" aria-describedby="e-services">
           <legend class="vh">Services</legend>
 {tiles}
@@ -1141,7 +1141,7 @@ def build_request_estimate():
         <p class="est-consent">We'll use your contact information only to respond to this request. No promotional messages. <a href="{root}privacy.html">Privacy Policy</a></p>
       </section>
 
-      <div class="est-actions">
+      <div class="est-actions" hidden>
         <button class="est-back" type="button" id="est-back" hidden>{icon("i-arrow")}Back</button>
         <button class="est-next" type="button" id="est-next">Continue</button>
         <button class="est-submit" type="submit" id="est-submit" hidden>Request My Free Estimate</button>

@@ -36,13 +36,19 @@
     "junk-removal": "other", "property-maintenance": "property-maintenance", "other": "other"
   };
   const SERVICE_NAMES = { "lights-and-fixtures": "Lights & fixtures", "gutter-cleaning": "Gutter cleaning", "junk-removal": "Junk removal" };
-  const selectTile = key => { const t = tiles.find(x => x.dataset.key === key); if (t) t.checked = true; };
-  tiles.forEach(t => t.addEventListener("change", () => { if (t.checked) $("e-services").textContent = ""; save(); }));
+  // One tile per request ("Other / Multiple Jobs" covers several); picking a tile moves on to step 2
+  const selectTile = key => { const t = tiles.find(x => x.dataset.key === key); if (t) tiles.forEach(x => x.checked = x === t); };
+  tiles.forEach(t => t.addEventListener("change", () => {
+    tiles.forEach(x => x.checked = x === t);   // tapping the tile already chosen keeps it chosen
+    $("e-services").textContent = "";
+    save();
+    if (step === 1) setTimeout(() => show(2, true), 150);   // short beat so the yellow check is seen
+  }));
 
   // ---------- restore + URL parameters ----------
   const saved = store.get();
   textFields.forEach(n => { if (saved[n]) form.elements[n].value = saved[n]; });
-  (saved.services || []).forEach(selectTile);
+  if (saved.services && saved.services.length) selectTile(saved.services[0]);
   const params = new URLSearchParams(location.search);
   const from = (params.get("service") || "").toLowerCase().replace(/[^a-z-]/g, "");
   if (from && ALIAS[from]) {
@@ -194,7 +200,8 @@
     $("est-step-name").textContent = steps[n - 1].dataset.name;
     form.querySelectorAll(".est-bar li").forEach((li, i) => li.classList.toggle("on", i < n));
     backBtn.hidden = n === 1;
-    nextBtn.hidden = n === 3;
+    nextBtn.hidden = n !== 2;
+    form.querySelector(".est-actions").hidden = n === 1;
     submitBtn.hidden = n !== 3;
     $("est-note").hidden = n !== 3;
     status.textContent = "";

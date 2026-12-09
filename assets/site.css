@@ -848,6 +848,7 @@
   .est-thumb-rm { position: absolute; top: -6px; right: -6px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--white); background: var(--choc); color: var(--white); cursor: pointer; padding: 0; }
   .est-thumb-rm svg { width: 14px; height: 14px; }
   @media (max-width: 420px) { .est-thumbs { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 359px) { .est-photo-btns { grid-template-columns: 1fr; } }
   .est-summary { margin-top: 8px; padding: 16px 18px; border-radius: 16px; background: var(--white); }
   .est-summary h2 { font-size: 1rem; margin-bottom: 8px; }
   .est-summary dl { margin: 0; }
