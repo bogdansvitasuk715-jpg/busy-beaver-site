@@ -961,32 +961,33 @@ def build_about():
 def build_thank_you():
     # Absolute paths: Netlify serves this from the site root
     root = "/"
-    picks = POSTS_SORTED[:3]
-    main = f"""  <div class="ty-hero">
-    <div class="wrap ty-grid">
-      <div>
-        <p class="pill-label"><span class="dot" aria-hidden="true"></span>Request received</p>
-        <h1>Thanks! Your request is <span class="hl-under">in.</span></h1>
-        <p class="lede">A real person will look at your job and reply within 1 business day, usually with a price, sometimes with a quick question.</p>
-        <ol class="ty-steps">
-          <li><strong>We review your photos and details</strong><span>Today or the next business day.</span></li>
-          <li><strong>You get a clear price</strong><span>By text, call or email, whichever you gave us.</span></li>
-          <li><strong>You pick a time</strong><span>We show up, get it done and clean up.</span></li>
-        </ol>
-        <div class="hero-actions">
-          <a class="btn btn-yellow" href="{root}index.html">Back to home</a>
-          <a class="btn btn-outline-dark" data-tel href="#">{icon("i-phone")}Need it sooner? Call</a>
+    steps = [
+        ("i-camera", "We review your request", "Your photos and details, today or the next business day."),
+        ("i-tag", "You get a clear price", "By text, call or email, whichever you gave us."),
+        ("i-clock", "You pick a time", "We show up, get it done and clean up after."),
+    ]
+    step_html = "\n".join(
+        f'          <li><span class="tyx-step-icon">{icon(ic)}</span><span class="tyx-step-num">Step {n}</span><strong>{t}</strong><span class="tyx-step-text">{d}</span></li>'
+        for n, (ic, t, d) in enumerate(steps, 1))
+    main = f"""  <section class="tyx" aria-labelledby="tyx-title">
+    <div class="wrap tyx-top">
+      <div class="tyx-copy">
+        <p class="tyx-badge">{icon("i-check")}Request received</p>
+        <h1 id="tyx-title">Thanks! Your request is in.</h1>
+        <p class="tyx-lede">A real person will look at your job and reply within 1 business day, usually with a price, sometimes with a quick question.</p>
+        <div class="tyx-actions">
+          <a class="tyx-btn tyx-btn-primary" href="{root}index.html">Back to home{icon("i-arrow")}</a>
+          <a class="tyx-btn tyx-btn-ghost" data-tel href="#">{icon("i-phone")}Need it sooner? Call</a>
         </div>
-        <p class="ty-offer" data-offer-only>Claimed the new customer deal? It's noted on your request. You'll see $50 off your first job.</p>
+        <p class="tyx-offer" data-offer-only>Claimed the new customer deal? It's noted on your request. You'll see $50 off your first job.</p>
       </div>
-      <img class="ty-beaver" src="{root}images/brand/mascot.webp" width="613" height="678" alt="Busy Beaver mascot giving a thumbs up">
+      <img class="tyx-beaver" src="{root}images/brand/mascot-clean.webp" width="609" height="675" alt="Busy Beaver mascot giving a thumbs up">
     </div>
-  </div>
-
-  <section class="alt" aria-labelledby="ty-read">
     <div class="wrap">
-      <div class="section-head"><h2 id="ty-read">While you wait</h2><p>A few tips homeowners find useful.</p></div>
-{post_cards(root, picks)}
+      <h2 class="tyx-next">What happens next</h2>
+      <ol class="tyx-steps">
+{step_html}
+      </ol>
     </div>
   </section>
   <!-- Google Ads conversion tag goes here when the Ads account is set up -->"""

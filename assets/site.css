@@ -621,6 +621,41 @@
   .ty-beaver { width: 100%; max-width: 340px; justify-self: center; filter: drop-shadow(0 16px 24px rgba(59,36,22,.25)); }
   @media (max-width: 800px) { .ty-grid { grid-template-columns: 1fr; } .ty-beaver { max-width: 200px; order: -1; } }
 
+  /* Thank You page */
+  .tyx { background: var(--cream); padding-block: clamp(40px, 7vw, 96px) clamp(56px, 8vw, 104px); }
+  .tyx-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 360px); gap: clamp(24px, 5vw, 72px); align-items: center; }
+  .tyx-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; padding: 6px 14px 6px 8px; border-radius: 999px; background: rgba(242,183,5,.18); color: var(--choc); font-weight: 700; font-size: .88rem; letter-spacing: .01em; }
+  .tyx-badge svg { width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: var(--yellow); color: var(--choc); }
+  .tyx h1 { font-size: clamp(2.3rem, 5.2vw, 3.75rem); line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 18px; max-width: 14ch; }
+  .tyx-lede { color: var(--ink-2); font-size: clamp(1.05rem, 1.5vw, 1.18rem); line-height: 1.6; max-width: 50ch; margin-bottom: 32px; }
+  .tyx-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .tyx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 12px;
+    font-family: var(--font-head); font-weight: 600; font-size: 1rem; text-decoration: none; white-space: nowrap; touch-action: manipulation;
+    transition: background-color .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease); }
+  .tyx-btn svg { width: 18px; height: 18px; flex: none; }
+  .tyx-btn-primary { background: var(--choc); color: var(--white); }
+  .tyx-btn-primary:hover { background: var(--brown); }
+  .tyx-btn-primary svg { transition: transform .18s var(--ease); }
+  .tyx-btn-primary:hover svg { transform: translateX(3px); }
+  .tyx-btn-ghost { border: 1.5px solid rgba(59,36,22,.28); color: var(--choc); }
+  .tyx-btn-ghost:hover { border-color: var(--choc); background: var(--white); }
+  .tyx-offer { margin-top: 20px; color: var(--brown); font-weight: 600; font-size: .97rem; }
+  .tyx-beaver { width: 100%; max-width: 360px; height: auto; justify-self: center; }
+  .tyx-next { font-size: clamp(1.25rem, 2vw, 1.5rem); margin: clamp(48px, 7vw, 80px) 0 20px; }
+  .tyx-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .tyx-steps li { display: grid; gap: 4px; align-content: start; padding: 24px; border-radius: 16px; background: var(--white); }
+  .tyx-step-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 12px; border-radius: 12px; background: var(--cream-2); color: var(--brown); }
+  .tyx-step-icon svg { width: 22px; height: 22px; }
+  .tyx-step-num { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brown); }
+  .tyx-steps strong { font-family: var(--font-head); font-size: 1.08rem; color: var(--choc); }
+  .tyx-step-text { color: var(--ink-2); font-size: .96rem; line-height: 1.5; }
+  @media (max-width: 860px) {
+    .tyx-top { grid-template-columns: 1fr; }
+    .tyx-beaver { order: -1; max-width: 150px; justify-self: start; }
+    .tyx-steps { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) { .tyx-btn { flex: 1 1 100%; } }
+
   /* Contact page */
   .contact-hero { background: linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%); padding-block: clamp(28px, 4vw, 44px) clamp(48px, 7vw, 80px); }
   .contact-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
