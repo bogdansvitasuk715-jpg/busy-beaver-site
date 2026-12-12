@@ -120,6 +120,29 @@ def service_cards(root, slugs=None):
     return '      <ul class="services-grid">\n' + "\n".join(items) + "\n      </ul>"
 
 
+# Extra homepage tiles for jobs that have no service page yet: (name, icon, link, photo or None)
+HOME_EXTRA_TILES = [
+    ("Faucets & Toilets", "s-drop", "request-estimate.html?service=faucets-and-toilets", None),
+]
+
+
+def service_tiles(root):
+    """Compact homepage service tiles: photo on top, dark bar with icon, name and arrow."""
+    rows = []
+    for s in SERVICES:
+        img = f"images/services/{s['slug']}.webp"
+        rows.append((s["name"], s["icon"], f"{root}services/{s['slug']}.html", img if (ROOT / img).exists() else None))
+    rows += [(n, ic, f"{root}{href}", ph) for n, ic, href, ph in HOME_EXTRA_TILES]
+    items = []
+    for name, ic, href, ph in rows:
+        photo = (f'<img class="svc-tile-photo" src="{root}{ph}" width="1536" height="1024" loading="lazy" decoding="async" alt="">' if ph
+                 else f'<span class="svc-tile-photo svc-tile-empty">{icon(ic)}</span>')
+        items.append(f'        <li><a class="svc-tile" href="{href}">{photo}'
+                     f'<span class="svc-tile-bar"><span class="svc-tile-icon">{icon(ic)}</span>'
+                     f'<span class="svc-tile-name">{esc(name)}</span><span class="svc-tile-go">{icon("i-arrow")}</span></span></a></li>')
+    return '      <ul class="svc-tiles">\n' + "\n".join(items) + "\n      </ul>"
+
+
 def town_links(root, slugs=None, current=None):
     items = []
     for t in (TOWN_BY_SLUG[x] for x in slugs) if slugs else TOWNS:
@@ -569,7 +592,7 @@ def build_home():
     root = ""
     before = (SRC / "pages" / "home-before-quote.html").read_text()
     after = (SRC / "pages" / "home-after-quote.html").read_text()
-    before = re.sub(r'      <ul class="services-grid">.*?</ul>', lambda m: service_cards(root), before, flags=re.S)
+    before = re.sub(r'      <ul class="services-grid">.*?</ul>', lambda m: service_tiles(root), before, flags=re.S)
     before = before.replace(
         '<a class="btn btn-yellow" href="#quote">Get a Free Estimate<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>\n        <p>Don\'t see your job?',
         '<a class="btn btn-outline-dark" href="services.html">See all services</a>\n        <p>Don\'t see your job?')

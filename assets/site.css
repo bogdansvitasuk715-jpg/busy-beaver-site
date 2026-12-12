@@ -1248,3 +1248,31 @@
     .rv-on .rv, .rv-on .about-cards > li { opacity: 1; transform: none; transition: none; }
     .about-modal[open] { animation: none; }
   }
+
+  /* Homepage compact service tiles */
+  .svc-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .svc-tile { display: flex; flex-direction: column; height: 100%; border-radius: 14px; overflow: hidden; background: var(--choc); color: var(--white); text-decoration: none;
+    box-shadow: 0 10px 24px -18px rgba(59,36,22,.6); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+  .svc-tile-photo { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .6s var(--ease); }
+  .svc-tile-empty { display: grid; place-items: center; background: var(--choc-2, #4a2f1e); color: var(--yellow); position: relative; }
+  .svc-tile-empty::before { content: ""; position: absolute; inset: 0; opacity: .1; background-image: repeating-linear-gradient(45deg, var(--yellow) 0 2px, transparent 2px 20px), repeating-linear-gradient(-45deg, var(--yellow) 0 2px, transparent 2px 20px); }
+  .svc-tile-empty svg { position: relative; width: 44px; height: 44px; }
+  .svc-tile-bar { position: relative; z-index: 1; flex: 1; display: flex; align-items: center; gap: 10px; padding: 14px 14px 14px 16px; background: var(--choc); }
+  .svc-tile-icon { flex: none; color: var(--yellow); display: grid; }
+  .svc-tile-icon svg { width: 20px; height: 20px; }
+  .svc-tile-name { flex: 1; min-width: 0; font-family: var(--font-head); font-weight: 700; font-size: .98rem; line-height: 1.2; }
+  .svc-tile-go { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--yellow); color: var(--choc); transition: transform .3s var(--ease); }
+  .svc-tile-go svg { width: 15px; height: 15px; }
+  .svc-tile:hover, .svc-tile:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 32px -18px rgba(59,36,22,.7); }
+  .svc-tile:hover .svc-tile-photo { transform: scale(1.05); }
+  .svc-tile:hover .svc-tile-go, .svc-tile:focus-visible .svc-tile-go { transform: translateX(3px); }
+  .svc-tile:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  @media (max-width: 1180px) { .svc-tiles { gap: 12px; } .svc-tile-bar { padding: 12px 10px 12px 12px; gap: 8px; } .svc-tile-name { font-size: .9rem; } .svc-tile-go { width: 28px; height: 28px; } }
+  @media (max-width: 900px) { .svc-tiles { grid-template-columns: repeat(2, 1fr); } .svc-tile-name { font-size: .98rem; } }
+  @media (max-width: 420px) {
+    .svc-tile-bar { padding: 11px 10px 11px 12px; gap: 8px; }
+    .svc-tile-name { font-size: .88rem; }
+    .svc-tile-icon { display: none; }
+    .svc-tile-go { width: 28px; height: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .svc-tile, .svc-tile-photo, .svc-tile-go { transition: none; } }
