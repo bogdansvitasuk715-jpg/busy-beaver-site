@@ -1415,39 +1415,49 @@ ABOUT_APPROACH = [
      "We pay attention to the details that make a difference, from proper preparation and material selection to the final finishing touches. We check our work before completing each project."),
 ]
 
-# Real job photos only. (thumb, full-size image, title, alt)
+# Real job photos only, one subject per tile. (thumb, full-size image, category, title, alt)
 ABOUT_PROJECTS = [
-    ("images/pages/about-slat-wall-sconces.webp", "images/pages/about-slat-wall-sconces.webp", "Slat accent wall with sconces",
-     "Wood slat accent wall with a mounted TV and two wall sconces"),
-    ("images/pages/about-floating-shelves.webp", "images/work/compare/floating-shelves-after.webp", "Floating wood shelves",
+    ("images/pages/about-floating-shelves.webp", "images/work/compare/floating-shelves-after.webp", "Shelving", "Floating wood shelves",
      "Three wood floating shelves mounted on a wall"),
-    ("images/pages/about-porch-handrail.webp", "images/work/compare/porch-handrail-after.webp", "Front step handrail",
-     "Black metal handrail installed by a front step"),
-    ("images/pages/about-tv-over-fireplace.webp", "images/work/compare/tv-over-fireplace-after.webp", "TV over a fireplace",
+    ("images/pages/about-tv-over-fireplace.webp", "images/work/compare/tv-over-fireplace-after.webp", "TV Mounting", "TV above a fireplace",
      "TV mounted above a fireplace"),
-    ("images/installs/mantel-built-ins-tv.webp", "images/installs/mantel-built-ins-tv.webp", "TV between built-ins",
+    ("images/pages/about-porch-handrail.webp", "images/work/compare/porch-handrail-after.webp", "Outdoor Repairs", "Front step handrail",
+     "Black metal handrail installed by a front step"),
+    ("images/installs/mantel-built-ins-tv.webp", "images/installs/mantel-built-ins-tv.webp", "TV Mounting", "TV between built-ins",
      "TV mounted above a white mantel between built-in bookshelves"),
-    ("images/installs/wood-panel-wall-tv.webp", "images/installs/wood-panel-wall-tv.webp", "TV on a wood-paneled wall",
-     "TV mounted on a wood-paneled basement wall"),
+    ("images/pages/about-slat-wall-sconces.webp", "images/pages/about-slat-wall-sconces.webp", "Accent Wall & Lighting", "Slat wall with sconces",
+     "Wood slat accent wall with a mounted TV and two wall sconces"),
+    ("images/installs/large-living-room-tv.webp", "images/installs/large-living-room-tv.webp", "TV Mounting", "Large living room TV",
+     "Large TV mounted on a yellow living room wall"),
 ]
+
+ABOUT_STEPS = [
+    ("Tell Us About Your Project", "Send us a description of what you need, along with a few photos if available."),
+    ("Get a Clear Estimate", "We'll review your project, discuss the details, and provide an upfront estimate."),
+    ("We Get to Work", "Schedule a convenient time and let us take care of the repairs, installation, and cleanup."),
+]
+
+
+def _img_size(path, fallback=(640, 480)):
+    try:
+        from PIL import Image
+        return Image.open(ROOT / path).size
+    except Exception:
+        return fallback
 
 
 def build_about():
     root = ""
-    # Owner photos drop in here; until then the hero has no photo and "Who we are" uses a real job photo.
-    team = "images/pages/about-team.webp"
-    who = "images/pages/about-who.webp" if (ROOT / "images/pages/about-who.webp").exists() else "images/installs/gas-fireplace-tv.webp"
-    who_alt = "Busy Beaver Handyman at work" if who.endswith("about-who.webp") else "Flat-screen TV mounted on a green wall above a white fireplace mantel"
-    try:
-        from PIL import Image
-        ww, wh = Image.open(ROOT / who).size
-    except Exception:
-        ww, wh = 900, 1200
+    team = "images/pages/about-team.webp"   # hero background (blurred)
+    # "Our story" photo: the owner's photo goes in images/pages/about-who.webp; until then the team photo stands in.
+    who = "images/pages/about-who.webp" if (ROOT / "images/pages/about-who.webp").exists() else team
+    who_alt = "The Busy Beaver Handyman team"
+    ww, wh = _img_size(who, (1536, 1024))
 
     cards = "\n".join(f"""        <li><button class="type-card about-card" type="button" data-modal="approach-{i}" aria-haspopup="dialog">
-          <span class="type-icon">{icon(ic)}</span><span class="type-arrow">{icon("i-arrow")}</span>
+          <span class="type-icon">{icon(ic)}</span>
           <h3>{esc(t)}</h3><p>{esc(short)}</p>
-          <span class="about-card-more">Learn more</span>
+          <span class="about-card-more">Learn more{icon("i-arrow")}</span>
         </button></li>""" for i, (ic, t, short, _) in enumerate(ABOUT_APPROACH, 1))
     modals = "\n".join(f"""  <dialog class="about-modal" id="approach-{i}" aria-labelledby="approach-{i}-title">
     <button class="about-modal-x" type="button" data-modal-close aria-label="Close">{icon("i-x")}</button>
@@ -1457,57 +1467,53 @@ def build_about():
     <p>{esc(long)}</p>
     <a class="btn btn-yellow" href="#quote">Get a Free Estimate</a>
   </dialog>""" for i, (ic, t, short, long) in enumerate(ABOUT_APPROACH, 1))
-
-    def dims(path):
-        try:
-            from PIL import Image
-            return Image.open(ROOT / path).size
-        except Exception:
-            return (640, 480)
+    steps = "\n".join(f"""        <li class="about-step rv">
+          <span class="about-step-num" aria-hidden="true">{n:02d}</span>
+          <h3>{esc(t)}</h3>
+          <p>{esc(d)}</p>
+        </li>""" for n, (t, d) in enumerate(ABOUT_STEPS, 1))
     shots = []
-    for thumb, full, title, alt in ABOUT_PROJECTS:
-        w, h = dims(thumb)
+    for thumb, full, cat, title, alt in ABOUT_PROJECTS:
+        w, h = _img_size(thumb)
         shots.append(f"""        <li class="rv"><button class="shot about-shot" type="button" data-full="{root}{full}" data-title="{esc(title)}">
-          <img src="{root}{thumb}" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}">
-          <span class="shot-caption"><span>{esc(title)}</span><span class="shot-zoom">{icon("i-zoom")}</span></span>
+          <img src="{root}{thumb}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{esc(alt)}">
+          <span class="shot-caption"><span><span class="shot-tag">{esc(cat)}</span>{esc(title)}</span><span class="shot-zoom">{icon("i-zoom")}</span></span>
         </button></li>""")
     shot_html = "\n".join(shots)
 
+    reviews = (reviews_section(root)
+               .replace('class="reviews alt"', 'class="reviews about-sec"', 1)
+               .replace('<div class="section-head">', '<div class="section-head center rv">', 1)
+               .replace('Reviews</p>', 'Customer reviews</p>', 1)
+               .replace('What Our Customers Say.</h2>', 'What Our Customers Say</h2>', 1))
+
     main = page_hero(root, [("About", "")], "Local People. Quality Work. Honest Service.",
-                     "At Busy Beaver Handyman, we believe taking care of your home should be simple. We provide dependable repairs, professional installations, and everyday maintenance for homeowners and property managers throughout Lexington and Central Kentucky.",
+                     "We're your local handyman team serving Lexington and Central Kentucky. From everyday repairs to home improvements, we make taking care of your property simple and dependable.",
                      eyebrow="About Busy Beaver Handyman", bg=team, pos="22% 40%", overlay=.55,
                      h1_html='Local People.<br><span class="accent">Quality Work.</span><br>Honest Service.'
                      ).replace('class="page-hero ', 'class="page-hero about-hero ', 1) + f"""
 
-  <section class="about-who" aria-labelledby="about-title">
+  <section class="about-sec about-who" aria-labelledby="about-title">
     <div class="wrap about-who-grid">
       <div class="about-who-copy rv">
-        <p class="eyebrow">Who we are</p>
-        <h2 id="about-title">Your Local Handyman Team</h2>
-        <p>Busy Beaver Handyman is a locally operated home improvement and maintenance business serving Lexington and surrounding Central Kentucky communities.</p>
-        <p>We understand how difficult it can be to find someone dependable for the smaller projects around your home. That's why we make it easy to get everything from minor repairs to larger installations taken care of in one place.</p>
-        <p>We take pride in clear communication, honest pricing, attention to detail, and treating every customer's home with respect.</p>
-        <p>Our goal is to become the first call you make whenever something needs to be repaired, installed, or improved.</p>
+        <p class="eyebrow">Our story</p>
+        <h2 id="about-title">Meet Busy Beaver Handyman</h2>
+        <p>Every home has a list of things that need attention. A door that won't close properly, a wall that needs repairing, or furniture that's still waiting to be assembled.</p>
+        <p>At Busy Beaver Handyman, we believe getting those things done should be easy.</p>
+        <p>We're a locally operated handyman business serving homeowners, landlords, and property managers throughout Lexington and Central Kentucky. We bring a practical approach, attention to detail, and a genuine respect for every home we enter.</p>
+        <p>Whether it's a single repair or a full list of projects, our goal is simple: arrive prepared, communicate clearly, and leave your home better than we found it.</p>
+        <p class="about-sign">“Small details. Honest work. A better home.”</p>
+        <a class="btn btn-outline-dark about-arrow-btn" href="{root}services.html">Explore Our Services{icon("i-arrow")}</a>
       </div>
       <figure class="about-who-photo rv rv-right">
-        <img src="{root}{who}" width="{ww}" height="{wh}" loading="lazy" alt="{esc(who_alt)}">
+        <img src="{root}{who}" width="{ww}" height="{wh}" loading="lazy" decoding="async" alt="{esc(who_alt)}">
       </figure>
     </div>
   </section>
 
-  <section class="alt about-what" aria-labelledby="what-title">
-    <div class="wrap about-what-inner rv">
-      <p class="eyebrow">What we do</p>
-      <h2 id="what-title">One Team for Your Home Projects</h2>
-      <p>From mounting a new TV and assembling furniture to repairing drywall, painting rooms, and fixing doors, we handle a wide range of home improvement projects.</p>
-      <p>Whether you have one small repair or an entire list of projects, we're here to help you get it done.</p>
-      <a class="btn btn-outline-dark" href="{root}services.html">Explore Our Services{icon("i-arrow")}</a>
-    </div>
-  </section>
-
-  <section aria-labelledby="approach-title">
+  <section class="about-sec alt" aria-labelledby="approach-title">
     <div class="wrap">
-      <div class="section-head center rv"><p class="eyebrow">Our approach</p><h2 id="approach-title">How we take care of your home</h2><p>Tap a card to read more.</p></div>
+      <div class="section-head center rv"><p class="eyebrow">Our values</p><h2 id="approach-title">What You Can Expect From Us</h2></div>
       <ul class="type-grid type-grid-4 about-cards">
 {cards}
       </ul>
@@ -1515,15 +1521,26 @@ def build_about():
 {modals}
   </section>
 
-  <section class="alt" aria-labelledby="work-title">
+  <section class="about-sec about-how" aria-labelledby="how-title">
     <div class="wrap">
-      <div class="section-head center rv"><p class="eyebrow">Our work</p><h2 id="work-title">Real Projects. Real Results.</h2><p>Take a look at some of the repairs, installations, and improvements we've completed for local homeowners.</p></div>
+      <div class="section-head center rv"><p class="eyebrow">How it works</p><h2 id="how-title">Getting Things Done Is Simple.</h2></div>
+      <ol class="about-steps">
+{steps}
+      </ol>
+    </div>
+  </section>
+
+  <section class="about-sec alt" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head center rv"><p class="eyebrow">Our work</p><h2 id="work-title">Real Projects. Real Results.</h2><p>A closer look at the work we do for homeowners and property managers throughout Central Kentucky.</p></div>
       <ul class="about-gallery">
 {shot_html}
       </ul>
-      <div class="about-more rv"><a class="btn btn-outline-dark" href="{root}our-work.html">View All Projects{icon("i-arrow")}</a></div>
+      <div class="about-more rv"><a class="btn btn-outline-dark about-arrow-btn" href="{root}our-work.html">View All Projects{icon("i-arrow")}</a></div>
     </div>
-  </section>"""
+  </section>
+
+  {reviews}"""
     render("about.html", "About | Busy Beaver Handyman, Lexington KY",
            "Busy Beaver Handyman is a local handyman service for homes in Lexington and nearby Central Kentucky towns.",
            main, root)
