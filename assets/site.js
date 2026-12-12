@@ -277,3 +277,24 @@ document.querySelectorAll(".video-card.has-cover").forEach((card) => {
     v.load(); // back to the poster
   });
 });
+
+
+/* Figures count up when they scroll into view; the final value is already in the HTML */
+(() => {
+  const nums = document.querySelectorAll(".stat-num[data-count]");
+  if (!nums.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const run = (el) => {
+    const end = +el.dataset.count, pre = el.dataset.prefix || "", suf = el.dataset.suffix || "";
+    const dur = 1400, t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + Math.round(end * e) + suf;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { io.unobserve(en.target); run(en.target); } });
+  }, { threshold: 0.5 });
+  nums.forEach((el) => { el.textContent = (el.dataset.prefix || "") + "0" + (el.dataset.suffix || ""); io.observe(el); });
+})();

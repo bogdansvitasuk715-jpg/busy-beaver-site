@@ -119,7 +119,30 @@ SERVICES = [
             "alt": "TV mounted on a wood slat accent wall in a living room with a plant and a cabinet",
             "badge_top": ("Same day", "Scheduling available"),
             "badge_bottom": ("$99", "Starting price"),
+            "rating": "5.0 on Google",
         },
+        "pills": [
+            ("i-pin", "Local Lexington installer"),
+            ("i-cable", "Clean wire management"),
+            ("i-clock", "Same-day scheduling"),
+            ("i-shield", "Secure mounting"),
+            ("i-building", "Residential and office installs"),
+        ],
+        "why": [
+            ("i-check-circle", "Clean work", "Drop cloths down before we drill, dust cleaned up and the packaging taken away when we leave."),
+            ("i-level", "Straight, level installs", "Measured before we drill and checked with a level again once the TV is on the wall."),
+            ("i-home", "Respect for your home", "We treat your walls, floors and furniture the way we'd want ours treated."),
+            ("i-clock", "Quick scheduling", "Same-day scheduling is often available. Tell us what works for you."),
+            ("i-tag", "Clear pricing", "You get the full price before any work begins. TV mounting starts at $99."),
+            ("i-shield", "A finished look", "A level screen, tidy cables and a wall that looks right with the TV on it."),
+        ],
+        # (number, prefix, suffix, label). Only figures the owner has confirmed.
+        "stats": [
+            (5, "", "\u2605", "Google rating"),
+            (99, "$", "", "Starting price"),
+            (25, "", " mi", "Service area radius"),
+            (7, "", "", "Towns we serve"),
+        ],
         "video": "fireplace-tv-timelapse.mp4",
         "faq": [
             ("Do you supply the mount?", "We can bring one or install yours. Tell us the TV size and whether you want it fixed, tilting or full-motion, and we'll include it in the estimate."),

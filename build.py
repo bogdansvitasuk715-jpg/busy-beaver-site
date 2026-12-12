@@ -677,6 +677,8 @@ def service_related(root, s):
 def service_split_hero(root, s):
     """Light hero: headline on the left, a real job photo on the right with two small badges."""
     h = s["hero"]
+    rating = (f'<span class="stars" aria-hidden="true">{icon("i-star") * 5}</span><strong>{esc(h["rating"])}</strong><span aria-hidden="true">&middot;</span>'
+              if h.get("rating") else "")
     return f"""  <div class="split-hero">
     <div class="wrap split-hero-grid">
       <div class="split-hero-copy">
@@ -688,7 +690,7 @@ def service_split_hero(root, s):
           <a class="btn btn-yellow" href="#quote">Get a Free Estimate{icon("i-arrow")}</a>
           <a class="btn btn-outline-dark" data-tel href="#">{icon("i-phone")}Call Now</a>
         </div>
-        <p class="split-rating">Call or text <a data-tel href="#" data-phone></a></p>
+        <p class="split-rating">{rating}Call or text <a data-tel href="#" data-phone></a></p>
       </div>
       <figure class="split-photo">
         <img src="{root}images/installs/{h["photo"]}.webp" width="{h.get("photo_w", 900)}" height="{h.get("photo_h", 1200)}" fetchpriority="high" alt="{esc(h["alt"])}">
@@ -697,6 +699,30 @@ def service_split_hero(root, s):
       </figure>
     </div>
   </div>"""
+
+
+def service_trust(s):
+    """Feature pills and counting figures between the hero and the job types."""
+    out = ""
+    if s.get("pills"):
+        pills = "\n".join(f'        <li>{icon(i)}{esc(t)}</li>' for i, t in s["pills"])
+        out += f"""
+  <section class="pill-strip" aria-label="Why choose us">
+    <ul class="wrap pill-list">
+{pills}
+    </ul>
+  </section>"""
+    if s.get("stats"):
+        stats = "\n".join(
+            f'        <li><strong class="stat-num" data-count="{n}" data-prefix="{esc(pre)}" data-suffix="{esc(suf)}">{esc(pre)}{n}{esc(suf)}</strong><span>{esc(label)}</span></li>'
+            for n, pre, suf, label in s["stats"])
+        out += f"""
+  <section class="stat-strip" aria-label="Busy Beaver in numbers">
+    <ul class="wrap stat-list">
+{stats}
+    </ul>
+  </section>"""
+    return out
 
 
 def build_service(s):
@@ -719,7 +745,20 @@ def build_service(s):
     hero = service_split_hero(root, s) if s.get("hero") else page_hero(
         root, [("Services", f"{root}services.html"), (s["name"], "")], s["title"], s["intro"],
         eyebrow=s["name"], bg=f"images/services/{s['slug']}.webp", pos="60% 40%")
-    main = hero + service_types(root, s) + f"""
+    if s.get("why"):
+        cards = "\n".join(f'        <li class="why-card"><span class="why-icon">{icon(ic)}</span><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>' for ic, t, d in s["why"])
+        middle = f"""
+
+  <section aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="section-head center"><p class="split-pill"><span class="dot" aria-hidden="true"></span>Why choose us</p><h2 id="why-title">Why Lexington calls Busy Beaver.</h2></div>
+      <ul class="why-grid">
+{cards}
+      </ul>
+    </div>
+  </section>"""
+    else:
+        middle = f"""
 
   <section aria-labelledby="included-title">
     <div class="wrap content-grid">
@@ -733,7 +772,8 @@ def build_service(s):
       </div>
 {aside_card(root)}
     </div>
-  </section>{service_work(root, s)}
+  </section>"""
+    main = hero + service_trust(s) + service_types(root, s) + middle + f"""{service_work(root, s)}
 
 {service_process(s)}
 
