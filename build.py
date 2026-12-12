@@ -1264,7 +1264,7 @@ def build_property_managers():
                           for n, (t, d) in enumerate(steps, 1))
     main = page_hero(root, [("Property Managers", "")], "Your Properties. Our Priority.",
                      "Reliable repair and maintenance services for property managers, landlords, rental properties, and commercial spaces across Central Kentucky.",
-                     eyebrow="Property Maintenance Solutions", bg="images/pages/property-managers.webp", pos="50% 35%",
+                     eyebrow="Property Maintenance Solutions", bg="images/pages/property-managers-team.webp", pos="60% 45%",
                      actions=(("Request Service", "#quote"), CALL_NOW)) + f"""
 
   <section aria-labelledby="pm-services">
