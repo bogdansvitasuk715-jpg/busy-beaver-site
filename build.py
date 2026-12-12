@@ -632,7 +632,7 @@ def service_split_hero(root, s):
           <a class="btn btn-yellow" href="#quote">Get a Free Estimate{icon("i-arrow")}</a>
           <a class="btn btn-outline-dark" data-tel href="#">{icon("i-phone")}Call Now</a>
         </div>
-        <p class="split-rating"><span class="stars" aria-hidden="true">{"".join(icon("i-star") for _ in range(5))}</span><strong>5.0 on Thumbtack</strong><span class="sep" aria-hidden="true">·</span>Call or text <a data-tel href="#" data-phone></a></p>
+        <p class="split-rating">Call or text <a data-tel href="#" data-phone></a></p>
       </div>
       <figure class="split-photo">
         <img src="{root}images/installs/{h["photo"]}.webp" width="{h.get("photo_w", 900)}" height="{h.get("photo_h", 1200)}" fetchpriority="high" alt="{esc(h["alt"])}">

@@ -25,6 +25,7 @@ SUBSERVICES = [
         "title": "Standard TV Mounting in Lexington, KY",
         "lede": "Living room and bedroom TVs mounted level, fastened into the studs and tested before we leave. You get a clear price before any work begins.",
         "summary": "Busy Beaver mounts TVs in houses, apartments and rentals across Lexington and the towns nearby. A standard install covers most TVs on a regular wall with a fixed or tilting mount. The final price depends on the TV size, the type of wall, whether you already have a mount and how you'd like the cables handled.",
+        "price": "TV mounting starts at $99. You get the full price before any work begins.",
         "included_title": "What is included in a standard install",
         "included_intro": "Every standard install includes the same careful steps. Nothing is left for you to finish.",
         "included": [

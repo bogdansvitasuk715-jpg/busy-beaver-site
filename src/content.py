@@ -118,7 +118,7 @@ SERVICES = [
             "photo": "slat-wall-green-hero", "photo_w": 640, "photo_h": 481,
             "alt": "TV mounted on a wood slat accent wall in a living room with a plant and a cabinet",
             "badge_top": ("Same day", "Scheduling available"),
-            "badge_bottom": ("Free", "Estimates"),
+            "badge_bottom": ("$99", "Starting price"),
         },
         "video": "fireplace-tv-timelapse.mp4",
         "faq": [
