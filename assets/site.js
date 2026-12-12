@@ -49,12 +49,12 @@
   const offer = document.getElementById("offer");
   const offerChip = document.getElementById("offer-chip");
   const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
-  const goQuote = () => {
-    if (!document.getElementById("quote")) { location.href = (document.querySelector(".logo")?.getAttribute("href") || "index.html") + "#quote"; return; }
-    document.getElementById("quote").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  // Estimate buttons open the dedicated estimate page (same folder as the logo link)
+  const goQuote = (query = "") => {
+    const base = (document.querySelector(".logo")?.getAttribute("href") || "index.html").replace(/index\.html$/, "");
+    location.href = base + "request-estimate.html" + query;
     setTimeout(() => document.getElementById("q-name").focus({ preventScroll: true }), 550);
   };
-  const applyOffer = () => { const f = document.getElementById("q-offer"); if (f) { f.value = CONFIG.offer.summary; offerChip.hidden = false; } };
   if (!CONFIG.offer.enabled) document.querySelectorAll("[data-offer-only]").forEach(el => el.hidden = true);
   if (CONFIG.offer.enabled) {
     document.querySelectorAll("[data-offer]").forEach(el => el.textContent = CONFIG.offer[el.dataset.offer]);
@@ -64,7 +64,7 @@
     else if (!store.get("bb-offer-seen")) setTimeout(openOffer, CONFIG.offer.delaySeconds * 1000);
     offer.addEventListener("close", () => store.set("bb-offer-seen", "1"));
     offer.addEventListener("click", e => { if (e.target === offer || e.target.closest("[data-offer-close]")) offer.close(); });
-    offer.querySelector("[data-offer-claim]").addEventListener("click", () => { offer.close(); applyOffer(); goQuote(); });
+    offer.querySelector("[data-offer-claim]").addEventListener("click", () => { offer.close(); goQuote("?offer=1"); });
     document.getElementById("offer-remove")?.addEventListener("click", () => { document.getElementById("q-offer").value = ""; offerChip.hidden = true; });
   }
 
@@ -83,10 +83,10 @@
     services: () => say("General repairs, drywall, painting, TV mounting, furniture assembly, doors and locks, gutter cleaning, lights and fixtures, and junk removal. Send the whole list and we'll knock out several jobs in one visit.", "bot", [act("Get a free estimate", toQuote, true)]),
     area: () => say("We're based in Lexington and work in Nicholasville, Georgetown, Versailles, Winchester, Richmond and Paris. Close by but not on the list? Ask us, we'll check your address."),
     price: () => say("Every job is different, so we price it after a quick look. Send a few photos and you'll get a clear price before any work starts. The estimate is free.", "bot", [act("Send photos for a quote", toQuote, true)]),
-    offer: () => CONFIG.offer.enabled ? say(`New customers get ${CONFIG.offer.amount.toLowerCase()} their first handyman job.`, "bot", [act("Claim offer", () => { setHelper(false); applyOffer(); goQuote(); }, true)]) : say("Ask about current specials when you request your estimate."),
-    when: () => say("We reply to every request within 1 business day, then offer you the next open time that fits your schedule."),
-    insured: () => say("Yes, Busy Beaver Handyman is insured. We're happy to send proof of coverage before the job."),
-    book: () => { say("On it! Taking you to the quote form."); setTimeout(toQuote, 700); },
+    offer: () => CONFIG.offer.enabled ? say(`New customers get ${CONFIG.offer.amount.toLowerCase()} their first handyman job.`, "bot", [act("Claim offer", () => { setHelper(false); goQuote("?offer=1"); }, true)]) : say("Ask about current specials when you request your estimate."),
+    when: () => say("We reply as soon as we can, usually within a business day, then offer you the next open time that fits your schedule."),
+    insured: () => say("Good question. Please ask us directly by phone or with the quote form, and we'll answer it for your specific job."),
+    book: () => { say("On it! Taking you to the estimate form."); setTimeout(toQuote, 700); },
     human: () => say(CONFIG.phoneTel ? `Call or text us at ${CONFIG.phoneDisplay}.` : "Our phone line is being set up. For now, the quote form is the fastest way to reach us.", "bot", [act("Open the quote form", toQuote, true)])
   };
   const keywords = [
@@ -101,7 +101,7 @@
   ];
   const ask = (q, label) => {
     say(label, "me");
-    setTimeout(() => (answers[q] || (() => say("Good question, and I don't want to guess. Send it with the quote form and a real person will answer within 1 business day.", "bot", [act("Open the quote form", toQuote, true)])))(), 350);
+    setTimeout(() => (answers[q] || (() => say("Good question, and I don't want to guess. Send it with the quote form and a real person will answer.", "bot", [act("Open the quote form", toQuote, true)])))(), 350);
   };
   const setHelper = open => {
     helper.hidden = !open; helperBtn.setAttribute("aria-expanded", String(open));
@@ -118,33 +118,6 @@
     input.value = ""; const hit = keywords.find(([, re]) => re.test(text)); ask(hit ? hit[0] : null, text);
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !helper.hidden) setHelper(false); });
-
-  // Video hero (homepage): start the looping clip unless the visitor prefers reduced motion or saves data
-  const heroVideo = document.querySelector(".hero-video");
-  if (heroVideo) {
-    const toggle = document.querySelector(".video-toggle");
-    const calm = matchMedia("(prefers-reduced-motion: reduce)");
-    const saveData = navigator.connection && navigator.connection.saveData;
-    const setPaused = paused => {
-      toggle.classList.toggle("is-paused", paused);
-      toggle.setAttribute("aria-label", paused ? "Play background video" : "Pause background video");
-    };
-    const start = () => {
-      if (calm.matches || saveData) return;
-      if (!heroVideo.src) heroVideo.src = heroVideo.dataset.src;
-      heroVideo.play().then(() => { toggle.hidden = false; setPaused(false); }).catch(() => {});
-    };
-    toggle.addEventListener("click", () => {
-      if (heroVideo.paused) { heroVideo.play(); setPaused(false); } else { heroVideo.pause(); setPaused(true); }
-    });
-    calm.addEventListener("change", () => { if (calm.matches) { heroVideo.pause(); setPaused(true); } else start(); });
-    // Pause while the hero is off screen
-    new IntersectionObserver(([e]) => {
-      if (!heroVideo.src || toggle.classList.contains("is-paused")) return;
-      if (e.isIntersecting) heroVideo.play().catch(() => {}); else heroVideo.pause();
-    }).observe(heroVideo);
-    start();
-  }
 
   // Scrolling reviews: pause button (hover and keyboard focus pause too, in CSS)
   const reviewsToggle = document.querySelector(".marquee-toggle");
@@ -198,19 +171,14 @@
     const result = document.getElementById("zip-result");
     const input = document.getElementById("zip-input");
     input.addEventListener("input", () => { input.value = input.value.replace(/\D/g, "").slice(0, 5); });
-    const toForm = (town, zip) => {
-      const sel = document.getElementById("q-town");
-      if (town) sel.value = town; else sel.value = "Somewhere else nearby";
-      document.getElementById("q-zip").value = zip;
-      setTimeout(goQuote, 900);
-    };
+    const toForm = (town, zip) => setTimeout(() => goQuote(`?zip=${zip}` + (town ? `&city=${encodeURIComponent(town)}` : "")), 900);
     zipForm.addEventListener("submit", e => {
       e.preventDefault();
       const zip = input.value.trim();
       result.className = "zip-result";
       if (!/^\d{5}$/.test(zip)) { result.classList.add("bad"); result.textContent = "Enter a 5-digit ZIP code, like 40502."; input.focus(); return; }
       const town = zipMap[zip];
-      if (town) { result.classList.add("ok"); result.textContent = `Good news! We work in ${town}. Taking you to the quote form…`; toForm(town, zip); }
+      if (town) { result.classList.add("ok"); result.textContent = `Good news! We work in ${town}. Taking you to the estimate form…`; toForm(town, zip); }
       else if (zip.startsWith("40")) { result.classList.add("maybe"); result.textContent = "You're close to our area. Send your request and we'll confirm your address."; toForm(null, zip); }
       else { result.classList.add("bad"); result.textContent = "That ZIP looks outside Central Kentucky. We work around Lexington, KY."; }
     });
@@ -283,7 +251,7 @@
       const res = await fetch("/thank-you", { method: "POST", body: data });
       if (res.status >= 500) throw new Error(res.status);
       form.reset(); photos = []; render(); offerChip.hidden = true;
-      status.classList.add("ok"); status.textContent = "Got it! We'll reply within 1 business day.";
+      status.classList.add("ok"); status.textContent = "Got it! We'll get back to you soon.";
       // Thank-you page: Google Ads counts a lead when it loads
       location.assign("/thank-you");
     } catch {
@@ -292,3 +260,104 @@
   });
 
   }
+
+/* Video cover: play on click, show the cover again when the video ends */
+document.querySelectorAll(".video-card.has-cover").forEach((card) => {
+  const v = card.querySelector("video"), b = card.querySelector(".video-cover");
+  if (!v || !b) return;
+  b.addEventListener("click", () => {
+    card.classList.add("is-playing");
+    v.controls = true;
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  });
+  v.addEventListener("ended", () => {
+    card.classList.remove("is-playing");
+    v.controls = false;
+    v.load(); // back to the poster
+  });
+});
+
+
+/* Figures count up when they scroll into view; the final value is already in the HTML */
+(() => {
+  const nums = document.querySelectorAll(".stat-num[data-count]");
+  if (!nums.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const run = (el) => {
+    const end = +el.dataset.count, pre = el.dataset.prefix || "", suf = el.dataset.suffix || "";
+    const dur = 1400, t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + Math.round(end * e) + suf;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { io.unobserve(en.target); run(en.target); } });
+  }, { threshold: 0.5 });
+  nums.forEach((el) => { el.textContent = (el.dataset.prefix || "") + "0" + (el.dataset.suffix || ""); io.observe(el); });
+})();
+
+
+/* Drag-to-compare: the range input over each card moves the divider */
+document.querySelectorAll(".cmp").forEach((box) => {
+  const r = box.querySelector(".cmp-range");
+  if (!r) return;
+  const set = () => box.style.setProperty("--pos", r.value + "%");
+  r.addEventListener("input", set);
+  set();
+});
+
+/* Lightbox swipe: left/right on touch screens moves between photos (skipped while zoomed) */
+(() => {
+  const lb = document.getElementById("lightbox");
+  if (!lb) return;
+  const stage = lb.querySelector(".lb-stage");
+  let x0 = null, y0 = 0;
+  stage.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1 || stage.querySelector("img.zoomed")) { x0 = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+  }, { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+    lb.querySelector(`[data-lb="${dx < 0 ? "next" : "prev"}"]`).click();
+  }, { passive: true });
+})();
+
+/* About: approach cards open a modal (native dialog: Esc + focus trap), click outside closes, page scroll locked */
+(() => {
+  const btns = document.querySelectorAll("[data-modal]");
+  if (!btns.length) return;
+  const html = document.documentElement;
+  btns.forEach((b) => {
+    const dlg = document.getElementById(b.dataset.modal);
+    if (!dlg) return;
+    b.addEventListener("click", () => { dlg.showModal(); html.classList.add("modal-open"); dlg.querySelector("[data-modal-close]").focus(); });
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg) {
+        const r = dlg.getBoundingClientRect();
+        const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) dlg.close();
+      }
+      if (e.target.closest("[data-modal-close]")) dlg.close();
+    });
+    dlg.addEventListener("close", () => { html.classList.remove("modal-open"); b.focus(); });
+  });
+})();
+
+/* Scroll entrance for .rv blocks (About page) */
+(() => {
+  const els = document.querySelectorAll(".rv, .about-cards");
+  if (!els.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("rv-on");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  els.forEach((el) => io.observe(el));
+  // A fast jump (anchor, End key) can skip blocks; show anything already scrolled past
+  addEventListener("scroll", () => els.forEach((el) => { if (!el.classList.contains("in") && el.getBoundingClientRect().top < innerHeight) { el.classList.add("in"); io.unobserve(el); } }), { passive: true });
+})();

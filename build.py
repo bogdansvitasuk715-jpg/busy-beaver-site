@@ -15,6 +15,8 @@ import math
 from src.content import SERVICES, TOWNS
 from src.blog import POSTS
 from src.reviews import RATING, REVIEWS
+from src.pm_services import PM_SERVICES
+from src.subservices import SUBSERVICES, MOUNT_TEXT, WALLS, WALLS_NOTE
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
@@ -48,6 +50,56 @@ def footer_services(root):
     return f'<nav class="footer-col" aria-label="Services">\n        <h3>Services</h3>\n        <ul>\n{items}\n        </ul>\n      </nav>'
 
 
+def nav_links(root, items):
+    """Dropdown links: (href, title, note)."""
+    return "\n".join(f'          <a class="drop-link" href="{root}{h}"><strong>{esc(t)}</strong>' + (f'<span>{esc(n)}</span>' if n else "") + "</a>" for h, t, n in items)
+
+
+def main_nav(root):
+    """Desktop navigation; each item opens a panel with its sections on hover or keyboard focus."""
+    chev = '<svg class="nav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    def item(href, label, panel, wide=False):
+        return (f'      <div class="nav-item">\n        <a class="nav-top" href="{root}{href}">{label}{chev}</a>\n'
+                f'        <div class="nav-drop{" nav-drop-wide" if wide else ""}"><div class="drop-panel">\n{panel}\n        </div></div>\n      </div>')
+    cols = "\n".join(
+        f'          <div class="drop-col"><p class="drop-head">{esc(name)}</p>\n'
+        + "\n".join(f'            <a class="drop-plain" href="{root}services/{x}.html">{esc(SERVICE_BY_SLUG[x]["name"])}</a>' for x in slugs)
+        + "\n          </div>" for name, _sub, slugs in SERVICE_GROUPS)
+    services = (f'          <div class="drop-cols">\n{cols}\n          </div>\n'
+                f'          <a class="drop-all" href="{root}services.html">See all services</a>')
+    towns = "\n".join(f'            <a class="drop-plain" href="{root}service-areas/{t["slug"]}.html">{esc(t["name"])}</a>' for t in TOWNS)
+    areas = f'          <div class="drop-grid2">\n{towns}\n          </div>\n          <a class="drop-all" href="{root}service-areas.html">Map and all service areas</a>'
+    posts = sorted(POSTS, key=lambda p: p["date"], reverse=True)[:4]
+    blog = nav_links(root, [(f'blog/{x["slug"]}.html', x["title"], "") for x in posts]) + f'\n          <a class="drop-all" href="{root}blog.html">All articles</a>'
+    return "\n".join([
+        '<nav class="nav" aria-label="Main">',
+        item("services.html", "Services", services, wide=True),
+        item("our-work.html", "Our Work", nav_links(root, [
+            ("our-work.html#videos-title", "Videos", "Watch a full install, sped up"),
+            ("our-work.html#installs-title", "TV installs", "Photos of recent TV mounting jobs"),
+            ("our-work.html#ba-title", "Before & after", "Repairs, painting and more"),
+        ])),
+        item("property-managers.html", "Property Managers", nav_links(root, [
+            ("property-managers.html#pm-services", "What we handle", "Turnovers, repairs and make-ready work"),
+            ("property-managers.html#pm-how", "How work orders work", "From your request to the finished job"),
+            ("request-estimate.html", "Send a work order", "Takes about 2 minutes"),
+        ])),
+        item("service-areas.html", "Service Areas", areas),
+        item("about.html", "About", nav_links(root, [
+            ("about.html#about-title", "Who we are", "Locally owned, based in Lexington"),
+            ("about.html#approach-title", "Our approach", "How we work in your home"),
+            ("index.html#reviews", "Reviews", "What our customers say"),
+            ("index.html#faq", "FAQ", "Answers to common questions"),
+        ])),
+        item("blog.html", "Blog", blog),
+        item("contact.html", "Contact", nav_links(root, [
+            ("request-estimate.html", "Get a free estimate", "Tell us the job and add photos"),
+            ("contact.html#message", "Send a message", "Questions about anything else"),
+        ])),
+        "    </nav>",
+    ])
+
+
 def footer_areas(root):
     items = "\n".join(f'          <li><a href="{root}service-areas/{t["slug"]}.html">{esc(t["name"])}, KY</a></li>' for t in TOWNS)
     return f'<nav class="footer-col" aria-label="Service areas">\n        <h3>Service Areas</h3>\n        <ul>\n{items}\n        </ul>\n      </nav>'
@@ -68,6 +120,33 @@ def service_cards(root, slugs=None):
     return '      <ul class="services-grid">\n' + "\n".join(items) + "\n      </ul>"
 
 
+# Extra homepage tiles for jobs that have no service page yet: (name, icon, link, photo or None)
+HOME_EXTRA_TILES = [
+    ("Faucets & Toilets", "s-drop", "request-estimate.html?service=faucets-and-toilets", None),
+    ("Garage Doors", "s-garage", "request-estimate.html?service=garage-doors", None),
+    ("Something Else", "i-plus", "request-estimate.html?service=other", None),
+]
+
+
+def service_tiles(root):
+    """Compact homepage service tiles: photo on top, dark bar with icon, name and arrow."""
+    rows = []
+    for s in SERVICES:
+        img = f"images/services/{s['slug']}.webp"
+        rows.append((s["name"], s["icon"], f"{root}services/{s['slug']}.html", img if (ROOT / img).exists() else None))
+    for n, ic, href, ph in HOME_EXTRA_TILES:
+        auto = "images/services/" + re.sub(r"[^a-z]+", "-", n.lower()).strip("-") + ".webp"   # e.g. garage-doors.webp
+        rows.append((n, ic, f"{root}{href}", ph or (auto if (ROOT / auto).exists() else None)))
+    items = []
+    for name, ic, href, ph in rows:
+        photo = (f'<img class="svc-tile-photo" src="{root}{ph}" width="1536" height="1024" loading="lazy" decoding="async" alt="">' if ph
+                 else f'<span class="svc-tile-photo svc-tile-empty">{icon(ic)}</span>')
+        items.append(f'        <li><a class="svc-tile" href="{href}">{photo}'
+                     f'<span class="svc-tile-bar"><span class="svc-tile-icon">{icon(ic)}</span>'
+                     f'<span class="svc-tile-name">{esc(name)}</span><span class="svc-tile-go">{icon("i-arrow")}</span></span></a></li>')
+    return '      <ul class="svc-tiles">\n' + "\n".join(items) + "\n      </ul>"
+
+
 def town_links(root, slugs=None, current=None):
     items = []
     for t in (TOWN_BY_SLUG[x] for x in slugs) if slugs else TOWNS:
@@ -77,11 +156,35 @@ def town_links(root, slugs=None, current=None):
     return '        <ul class="town-list">\n' + "\n".join(items) + "\n        </ul>"
 
 
-def quote_block(root, title="Send us photos, get a quote", page_name="Home", town=None):
+ESTIMATE_PAGE = "request-estimate.html"
+
+
+def quote_block(root, title="Ready to get your project done?", page_name="Home", town=None, query=""):
+    """Compact call to action that sends people to the dedicated estimate page."""
+    if town and not query:
+        query = f"?city={town}"
+    return f"""  <!-- f) Estimate call to action: the form itself lives on /request-estimate -->
+  <section class="alt estimate-cta" id="quote" aria-labelledby="quote-title">
+    <div class="wrap estimate-cta-inner">
+      <div>
+        <h2 id="quote-title">{esc(title)}</h2>
+        <p>Tell us what you need, add a few photos if you like, and get a free estimate. It takes about 2 minutes.</p>
+      </div>
+      <div class="estimate-cta-actions">
+        <a class="btn btn-yellow" href="{root}{ESTIMATE_PAGE}{esc(query)}">Get a Free Estimate{icon("i-arrow")}</a>
+        <a class="btn btn-outline-dark" data-tel href="#">{icon("i-phone")}<span data-phone></span></a>
+      </div>
+    </div>
+  </section>"""
+
+
+def contact_form(root):
+    """The Contact page keeps its own message form (Netlify form "contact")."""
     q = part("quote.html")
-    q = q.replace("{{quote_title}}", esc(title)).replace("{{page_name}}", esc(page_name))
-    if town:
-        q = q.replace(f"<option>{town}</option>", f"<option selected>{town}</option>")
+    q = q.replace("{{quote_title}}", "Send us a message").replace("{{page_name}}", "Contact")
+    q = q.replace('name="estimate" method="POST"', 'name="contact" method="POST"')
+    q = q.replace('<input type="hidden" name="form-name" value="estimate">', '<input type="hidden" name="form-name" value="contact">')
+    q = q.replace('id="quote" aria-labelledby="quote-title"', 'id="message" aria-labelledby="quote-title"')
     return q
 
 
@@ -110,32 +213,38 @@ def steps_block():
   </section>"""
 
 
-HERO_BG_DEFAULT = "images/blog/fall-home-checklist.webp"
+CALL_NOW = ("Call Now", "tel")
+ESTIMATE = ("Get a Free Estimate", "#quote")
 
 
-def page_hero(root, crumbs, h1, lede, kicker=None, kicker_icon="i-pin", bg=HERO_BG_DEFAULT):
+def page_hero(root, crumbs, h1, lede, eyebrow=None, bg=None, pos="50% 50%", overlay=None,
+              size="md", actions=(ESTIMATE, CALL_NOW), side="", h1_html=None):
+    """Interior page header. Each page picks its own photo, crop, overlay, height and buttons."""
     trail = [f'<a href="{root}index.html">Home</a>']
     for label, href in crumbs[:-1]:
         trail.append(f'<a href="{href}">{esc(label)}</a>')
     trail.append(f'<span aria-current="page">{esc(crumbs[-1][0])}</span>')
-    kick = f'<p class="hero-kicker">{icon(kicker_icon)}{esc(kicker)}</p>' if kicker else ""
-    photo = (f'\n    <div class="page-hero-bg" aria-hidden="true"><img src="{root}{bg}" width="1600" height="900" fetchpriority="high" alt=""></div>'
-             if bg and (ROOT / bg).exists() else "")
-    return f"""  <div class="page-hero on-choc{' has-bg' if photo else ''}">{photo}
-    <div class="wrap">
-      <nav class="breadcrumb" aria-label="Breadcrumb">{' <span aria-hidden="true">/</span> '.join(trail)}</nav>
-      {kick}
-      <h1>{esc(h1)}</h1>
-      <p class="lede">{esc(lede)}</p>
-      <div class="hero-actions">
-        <a class="btn btn-yellow" href="#quote">Get a Free Estimate{icon("i-arrow")}</a>
-        <a class="btn btn-outline" data-tel href="#">{icon("i-phone")}Call Now</a>
-      </div>
-      <ul class="trust-line">
-        <li>{icon("i-check")}Free estimates</li>
-        <li>{icon("i-check")}Reply within 1 business day</li>
-        <li>{icon("i-check")}Insured</li>
-      </ul>
+    has_bg = bool(bg) and (ROOT / bg).exists()
+    photo = (f'\n    <img class="page-hero-img" src="{root}{bg}" alt="" fetchpriority="high">'
+             '\n    <div class="page-hero-overlay" aria-hidden="true"></div>') if has_bg else ""
+    style = [f"--ph-pos:{pos}"] + ([f"--ph-overlay:{overlay}"] if overlay is not None else [])
+    btns = []
+    for i, (label, href) in enumerate(actions):
+        cls = "btn btn-yellow" if i == 0 else "btn btn-outline"
+        if href == "tel":
+            btns.append(f'<a class="{cls}" data-tel href="#">{icon("i-phone")}{esc(label)}</a>')
+        else:
+            btns.append(f'<a class="{cls}" href="{href}">{esc(label)}</a>')
+    btn_html = f'\n        <div class="hero-actions">{"".join(btns)}</div>' if btns else ""
+    eb = f'\n        <p class="ph-eyebrow">{esc(eyebrow)}</p>' if eyebrow else ""
+    classes = "page-hero on-choc ph-" + size + (" has-bg" if has_bg else "") + (" has-side" if side else "")
+    return f"""  <div class="{classes}" style="{';'.join(style)}">{photo}
+    <div class="wrap ph-inner">
+      <div class="ph-copy">
+        <nav class="breadcrumb" aria-label="Breadcrumb">{' <span aria-hidden="true">/</span> '.join(trail)}</nav>{eb}
+        <h1>{h1_html or esc(h1)}</h1>
+        <p class="lede">{esc(lede)}</p>{btn_html}
+      </div>{side}
     </div>
   </div>"""
 
@@ -146,9 +255,8 @@ def aside_card(root):
         <h2>Get a clear price</h2>
         <ul>
           <li>{icon("i-camera")}Send a few photos</li>
-          <li>{icon("i-clock")}Reply within 1 business day</li>
           <li>{icon("i-tag")}Free, no obligation</li>
-          <li>{icon("i-shield")}Insured</li>
+          <li>{icon("i-check")}Upfront pricing</li>
         </ul>
         <a class="btn btn-yellow" href="#quote">Get a Free Estimate</a>
         <p class="side-offer" data-offer-only>New customer? <a href="#offer" data-open-offer>$50 off your first job</a></p>
@@ -168,59 +276,110 @@ WORK = [
 ]
 
 
-def work_gallery(root):
+def gallery_items(root, tags=None):
     items = []
     for slug, w, h, tag, title, alt in WORK:
+        if tags and tag not in tags:
+            continue
         items.append(f"""        <li><button class="shot" type="button" data-full="{root}images/work/{slug}.webp" data-title="{esc(title)}">
           <img src="{root}images/work/{slug}.webp" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}">
           <span class="ba ba-before">Before</span><span class="ba ba-after">After</span>
           <span class="shot-caption"><span><span class="shot-tag">{esc(tag)}</span>{esc(title)}</span><span class="shot-zoom">{icon("i-zoom")}</span></span>
         </button></li>""")
+    return items
+
+
+# Real install photos (single "after" shots): file in images/installs/, w, h, caption, alt
+INSTALL_PHOTOS = [
+    ("gas-fireplace-tv", 900, 1200, "TV above a gas fireplace", "Flat-screen TV mounted on a green wall above a white fireplace mantel"),
+    ("mantel-built-ins-tv", 900, 1200, "TV over a mantel between built-ins", "TV mounted above a white mantel between built-in bookshelves"),
+    ("large-living-room-tv", 1200, 900, "Large living room TV", "Large TV mounted on a yellow living room wall"),
+    ("wood-panel-wall-tv", 900, 1200, "TV on a wood-paneled wall", "TV mounted on a wood-paneled basement wall"),
+    ("small-living-room-tv", 900, 1200, "TV in a small living room", "TV mounted on a beige wall in a small living room"),
+    ("apartment-bedroom-tv", 900, 1200, "Apartment TV mount", "TV mounted on a white apartment wall next to a door"),
+]
+
+
+def install_grid(root, photos=INSTALL_PHOTOS):
+    items = "\n".join(
+        f"""        <li><button class="shot photo-shot" type="button" data-full="{root}images/installs/{f}.webp" data-title="{esc(t)}">
+          <img src="{root}images/installs/{f}.webp" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}">
+          <span class="shot-caption"><span>{esc(t)}</span><span class="shot-zoom">{icon("i-zoom")}</span></span>
+        </button></li>""" for f, w, h, t, alt in photos)
+    return f'      <ul class="photo-grid">\n{items}\n      </ul>'
+
+
+def video_feature(root, v, heading, text, level="h2"):
+    f, poster, title = v
+    return f"""      <div class="video-feature">
+        <figure class="video-card has-cover"><video playsinline preload="none" poster="{root}images/videos/{esc(poster)}" aria-label="{esc(title)}">
+          <source src="{root}images/videos/{esc(f)}" type="video/mp4"></video>
+          <button class="video-cover" type="button" aria-label="Play video: {esc(title)}">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+            <span class="video-cover-text"><strong>Before to finished</strong><span>Time-lapse of a real install</span></span>
+          </button></figure>
+        <div class="video-copy">
+          <p class="eyebrow">{icon("s-tv")}Watch us work</p>
+          <{level}>{esc(heading)}</{level}>
+          <p>{esc(text)}</p>
+          <a class="btn btn-yellow" href="#quote">Get a Free Estimate</a>
+        </div>
+      </div>"""
+
+
+def work_gallery(root):
+    items = gallery_items(root)
     return f"""  <!-- Our work: real before/after photos -->
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">{icon("i-camera")}Our work</p>
-        <h2 id="work-title">Before and after</h2>
-        <p>Real jobs, real homes. Tap a photo to open it, then tap again to zoom in on the details.</p>
+        <h2 id="work-title">Real Work. Real Results.</h2>
+        <p>See the difference Busy Beaver makes in homes across Central Kentucky.</p>
       </div>
       <ul class="gallery">
 {chr(10).join(items)}
       </ul>
+      <div class="work-foot"><a class="btn btn-yellow" href="{root}services.html">Explore Our Services</a></div>
     </div>
   </section>"""
 
 
-# ---------- hero: looping workbench video behind the headline ----------
+# Before/after pairs for the drag-to-compare cards: (file stem in images/work/compare/, title, before alt, after alt)
+COMPARE = [
+    ("floating-shelves", "Floating shelves", "Wall with three hidden shelf brackets installed", "Three wood floating shelves on the wall"),
+    ("tv-over-fireplace", "TV over the fireplace", "Empty wall above a fireplace mantel", "TV mounted above the fireplace"),
+    ("porch-handrail", "Front step handrail", "Front step with no railing", "Black metal handrail by the front step"),
+]
 
-HERO_VIDEO = ROOT / "images" / "hero" / "workbench-loop.mp4"
 
-
-def video_hero(root):
-    return f"""<!-- a) Hero: the workbench video plays on a loop behind the headline (still frame with reduced motion) -->
-  <section class="video-hero on-choc" aria-labelledby="hero-title">
-    <video class="hero-video" muted loop playsinline preload="none" poster="{root}images/hero/workbench-poster.jpg"
-           data-src="{root}images/hero/workbench-loop.mp4" aria-hidden="true" tabindex="-1"></video>
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="hero-kicker">{icon("i-pin")}Handyman in Lexington, KY</p>
-        <h1 id="hero-title">Busy fixing <span class="hl">Lexington</span>, one home at a time.</h1>
-        <p class="lede">Repairs, installs and small upgrades for homes in Lexington and nearby Central Kentucky towns. Send us a few photos and get a clear price before we start.</p>
-        <div class="hero-actions">
-          <a class="btn btn-yellow" href="#quote">Get a Free Estimate{icon("i-arrow")}</a>
-          <a class="btn btn-outline" data-tel href="#">{icon("i-phone")}Call Now</a>
+def compare_section(root):
+    """Dark panel with drag-to-compare before/after cards (homepage)."""
+    cards = "\n".join(f"""        <li class="cmp-item">
+          <div class="cmp" style="--pos:50%">
+            <img src="{root}images/work/compare/{f}-after.webp" width="636" height="753" loading="lazy" alt="After: {esc(aa)}">
+            <div class="cmp-before"><img src="{root}images/work/compare/{f}-before.webp" width="636" height="753" loading="lazy" alt="Before: {esc(ba)}"></div>
+            <span class="cmp-tag cmp-tag-before">Before</span><span class="cmp-tag cmp-tag-after">After</span>
+            <span class="cmp-line" aria-hidden="true"><span class="cmp-handle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: {esc(t)}">
+          </div>
+          <div class="cmp-meta"><strong>{esc(t)}</strong><span>Drag to compare</span></div>
+        </li>""" for f, t, ba, aa in COMPARE)
+    return f"""  <!-- Our work: drag-to-compare before/after -->
+  <section class="cmp-section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="cmp-panel">
+        <div class="section-head center">
+          <p class="cmp-eyebrow">A closer look</p>
+          <h2 id="work-title">A clean finish. A clear difference.</h2>
+          <p>Real jobs around Lexington. Drag the slider to see each one before and after.</p>
         </div>
-        <ul class="trust-line">
-          <li>{icon("i-check")}Reliable</li>
-          <li>{icon("i-check")}Local</li>
-          <li>{icon("i-check")}Quality Work</li>
+        <ul class="cmp-grid">
+{cards}
         </ul>
+        <div class="cmp-foot"><a class="btn btn-yellow" href="{root}our-work.html">See more of our work{icon("i-arrow")}</a></div>
       </div>
     </div>
-    <button class="video-toggle" type="button" aria-label="Pause background video" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="ic-play" d="M8 5v14l11-7z"/></svg>
-    </button>
   </section>"""
 
 
@@ -244,11 +403,11 @@ def review_card(r, hidden=False):
 
 def reviews_section(root):
     r = RATING
-    head = f"""<section id="reviews" class="reviews" aria-labelledby="reviews-title">
+    head = f"""<section id="reviews" class="reviews alt" aria-labelledby="reviews-title">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">{icon("i-star")}Reviews</p>
-        <h2 id="reviews-title">What our neighbors say</h2>
+        <h2 id="reviews-title">What Our Customers Say.</h2>
       </div>"""
     if not REVIEWS:
         return f"""<!-- c) Reviews: rating from our Thumbtack profile; add review texts in src/reviews.py -->
@@ -285,7 +444,7 @@ def reviews_section(root):
     </div>
 {chr(10).join(tracks)}
     <div class="wrap">
-      <div class="rating-line">{stars_row()}<p><strong>{r["score"]} out of 5</strong> · {r["count"]} reviews on {r["source"]} · {r["badge"]}</p></div>
+      <p class="rating-line">Reviews copied word for word from our customers on {r["source"]}.</p>
     </div>
   </section>"""
 
@@ -348,7 +507,7 @@ def map_svg(root):
 def area_checker(root):
     zips = ";".join(f"{town}:{','.join(z)}" for town, z in SERVED_ZIPS.items())
     return f"""  <!-- g) Service area: ZIP check + map -->
-  <section class="area-check" id="areas" aria-labelledby="areas-title">
+  <section class="area-check alt" id="areas" aria-labelledby="areas-title">
     <div class="wrap area-check-grid">
       <div class="area-copy">
         <p class="eyebrow">{icon("i-pin")}Ready when you are</p>
@@ -371,7 +530,7 @@ def area_checker(root):
         {map_svg(root)}
         <div class="map-beaver" aria-hidden="true">
           <span class="bubble">We might be right<br>down the road!</span>
-          <img src="{root}images/brand/mascot.webp" width="613" height="678" alt="" loading="lazy">
+          <img src="{root}images/brand/mascot.webp" width="626" height="693" alt="" loading="lazy">
         </div>
       </div>
     </div>
@@ -380,7 +539,7 @@ def area_checker(root):
 
 # ---------- page shell ----------
 
-def render(path, title, description, main, root, schema="", noindex=False):
+def render(path, title, description, main, root, schema="", noindex=False, cta_query="", minimal=False, footer_cta=True):
     head = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -404,13 +563,22 @@ def render(path, title, description, main, root, schema="", noindex=False):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 """
-    footer = (part("footer.html")
-              .replace("{{footer_services}}", footer_services(root))
-              .replace("{{footer_areas}}", footer_areas(root)))
-    doc = (head + part("sprite.html") + "\n" + part("header.html") + "\n<main id=\"main\">\n"
+    if minimal:
+        header, footer, script = part("header-minimal.html"), part("footer-minimal.html"), "estimate.js"
+    else:
+        header = part("header.html").replace("{{main_nav}}", main_nav(root))
+        footer = (part("footer.html")
+                  .replace("{{footer_services}}", footer_services(root))
+                  .replace("{{footer_areas}}", footer_areas(root)))
+        if not footer_cta:  # the page ends with its own call to action
+            footer = re.sub(r'<!-- j\) CTA \+ footer -->\s*<section class="cta-band".*?</section>\s*', "", footer, count=1, flags=re.S)
+        script = "site.js"
+    doc = (head + part("sprite.html") + "\n" + header + "\n<main id=\"main\">\n"
            + main + "\n</main>\n\n" + footer
-           + f'\n<script src="{root}assets/site.js"></script>\n</body>\n</html>\n')
+           + f'\n<script src="{root}assets/{script}"></script>\n</body>\n</html>\n')
     doc = doc.replace("{{root}}", root)
+    # Every estimate button opens the dedicated estimate page
+    doc = doc.replace('href="#quote"', f'href="{root}{ESTIMATE_PAGE}{esc(cta_query)}"')
     # Contact details straight into the HTML (works without JavaScript, readable by Google)
     doc = doc.replace('data-tel href="#"', f'data-tel href="tel:{PHONE_TEL}"')
     doc = re.sub(r'(<(\w+)[^>]*\bdata-phone\b[^>]*>)(</\2>)', lambda m: m.group(1) + PHONE_DISPLAY + m.group(3), doc)
@@ -428,7 +596,7 @@ def build_home():
     root = ""
     before = (SRC / "pages" / "home-before-quote.html").read_text()
     after = (SRC / "pages" / "home-after-quote.html").read_text()
-    before = re.sub(r'      <ul class="services-grid">.*?</ul>', lambda m: service_cards(root), before, flags=re.S)
+    before = re.sub(r'      <ul class="services-grid">.*?</ul>', lambda m: service_tiles(root), before, flags=re.S)
     before = before.replace(
         '<a class="btn btn-yellow" href="#quote">Get a Free Estimate<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>\n        <p>Don\'t see your job?',
         '<a class="btn btn-outline-dark" href="services.html">See all services</a>\n        <p>Don\'t see your job?')
@@ -437,26 +605,37 @@ def build_home():
     after = re.sub(r'<a class="btn btn-outline-dark" href="blog/" data-soon>Visit the blog</a>', '<a class="btn btn-outline-dark" href="blog.html">Visit the blog</a>', after)
     after = after.replace('<a class="btn btn-yellow" href="#quote">Check my address</a>',
                           '<a class="btn btn-yellow" href="service-areas.html">See all service areas</a>')
-    before = before.replace("{{work_gallery}}", work_gallery(root))
+    before = before.replace("{{work_gallery}}", compare_section(root))
     before = before.replace("{{reviews}}", reviews_section(root))
-    if HERO_VIDEO.exists():
-        before = re.sub(r"  <!-- a\) Hero -->.*?\n  </div>\n(?=\n  <!-- b\))", lambda m: "  " + video_hero(root) + "\n", before, count=1, flags=re.S)
-    main = before + "\n\n" + quote_block(root) + "\n\n" + after
+    # Blog preview stays on the blog page; the homepage ends with the estimate form
+    after = re.sub(r'\n*  <!-- i\) Blog preview.*', "", after, flags=re.S)
+    main = before + "\n\n" + after + "\n\n" + quote_block(root)
     render("index.html", "Busy Beaver Handyman | Handyman in Lexington, KY",
            "Busy Beaver Handyman fixes, installs and maintains homes in Lexington, KY and nearby towns: Nicholasville, Georgetown, Versailles, Winchester, Richmond and Paris. Send photos for a free estimate.",
            main, root, schema=part("schema.html"))
 
 
+SERVICE_GROUPS = [
+    ("Repairs", "Fix what's broken, sticking or worn out.", ["general-repairs", "drywall-repair", "doors-and-locks"]),
+    ("Installations", "Mounted, assembled and hooked up right.", ["tv-mounting", "lights-and-fixtures", "furniture-assembly"]),
+    ("Painting & upkeep", "Fresh walls, clear gutters, less clutter.", ["painting", "gutter-cleaning", "junk-removal"]),
+]
+
+
 def build_services_hub():
     root = ""
-    main = page_hero(root, [("Services", "")], "Handyman services in Lexington, KY",
-                     "Repairs, installs and upkeep for homes across Lexington and nearby Central Kentucky towns. Pick a service to see what's included, or send us your whole list.",
-                     kicker="Services") + f"""
+    groups = "\n".join(f"""      <div class="svc-group">
+        <div class="svc-group-head"><h2>{esc(name)}</h2><p>{esc(sub)}</p></div>
+{service_cards(root, slugs)}
+      </div>""" for name, sub, slugs in SERVICE_GROUPS)
+    main = page_hero(root, [("Services", "")], "Expert Help for Your Home.",
+                     "From small repairs to professional installations, Busy Beaver makes home maintenance simple.",
+                     eyebrow="Professional Handyman Services", bg="images/pages/services.webp", pos="50% 30%") + f"""
 
-  <section aria-labelledby="all-services">
-    <div class="wrap">
-      <div class="section-head"><h2 id="all-services">Everything we can take off your list</h2><p>Most visits cover a few jobs at once. Tell us everything and we'll plan the day around it.</p></div>
-{service_cards(root)}
+  <section aria-label="Our services">
+    <div class="wrap svc-groups">
+{groups}
+      <p class="note svc-foot">Don't see your job? <a href="#quote">Ask anyway.</a> If it's not for us, we'll say so.</p>
     </div>
   </section>
 
@@ -468,13 +647,184 @@ def build_services_hub():
            main, root)
 
 
+def service_types(root, s):
+    """Cards for the kinds of jobs within a service (hover: yellow bar, filled icon, arrow)."""
+    subs = [x for x in SUBSERVICES if x["parent"] == s["slug"]]
+    if subs:
+        items = [(x["icon"], x["name"], x["card"], f"{root}services/{x['slug']}.html") for x in subs]
+    elif s.get("types"):
+        est = f"{root}{ESTIMATE_PAGE}?service={s['slug']}"
+        items = [(ic, t, d, est) for ic, t, d in s["types"]]
+    else:
+        return ""
+    cards = "\n".join(
+        f'        <li><a class="type-card" href="{href}"><span class="type-icon">{icon(ic)}</span>'
+        f'<span class="type-arrow" aria-hidden="true">{icon("i-arrow")}</span>'
+        f'<h3>{esc(t)}</h3><p>{esc(d)}</p></a></li>' for ic, t, d, href in items)
+    return f"""
+
+  <section class="alt" aria-labelledby="types-title">
+    <div class="wrap">
+      <div class="section-head center"><p class="eyebrow">{icon(s["icon"])}{esc(s["name"])}</p><h2 id="types-title">{esc(s["name"])} for every space.</h2>
+        <p>From a bedroom TV to a full office setup, every install gets the same clean, level, secure work.</p></div>
+      <ul class="type-grid">
+{cards}
+      </ul>
+    </div>
+  </section>"""
+
+
+def service_video(root, s):
+    v = next((x for x in VIDEOS if x[0] == s.get("video") and (ROOT / "images" / "videos" / x[0]).exists()), None)
+    if not v:
+        return ""
+    return f"""
+
+  <section class="alt" aria-labelledby="svc-video-title">
+    <div class="wrap">
+{video_feature(root, v, "A fireplace install, start to finish.", "A real job, sped up: we planned the height, mounted the bracket level into the wall and hung the TV above the fireplace.").replace("<h2>", '<h2 id="svc-video-title">')}
+    </div>
+  </section>"""
+
+
+def service_work(root, s):
+    if s.get("install_photos"):
+        grid = install_grid(root)
+        sub = "Real TV installs from homes and apartments we've worked in. Tap a photo to see it full size."
+    else:
+        items = gallery_items(root, s.get("work_tags")) if s.get("work_tags") else []
+        if not items:
+            return ""
+        grid = '      <ul class="gallery gallery-even">\n' + "\n".join(items) + "\n      </ul>"
+        sub = "Real jobs, before and after. Tap a photo to zoom in."
+    return f"""
+
+  <section class="work" aria-labelledby="svc-work-title">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">{icon("i-camera")}Our work</p><h2 id="svc-work-title">Recent installs around Lexington.</h2>
+        <p>{sub}</p></div>
+{grid}
+      <div class="work-foot"><a class="btn btn-outline-dark" href="{root}our-work.html">See all our work</a></div>
+    </div>
+  </section>"""
+
+
+def service_process(s):
+    if not s.get("process"):
+        return steps_block()
+    steps = "\n".join(f"        <li><h3>{esc(t)}</h3><p>{esc(d)}</p></li>" for t, d in s["process"])
+    return f"""  <section aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head center"><h2 id="how-title">How the installation goes</h2><p>No surprises, from the first hole to the last cable.</p></div>
+      <ol class="steps steps-4">
+{steps}
+      </ol>
+    </div>
+  </section>"""
+
+
+def service_related(root, s):
+    posts = [p for p in POSTS if p["slug"] in s.get("related_posts", [])]
+    if not posts:
+        return ""
+    links = "\n".join(f'        <li><a class="related-card" href="{root}blog/{p["slug"]}.html"><strong>{esc(p["title"])}</strong><span>{esc(p["category"])} · {read_time(p)} min read</span></a></li>' for p in posts)
+    return f"""
+
+  <section aria-labelledby="related-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="related-title">Helpful reading</h2></div>
+      <ul class="related-grid">
+{links}
+      </ul>
+    </div>
+  </section>"""
+
+
+def service_split_hero(root, s):
+    """Light hero: headline on the left, a real job photo on the right with two small badges."""
+    h = s["hero"]
+    rating = (f'<span class="stars" aria-hidden="true">{icon("i-star") * 5}</span><strong>{esc(h["rating"])}</strong><span aria-hidden="true">&middot;</span>'
+              if h.get("rating") else "")
+    badges = "".join(f'\n        <div class="split-badge split-badge-{pos}"><strong>{esc(h[k][0])}</strong><span>{esc(h[k][1])}</span></div>'
+                     for k, pos in (("badge_top", "top"), ("badge_bottom", "bottom")) if h.get(k))
+    return f"""  <div class="split-hero">
+    <div class="wrap split-hero-grid">
+      <div class="split-hero-copy">
+        <nav class="breadcrumb dark" aria-label="Breadcrumb"><a href="{root}index.html">Home</a> <span aria-hidden="true">/</span> <a href="{root}services.html">Services</a> <span aria-hidden="true">/</span> <span aria-current="page">{esc(s["name"])}</span></nav>
+        <p class="split-pill"><span class="dot" aria-hidden="true"></span>Busy Beaver Handyman</p>
+        <h1>{esc(h["h1"])} <span class="accent">{esc(h["accent"])}</span></h1>
+        <p class="lede">{esc(h["lede"])}</p>
+        <div class="hero-actions">
+          <a class="btn btn-yellow" href="#quote">Get a Free Estimate{icon("i-arrow")}</a>
+          <a class="btn btn-outline-dark" data-tel href="#">{icon("i-phone")}Call Now</a>
+        </div>
+        <p class="split-rating">{rating}Call or text <a data-tel href="#" data-phone></a></p>
+      </div>
+      <figure class="split-photo">
+        <img src="{root}{h.get("src") or f'images/installs/{h["photo"]}.webp'}" width="{h.get("photo_w", 900)}" height="{h.get("photo_h", 1200)}" fetchpriority="high" alt="{esc(h["alt"])}">{badges}
+      </figure>
+    </div>
+  </div>"""
+
+
+def service_trust(s):
+    """Feature pills and counting figures between the hero and the job types."""
+    out = ""
+    if s.get("pills"):
+        pills = "\n".join(f'        <li>{icon(i)}{esc(t)}</li>' for i, t in s["pills"])
+        out += f"""
+  <section class="pill-strip" aria-label="Why choose us">
+    <ul class="wrap pill-list">
+{pills}
+    </ul>
+  </section>"""
+    if s.get("stats"):
+        stats = "\n".join(
+            f'        <li><strong class="stat-num" data-count="{n}" data-prefix="{esc(pre)}" data-suffix="{esc(suf)}">{esc(pre)}{n}{esc(suf)}</strong><span>{esc(label)}</span></li>'
+            for n, pre, suf, label in s["stats"])
+        out += f"""
+  <section class="stat-strip" aria-label="Busy Beaver in numbers">
+    <ul class="wrap stat-list">
+{stats}
+    </ul>
+  </section>"""
+    return out
+
+
 def build_service(s):
     root = "../"
     others = [x["slug"] for x in SERVICES if x["slug"] != s["slug"]][:3]
     checklist = "\n".join(f'          <li>{icon("i-check")}{esc(i)}</li>' for i in s["includes"])
     body = "\n".join(f"        <p>{esc(p)}</p>" for p in s["body"])
-    main = page_hero(root, [("Services", f"{root}services.html"), (s["name"], "")], s["title"], s["intro"],
-                     kicker=s["name"], kicker_icon=s["icon"], bg=f"images/services/{s['slug']}.webp") + f"""
+    extra = ""
+    if s.get("mount"):
+        extra += "\n        <h2>Do you need to buy your own mount?</h2>\n" + "\n".join(f"        <p>{esc(p)}</p>" for p in s["mount"])
+    if s.get("walls"):
+        walls = "\n".join(f'          <li>{icon("i-check")}{esc(w)}</li>' for w in s["walls"])
+        extra += f"""
+        <h2>Wall types we work with</h2>
+        <ul class="checklist checklist-1">
+{walls}
+        </ul>
+        <p class="walls-note">{esc(s.get("walls_note", ""))}</p>"""
+    faqs = s["faq"] + s.get("more_faq", [])
+    hero = service_split_hero(root, s) if s.get("hero") else page_hero(
+        root, [("Services", f"{root}services.html"), (s["name"], "")], s["title"], s["intro"],
+        eyebrow=s["name"], bg=f"images/services/{s['slug']}.webp", pos="60% 40%")
+    if s.get("why"):
+        cards = "\n".join(f'        <li class="why-card"><span class="why-icon">{icon(ic)}</span><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>' for ic, t, d in s["why"])
+        middle = f"""
+
+  <section aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="section-head center"><p class="split-pill"><span class="dot" aria-hidden="true"></span>Why choose us</p><h2 id="why-title">Why Lexington calls Busy Beaver.</h2></div>
+      <ul class="why-grid">
+{cards}
+      </ul>
+    </div>
+  </section>"""
+    else:
+        middle = f"""
 
   <section aria-labelledby="included-title">
     <div class="wrap content-grid">
@@ -484,34 +834,216 @@ def build_service(s):
 {checklist}
         </ul>
         <h2>How we do it</h2>
-{body}
+{body}{extra}
       </div>
 {aside_card(root)}
     </div>
-  </section>
-
-{steps_block()}
-
-{faq_block(s["faq"], f"{s['name']}: common questions")}
-
-  <section aria-labelledby="where-title">
+  </section>"""
+    near = f"""  <section aria-labelledby="where-title">
     <div class="wrap">
       <div class="section-head"><h2 id="where-title">{esc(s['name'])} near you</h2><p>We do this work in Lexington and the towns around it.</p></div>
 {town_links(root)}
     </div>
   </section>
+"""
+    process = "\n\n" + service_process(s)
+    if s.get("why"):  # redesigned page: no dark process cards, reviews near the end, town pills
+        process = ""
+        pills = "\n".join(f'        <li><a href="{root}service-areas/{t["slug"]}.html">{icon("i-pin")}{esc(t["name"])}</a></li>' for t in TOWNS)
+        near = f"""{reviews_section(root)}
 
-  <section class="alt" aria-labelledby="more-title">
+  <section class="area-pills" aria-labelledby="where-title">
+    <div class="wrap">
+      <div class="section-head center"><p class="split-pill"><span class="dot" aria-hidden="true"></span>Service area</p><h2 id="where-title">Serving Lexington and nearby.</h2></div>
+      <ul class="town-pills">
+{pills}
+      </ul>
+      <p class="area-note">Locally owned and based right here in Lexington. A little outside these towns? Reach out anyway, we can often make it work.</p>
+    </div>
+  </section>
+"""
+    main = hero + service_trust(s) + service_types(root, s) + middle + f"""{service_work(root, s)}{process}
+
+{faq_block(faqs, f"{s['name']}: common questions")}{service_video(root, s)}{service_related(root, s)}
+
+{near}
+{"" if any(x["parent"] == s["slug"] for x in SUBSERVICES) else f"""  <section class="alt" aria-labelledby="more-title">
     <div class="wrap">
       <div class="section-head"><h2 id="more-title">Often booked together</h2></div>
 {service_cards(root, others)}
     </div>
   </section>
-
-{quote_block(root, f"Get a {s['name']} quote", s["name"])}"""
+"""}
+{quote_block(root, f"Get a {s['name']} quote", s["name"], query=f"?service={s['slug']}")}"""
     render(f"services/{s['slug']}.html", f"{s['title']} | Busy Beaver Handyman",
            f"{s['intro']} Serving Lexington, Nicholasville, Georgetown and nearby towns. Free estimates from photos.",
-           main, root)
+           main, root, cta_query=f"?service={s['slug']}")
+
+
+def build_subservice(x):
+    """Detail page behind a job-type card, written to be easy to read before booking."""
+    root = "../"
+    parent = SERVICE_BY_SLUG[x["parent"]]
+    q = f"?service={x['parent']}"
+    check = lambda items: "\n".join(f'          <li>{icon("i-check")}{esc(i)}</li>' for i in items)
+    price = f'<p class="sub-price">{esc(x["price"])}</p>' if x.get("price") else ""
+    if x.get("sections"):
+        return build_subservice_custom(x, root, parent, q, check, price)
+    blocks = [f"""      <section class="sub-block" aria-labelledby="inc-title">
+        <h2 id="inc-title">{esc(x["included_title"])}</h2>
+        <p>{esc(x["included_intro"])}</p>
+        <ul class="checklist checklist-1">
+{check(x["included"])}
+        </ul>
+      </section>"""]
+    if x.get("mount"):
+        blocks.append('      <section class="sub-block" aria-labelledby="mount-title">\n        <h2 id="mount-title">Do you need to buy your own mount?</h2>\n'
+                      + "\n".join(f"        <p>{esc(p)}</p>" for p in MOUNT_TEXT) + "\n      </section>")
+    if x.get("walls"):
+        blocks.append(f"""      <section class="sub-block" aria-labelledby="walls-title">
+        <h2 id="walls-title">Wall types we work with</h2>
+        <p>Most homes around Lexington have drywall over wood studs, which is the simplest case. We also work with harder walls.</p>
+        <ul class="checklist checklist-1">
+{check(WALLS)}
+        </ul>
+        <p>{esc(WALLS_NOTE)}</p>
+      </section>""")
+    if x.get("special"):
+        blocks.append(f"""      <section class="sub-block" aria-labelledby="special-title">
+        <h2 id="special-title">{esc(x["special_title"])}</h2>
+        <p>{esc(x["special_intro"])}</p>
+        <ul class="checklist checklist-1">
+{check(x["special"])}
+        </ul>
+      </section>""")
+    steps = "\n".join(f"          <li><strong>{esc(a)}</strong> {esc(b)}</li>" for a, b in x["steps"])
+    blocks.append(f"""      <section class="sub-block" aria-labelledby="how-title">
+        <h2 id="how-title">How the installation goes</h2>
+        <ol class="sub-steps">
+{steps}
+        </ol>
+      </section>""")
+    blocks.append(f"""      <section class="sub-block" aria-labelledby="ready-title">
+        <h2 id="ready-title">What to have ready</h2>
+        <p>Nothing here is required, but it makes the visit quicker.</p>
+        <ul class="checklist checklist-1">
+{check(x["ready"])}
+        </ul>
+      </section>""")
+    faq = "\n".join(f'        <details>\n          <summary>{esc(a)}{icon("i-plus")}</summary>\n          <p>{esc(b)}</p>\n        </details>' for a, b in x["faq"])
+    rel = [y for y in SUBSERVICES if y["slug"] in x["related"]]
+    rel_html = "\n".join(f'        <li><a class="related-card" href="{root}services/{y["slug"]}.html"><strong>{esc(y["name"])}</strong><span>{esc(y["card"])}</span></a></li>' for y in rel)
+    rel_html += f'\n        <li><a class="related-card" href="{root}services/{parent["slug"]}.html"><strong>All {esc(parent["name"])}</strong><span>Every kind of TV install we do, with photos and a video.</span></a></li>'
+    main = f"""  <div class="sub-hero">
+    <div class="wrap">
+      <nav class="breadcrumb dark" aria-label="Breadcrumb"><a href="{root}index.html">Home</a> <span aria-hidden="true">/</span> <a href="{root}services.html">Services</a> <span aria-hidden="true">/</span> <a href="{root}services/{parent["slug"]}.html">{esc(parent["name"])}</a> <span aria-hidden="true">/</span> <span aria-current="page">{esc(x["name"])}</span></nav>
+      <h1>{esc(x["title"])}</h1>
+      <p class="lede">{esc(x["lede"])}</p>
+      <div class="hero-actions">
+        <a class="btn btn-yellow" href="#quote">Get a Free Estimate{icon("i-arrow")}</a>
+        <a class="btn btn-outline-dark" data-tel href="#">{icon("i-phone")}Call <span data-phone></span></a>
+      </div>
+      <p class="sub-note">Free estimate. You get the full price before any work begins.</p>
+    </div>
+  </div>
+
+  <div class="sub-body">
+    <div class="wrap">
+      <div class="sub-summary"><p>{esc(x["summary"])}</p>{price}</div>
+{chr(10).join(blocks)}
+      <section class="sub-block" aria-labelledby="faq-title">
+        <h2 id="faq-title">Common questions</h2>
+        <div class="faq sub-faq">
+{faq}
+        </div>
+      </section>
+      <section class="sub-block" aria-labelledby="rel-title">
+        <h2 id="rel-title">Related pages</h2>
+        <ul class="related-grid">
+{rel_html}
+        </ul>
+      </section>
+    </div>
+  </div>
+
+{quote_block(root, f"Get a free estimate for {x['name']}", x["name"], query=q)}"""
+    render(f"services/{x['slug']}.html", f"{x['title']} | Busy Beaver Handyman", x["lede"], main, root, cta_query=q)
+
+
+def sub_related(root, x, parent):
+    rel = [y for y in SUBSERVICES if y["slug"] in x["related"]]
+    out = "\n".join(f'        <li><a class="related-card" href="{root}services/{y["slug"]}.html"><strong>{esc(y["name"])}</strong><span>{esc(y["card"])}</span></a></li>' for y in rel)
+    return out + f'\n        <li><a class="related-card" href="{root}services/{parent["slug"]}.html"><strong>All {esc(parent["name"])}</strong><span>Every kind of TV install we do, with photos and a video.</span></a></li>'
+
+
+def cta_band(root, title, text, query):
+    """Dark closing call to action used on detail pages that have their own written content."""
+    return f"""  <section class="sub-cta" id="quote" aria-labelledby="quote-title">
+    <div class="wrap">
+      <h2 id="quote-title">{esc(title)}</h2>
+      <p>{esc(text)}</p>
+      <div class="sub-cta-actions">
+        <a class="btn btn-yellow" href="{root}{ESTIMATE_PAGE}{esc(query)}">Get a Free Estimate{icon("i-arrow")}</a>
+        <a class="btn btn-outline-light" data-tel href="#">{icon("i-phone")}Call <span data-phone></span></a>
+      </div>
+    </div>
+  </section>"""
+
+
+def build_subservice_custom(x, root, parent, q, check, price, crumb=None, related=None, path=None):
+    """Detail page with its own sections, written for that one job type."""
+    blocks = []
+    for i, sec in enumerate(x["sections"], 1):
+        body = []
+        if sec.get("intro"):
+            body.append(f"        <p>{esc(sec['intro'])}</p>")
+        body += [f"        <p>{esc(p)}</p>" for p in sec.get("paras", [])]
+        if sec.get("list"):
+            body.append(f'        <ul class="checklist checklist-1">\n{check(sec["list"])}\n        </ul>')
+        body += [f"        <p>{esc(p)}</p>" for p in sec.get("after", [])]
+        blocks.append(f'      <section class="sub-block" aria-labelledby="sec{i}-title">\n        <h2 id="sec{i}-title">{esc(sec["title"])}</h2>\n' + "\n".join(body) + "\n      </section>")
+    faq = "\n".join(f'        <details>\n          <summary>{esc(a)}{icon("i-plus")}</summary>\n          <p>{esc(b)}</p>\n        </details>' for a, b in x["faq"])
+    band_title, band_text = x.get("cta_band", (f"Get a free estimate for {x['name']}", "Tell us what you need and get a free estimate."))
+    if crumb is None:
+        crumb = (f'<a href="{root}services.html">Services</a> <span aria-hidden="true">/</span> '
+                 f'<a href="{root}services/{parent["slug"]}.html">{esc(parent["name"])}</a> <span aria-hidden="true">/</span> ')
+    if related is None:
+        related = sub_related(root, x, parent)
+    path = path or f"services/{x['slug']}.html"
+    main = f"""  <div class="sub-hero">
+    <div class="wrap">
+      <nav class="breadcrumb dark" aria-label="Breadcrumb"><a href="{root}index.html">Home</a> <span aria-hidden="true">/</span> {crumb}<span aria-current="page">{esc(x["name"])}</span></nav>
+      <h1>{esc(x["title"])}</h1>
+      <p class="lede">{esc(x["lede"])}</p>
+      <div class="hero-actions">
+        <a class="btn btn-yellow" href="#quote">Get a Free Estimate{icon("i-arrow")}</a>
+        <a class="btn btn-outline-dark" data-tel href="#">{icon("i-phone")}Call <span data-phone></span></a>
+      </div>
+      <p class="sub-note">Free estimate. You get the full price before any work begins.</p>
+    </div>
+  </div>
+
+  <div class="sub-body">
+    <div class="wrap">
+      <div class="sub-summary"><p>{esc(x["summary"])}</p>{price}</div>
+{chr(10).join(blocks)}
+      <section class="sub-block" aria-labelledby="faq-title">
+        <h2 id="faq-title">Common questions</h2>
+        <div class="faq sub-faq">
+{faq}
+        </div>
+      </section>
+      <section class="sub-block" aria-labelledby="rel-title">
+        <h2 id="rel-title">Related pages</h2>
+        <ul class="related-grid">
+{related}
+        </ul>
+      </section>
+    </div>
+  </div>
+
+{cta_band(root, band_title, band_text, q)}"""
+    render(path, f"{x['title']} | Busy Beaver Handyman", x["lede"], main, root, cta_query=q, footer_cta=False)
 
 
 def build_areas_hub():
@@ -520,14 +1052,15 @@ def build_areas_hub():
         f'        <li><a class="area-card" href="service-areas/{t["slug"]}.html"><strong>{icon("i-pin")}{esc(t["name"])}, KY</strong>'
         f'<span>{esc(t["county"])} · {esc(t["distance"])}</span></a></li>' for t in TOWNS)
     map_html = f'<figure class="map" style="margin:0">{map_svg(root)}<figcaption>Simplified map. Tap a town to see its page.</figcaption></figure>'
-    main = page_hero(root, [("Service Areas", "")], "Handyman service areas around Lexington, KY",
-                     "Based in Lexington and on the road every day to the towns around it. Find your town below.",
-                     kicker="Service Areas") + f"""
+    main = page_hero(root, [("Service Areas", "")], "Your Local Handyman, Wherever You Call Home.",
+                     "Professional handyman services in Lexington and surrounding Central Kentucky communities.",
+                     eyebrow="Proudly Serving Central Kentucky", bg="images/pages/service-areas.webp", pos="50% 55%", overlay=.5,
+                     actions=(ESTIMATE, CALL_NOW)) + f"""
 
   <section aria-labelledby="towns-title">
     <div class="wrap area-grid">
       <div>
-        <h2 id="towns-title">Towns we serve</h2>
+        <h2 id="towns-title">Choose your town</h2>
         <ul class="area-cards">
 {cards}
         </ul>
@@ -548,12 +1081,11 @@ def build_town(t):
     local = "\n".join(f"        <p>{esc(p)}</p>" for p in t["local"])
     nearby = town_links(root, t["nearby"])
     faqs = [
-        (f"How soon can you get to {t['name']}?", "We reply to every request within 1 business day, then offer you the next open time that fits your schedule."),
+        (f"How soon can you get to {t['name']}?", "We reply as soon as we can, usually within a business day, then offer you the next open time that fits your schedule."),
         (f"What jobs do you do in {t['name']}?", "Everything on our services list: general repairs, drywall, painting, TV mounting, furniture assembly, doors and locks, gutter cleaning, light fixtures and junk removal."),
-        ("Are you insured?", "Yes, Busy Beaver Handyman is insured. We're happy to send proof of coverage before the job."),
     ]
     main = page_hero(root, [("Service Areas", f"{root}service-areas.html"), (f"{t['name']}, KY", "")], t["title"], t["intro"],
-                     kicker=f"{t['county']} · {t['distance']}") + f"""
+                     eyebrow=f"{t['county']} · {t['distance']}", bg="images/pages/service-areas.webp", pos="50% 55%", overlay=.5) + f"""
 
   <section aria-labelledby="local-title">
     <div class="wrap content-grid">
@@ -590,55 +1122,29 @@ def build_town(t):
 
 def build_contact():
     root = ""
-    tiles = [
-        ("#quote", "i-clipboard", "Get a free estimate", "Takes about 2 minutes", ""),
-        ("#", "i-phone", "Call or text", '<span data-phone></span>', " data-tel"),
-        ("#quote", "i-camera", "Send photos", "Fastest way to a price", ""),
-        ("#", "i-chat", "Ask Busy Beaver", "Quick answers, right now", " data-open-helper"),
-    ]
-    tile_html = "\n".join(
-        f'          <li><a class="contact-tile" href="{h}"{extra}><span class="tile-icon">{icon(ic)}</span><strong>{t}</strong><span>{sub}</span></a></li>'
-        for h, ic, t, sub, extra in tiles)
-    main = f"""  <div class="contact-hero">
-    <div class="wrap contact-hero-grid">
-      <div>
-        <nav class="breadcrumb dark" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Contact</span></nav>
-        <p class="pill-label"><span class="dot" aria-hidden="true"></span>Contact Busy Beaver</p>
-        <h1>Let's get it <span class="hl-under">done.</span></h1>
-        <p class="lede">Pick whatever's easiest for you. We reply within 1 business day.</p>
-        <ul class="contact-tiles">
-{tile_html}
-        </ul>
-      </div>
-      <figure class="contact-photo">
-        <img src="images/blog/quote-from-photos.webp" width="1600" height="900" alt="Busy Beaver Handyman technician checking job photos by the company van">
-        <figcaption><img src="images/brand/beaver-head.webp" width="256" height="230" alt=""><span><strong>A real person reads every request.</strong> No call centers, no runaround.</span></figcaption>
-      </figure>
-    </div>
-  </div>
+    form = contact_form(root)
+    main = page_hero(root, [("Contact", "")], "Let's Get Your Project Done.",
+                     "Tell us what you need help with, and we'll get back to you with a free estimate.",
+                     eyebrow="Contact Busy Beaver", bg="images/pages/contact.webp", pos="50% 60%", overlay=.55,
+                     size="sm", actions=()) + f"""
 
-  <section class="alt" aria-labelledby="next-title">
+  <section class="contact-info" aria-label="Contact details">
     <div class="wrap">
-      <div class="section-head center"><h2 id="next-title">What happens after you reach out</h2></div>
-      <ol class="next-steps">
-        <li><span class="when">Today</span><h3>You send the details</h3><p>A short description and a few photos. Your address helps us plan the trip.</p></li>
-        <li><span class="when">Within 1 business day</span><h3>We reply with a price</h3><p>A clear price for the whole list, or a couple of quick questions if we need them.</p></li>
-        <li><span class="when">When it suits you</span><h3>We book the visit</h3><p>You pick a time that works. We show up, get it done and clean up.</p></li>
-      </ol>
+      <ul class="contact-strip">
+        <li><a data-tel href="#"><span class="pm-icon">{icon("i-phone")}</span><span><small>Call or text</small><strong data-phone></strong></span></a></li>
+        <li><a href="https://{DOMAIN}/"><span class="pm-icon">{icon("i-pin")}</span><span><small>Website</small><strong>{DOMAIN}</strong></span></a></li>
+        <li><a data-email href="#"><span class="pm-icon">{icon("i-mail")}</span><span><small>Email</small><strong data-email-label></strong></span></a></li>
+      </ul>
     </div>
   </section>
 
-{quote_block(root, "Send us a message", "Contact")}
+{form}
 
   <section aria-labelledby="where-title">
-    <div class="wrap contact-where">
-      <figure class="contact-van"><img src="images/hero/hero-handyman.webp" width="2000" height="1125" loading="lazy" alt="Busy Beaver Handyman van parked outside a Lexington home"></figure>
-      <div>
-        <h2 id="where-title">Where we work</h2>
-        <p class="note">Based in Lexington and on the road every day to the towns around it.</p>
+    <div class="wrap">
+      <div class="section-head"><h2 id="where-title">Where we work</h2><p>Based in Lexington and on the road to the towns around it.</p></div>
 {town_links(root)}
-        <p class="note" style="margin-top:14px">Not on the list? <a href="service-areas.html">Check your area</a> or just ask.</p>
-      </div>
+      <p class="note" style="margin-top:14px">Not on the list? <a href="service-areas.html">Check your area</a> or just ask.</p>
     </div>
   </section>"""
     render("contact.html", "Contact | Busy Beaver Handyman, Lexington KY",
@@ -704,9 +1210,9 @@ def post_cards(root, posts, cta=False):
         </article></li>""")
     if cta and len(posts) % 3:
         items.append(f"""        <li><div class="post post-cta">
-          <img src="{root}images/brand/mascot.webp" width="613" height="678" alt="" loading="lazy">
+          <img src="{root}images/brand/mascot.webp" width="626" height="693" alt="" loading="lazy">
           <h3>Rather not DIY it?</h3>
-          <p>Send us a few photos of the job. You'll get a clear price within 1 business day.</p>
+          <p>Send us a few photos of the job and we'll get back to you with a clear price.</p>
           <a class="btn btn-yellow" href="#quote">Get a Free Estimate</a>
           <a class="cta-offer" href="#offer" data-open-offer data-offer-only>New customer? $50 off your first job</a>
         </div></li>""")
@@ -716,9 +1222,10 @@ def post_cards(root, posts, cta=False):
 def build_blog_hub():
     root = ""
     top, rest = POSTS_SORTED[0], POSTS_SORTED[1:]
-    main = page_hero(root, [("Blog", "")], "Homeowner tips from Busy Beaver",
-                     "Seasonal checklists, how-tos and straight answers about home repairs in Central Kentucky.",
-                     kicker="Blog", kicker_icon="s-leaf") + f"""
+    main = page_hero(root, [("Blog", "")], "Helpful Tips for a Better Home.",
+                     "Practical advice, maintenance tips, and simple solutions for everyday home projects.",
+                     eyebrow="The Busy Beaver Blog", bg="images/pages/blog.webp", pos="50% 45%", overlay=.5,
+                     size="sm", actions=()) + f"""
 
   <section aria-labelledby="latest-title">
     <div class="wrap">
@@ -738,7 +1245,7 @@ def build_blog_hub():
   <section class="alt" aria-labelledby="all-title">
     <div class="wrap">
       <div class="section-head"><h2 id="all-title">All articles</h2></div>
-{post_cards(root, rest, cta=True)}
+{post_cards(root, rest)}
     </div>
   </section>
 
@@ -772,10 +1279,10 @@ def build_post(post):
         <article class="prose">
 {post_body(root, post)}
           <div class="callout">
-            <img src="{root}images/brand/mascot.webp" width="613" height="678" alt="">
+            <img src="{root}images/brand/mascot.webp" width="626" height="693" alt="">
             <div>
               <strong>Rather not DIY it?</strong>
-              <p>Busy Beaver can take care of it. Send a few photos and get a clear price, usually within 1 business day.</p>
+              <p>Busy Beaver can take care of it. Send a few photos and get a clear price before any work starts.</p>
               <a class="btn btn-yellow btn-sm" href="#quote">Get a Free Estimate</a>
             </div>
           </div>
@@ -806,58 +1313,59 @@ def json_str(text):
 
 # ---------- property managers & about ----------
 
-def pm_figure(root, slug, alt, cls="article-figure"):
-    if not (ROOT / "images" / "pm" / f"{slug}.webp").exists():
-        return ""
-    return f'<figure class="{cls}"><img src="{root}images/pm/{slug}.webp" width="1600" height="900" loading="lazy" alt="{esc(alt)}"></figure>'
-
-
 def build_property_managers():
     root = ""
-    checklist = "\n".join(f'          <li>{icon("i-check")}{esc(i)}</li>' for i in [
-        "Make-ready and turnover repairs between tenants",
-        "Drywall patches and paint touch-ups",
-        "Locks and deadbolts replaced for new tenants",
-        "Doors, cabinets and hardware adjusted or replaced",
-        "Light fixtures, faucets and bath hardware swapped",
-        "Smoke and CO detectors checked and replaced",
-        "Gutter cleaning and small exterior repairs",
-        "Junk and leftover furniture hauled away",
-    ])
-    main = page_hero(root, [("Property Managers", "")], "Handyman help for property managers and landlords",
-                     "Turnovers, work orders and the punch-list items that keep rentals ready. Send the list with photos and get a clear price within 1 business day.",
-                     kicker="Property Managers", kicker_icon="s-door",
-                     bg="images/pm/turnover.webp" if (ROOT / "images/pm/turnover.webp").exists() else HERO_BG_DEFAULT) + f"""
+    svc_html = "\n".join(
+        f'        <li><a class="type-card" href="{root}property-managers/{x["slug"]}.html"><span class="type-icon">{icon(x["icon"])}</span>'
+        f'<span class="type-arrow" aria-hidden="true">{icon("i-arrow")}</span><h3>{esc(x["name"])}</h3><p>{esc(x["card"])}</p></a></li>'
+        for x in PM_SERVICES)
+    steps = [
+        ("Submit a work order", "Use the form below or call. Include the address, what needs doing, photos if you have them, and how we get in."),
+        ("Receive an estimate", "We send a clear price for the list before any work starts."),
+        ("Schedule the repairs", "Once you approve, we set a time that works for you and your tenants."),
+        ("Get a completion update", "We let you know when the work is done. Anything extra we find, we check with you first."),
+    ]
+    step_html = "\n".join(f'        <li><span class="pm-step-num">{n}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></li>'
+                          for n, (t, d) in enumerate(steps, 1))
+    main = page_hero(root, [("Property Managers", "")], "Your Properties. Our Priority.",
+                     "Reliable repair and maintenance services for property managers, landlords, rental properties, and commercial spaces across Central Kentucky.",
+                     eyebrow="Property Maintenance Solutions", bg="images/pages/property-managers-team.webp", pos="60% 45%",
+                     actions=(("Request Service", "#quote"), CALL_NOW)) + f"""
 
-  <section aria-labelledby="pm-what">
-    <div class="wrap content-grid">
-      <div class="prose">
-        <h2 id="pm-what">What we handle for rentals</h2>
-        <ul class="checklist">
-{checklist}
-        </ul>
-        <h2>How it works with us</h2>
-        {pm_figure(root, "keys", "Property manager handing rental keys to a handyman", "prose-figure")}
-        <p>Send the work order the way you already write it: the address, what needs doing, photos if you have them, and how we get in (lockbox, tenant contact or office pickup). We'll reply within 1 business day with a price for the whole list.</p>
-        <p>Once you approve, we schedule the work and let you know when it's done. If we find something on site that wasn't on the list, we check with you before doing extra work.</p>
-        <h2>Where we work</h2>
-        <p>Rentals in Lexington and nearby towns, including Richmond, Georgetown, Nicholasville, Winchester, Versailles and Paris. See all <a href="service-areas.html">service areas</a>.</p>
-      </div>
-{aside_card(root)}
-    </div>
-  </section>
-
-  <section class="alt" aria-labelledby="pm-services">
+  <section aria-labelledby="pm-services">
     <div class="wrap">
-      <div class="section-head"><h2 id="pm-services">Most requested for rentals</h2></div>
-{service_cards(root, ["drywall-repair", "painting", "doors-and-locks", "general-repairs", "lights-and-fixtures", "junk-removal"])}
+      <div class="section-head"><h2 id="pm-services">What we handle for your properties</h2><p>One local handyman for the repairs and upkeep that keep units rented and tenants happy.</p></div>
+      <ul class="type-grid type-grid-4">
+{svc_html}
+      </ul>
     </div>
   </section>
 
-{quote_block(root, "Send us a work order", "Property Managers")}"""
+  <section class="alt" aria-labelledby="pm-how">
+    <div class="wrap">
+      <div class="section-head"><h2 id="pm-how">How work orders work</h2><p>Simple for you and your office staff, from request to done.</p></div>
+      <ol class="pm-steps">
+{step_html}
+      </ol>
+      <p class="note pm-areas">Serving rentals in Lexington, Nicholasville, Georgetown, Versailles, Winchester, Richmond and Paris. See all <a href="service-areas.html">service areas</a>.</p>
+    </div>
+  </section>
+
+{quote_block(root, "Send us a work order", "Property Managers", query="?service=property-maintenance")}"""
     render("property-managers.html", "Handyman for Property Managers & Landlords in Lexington, KY | Busy Beaver",
            "Make-ready repairs, turnovers and work orders for rental properties in Lexington and nearby Kentucky towns. Clear prices within 1 business day.",
-           main, root)
+           main, root, cta_query="?service=property-maintenance")
+
+
+def build_pm_service(x):
+    root = "../"
+    q = "?service=property-maintenance"
+    check = lambda items: "\n".join(f'          <li>{icon("i-check")}{esc(i)}</li>' for i in items)
+    crumb = f'<a href="{root}property-managers.html">Property Managers</a> <span aria-hidden="true">/</span> '
+    others = [y for y in PM_SERVICES if y["slug"] != x["slug"]][:3]
+    related = "\n".join(f'        <li><a class="related-card" href="{root}property-managers/{y["slug"]}.html"><strong>{esc(y["name"])}</strong><span>{esc(y["card"])}</span></a></li>' for y in others)
+    related += f'\n        <li><a class="related-card" href="{root}property-managers.html"><strong>All property services</strong><span>Everything we handle for landlords and property managers.</span></a></li>'
+    build_subservice_custom(x, root, None, q, check, "", crumb=crumb, related=related, path=f"property-managers/{x['slug']}.html")
 
 
 def build_privacy():
@@ -907,7 +1415,8 @@ def build_privacy():
               f'Busy Beaver Handyman, Lexington, Kentucky. Email <a data-email href="#" data-email-label></a>, phone <a data-tel href="#" data-phone></a>.')
     )
     main = page_hero(root, [("Privacy Policy", "")], "Privacy Policy",
-                     "What we collect when you contact us, how we use it, and your choices.", kicker="Busy Beaver Handyman", kicker_icon="i-shield") + f"""
+                     "What we collect when you contact us, how we use it, and your choices.", eyebrow="Busy Beaver Handyman",
+                     size="sm", actions=()) + f"""
 
   <section aria-label="Privacy policy">
     <div class="wrap">
@@ -918,41 +1427,147 @@ def build_privacy():
     render("privacy.html", "Privacy Policy | Busy Beaver Handyman", "How Busy Beaver Handyman collects, uses and protects information you share through our website.", main, root)
 
 
+ABOUT_APPROACH = [
+    ("i-chat", "Clear Communication",
+     "Stay informed from your first message to the final walkthrough.",
+     "We believe good communication is just as important as quality workmanship. We take the time to understand your project, explain your options, confirm scheduling, and keep you updated throughout the process."),
+    ("i-tag", "Upfront Pricing",
+     "Know the cost before the work begins.",
+     "We provide clear estimates based on the scope of your project. If additional work is needed, we discuss it with you and get your approval before moving forward."),
+    ("i-home", "Respect for Your Home",
+     "We treat your home with the care it deserves.",
+     "We take precautions to protect your floors, furniture, and surrounding areas. Once the work is complete, we clean up the workspace and make sure everything is left in good condition."),
+    ("i-check-circle", "Quality Workmanship",
+     "Careful repairs and installations built to last.",
+     "We pay attention to the details that make a difference, from proper preparation and material selection to the final finishing touches. We check our work before completing each project."),
+]
+
+# Real job photos only, one subject per tile. (thumb, full-size image, category, title, alt)
+ABOUT_PROJECTS = [
+    ("images/pages/about-floating-shelves.webp", "images/work/compare/floating-shelves-after.webp", "Shelving", "Floating wood shelves",
+     "Three wood floating shelves mounted on a wall"),
+    ("images/pages/about-tv-over-fireplace.webp", "images/work/compare/tv-over-fireplace-after.webp", "TV Mounting", "TV above a fireplace",
+     "TV mounted above a fireplace"),
+    ("images/pages/about-porch-handrail.webp", "images/work/compare/porch-handrail-after.webp", "Outdoor Repairs", "Front step handrail",
+     "Black metal handrail installed by a front step"),
+    ("images/installs/mantel-built-ins-tv.webp", "images/installs/mantel-built-ins-tv.webp", "TV Mounting", "TV between built-ins",
+     "TV mounted above a white mantel between built-in bookshelves"),
+    ("images/pages/about-slat-wall-sconces.webp", "images/pages/about-slat-wall-sconces.webp", "Accent Wall & Lighting", "Slat wall with sconces",
+     "Wood slat accent wall with a mounted TV and two wall sconces"),
+    ("images/installs/large-living-room-tv.webp", "images/installs/large-living-room-tv.webp", "TV Mounting", "Large living room TV",
+     "Large TV mounted on a yellow living room wall"),
+]
+
+ABOUT_STEPS = [
+    ("Tell Us About Your Project", "Send us a description of what you need, along with a few photos if available."),
+    ("Get a Clear Estimate", "We'll review your project, discuss the details, and provide an upfront estimate."),
+    ("We Get to Work", "Schedule a convenient time and let us take care of the repairs, installation, and cleanup."),
+]
+
+
+def _img_size(path, fallback=(640, 480)):
+    try:
+        from PIL import Image
+        return Image.open(ROOT / path).size
+    except Exception:
+        return fallback
+
+
 def build_about():
     root = ""
-    main = page_hero(root, [("About", "")], "About Busy Beaver Handyman",
-                     "A local handyman service for homes in Lexington and the Central Kentucky towns around it.",
-                     kicker="About us", kicker_icon="i-pin") + f"""
+    team = "images/pages/about-team.webp"   # hero background (blurred)
+    # "Our story" photo: the owner's photo goes in images/pages/about-who.webp; until then the team photo stands in.
+    who = "images/pages/about-who.webp" if (ROOT / "images/pages/about-who.webp").exists() else team
+    who_alt = "The Busy Beaver Handyman team"
+    ww, wh = _img_size(who, (1536, 1024))
 
-  <section aria-labelledby="about-title">
-    <div class="wrap content-grid">
-      <div class="prose">
-        <h2 id="about-title">Why we do this</h2>
-        <p>Every house has a list. The closet door that won't stay shut, the TV still leaning against the wall, the hole from the old curtain rod. None of it is big enough for a contractor, and all of it is easy to put off.</p>
-        <p>Busy Beaver Handyman exists for that list. We show up, get through it properly and leave the place clean. Like the beaver on our logo, we like work that's done right and built to last.</p>
-        <!-- OWNER STORY: add the owner's name, a short real story and a real photo here -->
-        <h2>What you can count on</h2>
-        <ul class="checklist">
-          <li>{icon("i-check")}A clear price before any work starts</li>
-          <li>{icon("i-check")}A reply within 1 business day</li>
-          <li>{icon("i-check")}Insured work</li>
-          <li>{icon("i-check")}A clean space when we leave</li>
-          <li>{icon("i-check")}Straight answers, including when a job needs a specialist</li>
-          <li>{icon("i-check")}Local to Lexington and nearby towns</li>
-        </ul>
+    cards = "\n".join(f"""        <li><button class="type-card about-card" type="button" data-modal="approach-{i}" aria-haspopup="dialog">
+          <span class="type-icon">{icon(ic)}</span>
+          <h3>{esc(t)}</h3><p>{esc(short)}</p>
+          <span class="about-card-more">Learn more{icon("i-arrow")}</span>
+        </button></li>""" for i, (ic, t, short, _) in enumerate(ABOUT_APPROACH, 1))
+    modals = "\n".join(f"""  <dialog class="about-modal" id="approach-{i}" aria-labelledby="approach-{i}-title">
+    <button class="about-modal-x" type="button" data-modal-close aria-label="Close">{icon("i-x")}</button>
+    <span class="type-icon">{icon(ic)}</span>
+    <h3 id="approach-{i}-title">{esc(t)}</h3>
+    <p class="about-modal-short">{esc(short)}</p>
+    <p>{esc(long)}</p>
+    <a class="btn btn-yellow" href="#quote">Get a Free Estimate</a>
+  </dialog>""" for i, (ic, t, short, long) in enumerate(ABOUT_APPROACH, 1))
+    steps = "\n".join(f"""        <li class="about-step rv">
+          <span class="about-step-num" aria-hidden="true">{n:02d}</span>
+          <h3>{esc(t)}</h3>
+          <p>{esc(d)}</p>
+        </li>""" for n, (t, d) in enumerate(ABOUT_STEPS, 1))
+    shots = []
+    for thumb, full, cat, title, alt in ABOUT_PROJECTS:
+        w, h = _img_size(thumb)
+        shots.append(f"""        <li class="rv"><button class="shot about-shot" type="button" data-full="{root}{full}" data-title="{esc(title)}">
+          <img src="{root}{thumb}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{esc(alt)}">
+          <span class="shot-caption"><span><span class="shot-tag">{esc(cat)}</span>{esc(title)}</span><span class="shot-zoom">{icon("i-zoom")}</span></span>
+        </button></li>""")
+    shot_html = "\n".join(shots)
+
+    reviews = (reviews_section(root)
+               .replace('class="reviews alt"', 'class="reviews about-sec"', 1)
+               .replace('<div class="section-head">', '<div class="section-head center rv">', 1)
+               .replace('Reviews</p>', 'Customer reviews</p>', 1)
+               .replace('What Our Customers Say.</h2>', 'What Our Customers Say</h2>', 1))
+
+    main = page_hero(root, [("About", "")], "Local People. Quality Work. Honest Service.",
+                     "We're your local handyman team serving Lexington and Central Kentucky. From everyday repairs to home improvements, we make taking care of your property simple and dependable.",
+                     eyebrow="About Busy Beaver Handyman", bg=team, pos="22% 40%", overlay=.55,
+                     h1_html='Local People.<br><span class="accent">Quality Work.</span><br>Honest Service.'
+                     ).replace('class="page-hero ', 'class="page-hero about-hero ', 1) + f"""
+
+  <section class="about-sec about-who" aria-labelledby="about-title">
+    <div class="wrap about-who-grid">
+      <div class="about-who-copy rv">
+        <p class="eyebrow">Our story</p>
+        <h2 id="about-title">Meet Busy Beaver Handyman</h2>
+        <p>Every home has a list of things that need attention. A door that won't close properly, a wall that needs repairing, or furniture that's still waiting to be assembled.</p>
+        <p>At Busy Beaver Handyman, we believe getting those things done should be easy.</p>
+        <p>We're a locally operated handyman business serving homeowners, landlords, and property managers throughout Lexington and Central Kentucky. We bring a practical approach, attention to detail, and a genuine respect for every home we enter.</p>
+        <p>Whether it's a single repair or a full list of projects, our goal is simple: arrive prepared, communicate clearly, and leave your home better than we found it.</p>
+        <p class="about-sign">“Small details. Honest work. A better home.”</p>
+        <a class="btn btn-outline-dark about-arrow-btn" href="{root}services.html">Explore Our Services{icon("i-arrow")}</a>
       </div>
-      <aside class="side-card" aria-label="Get a quote">
-        <img src="{root}images/brand/mascot.webp" width="613" height="678" alt="Busy Beaver mascot" style="width:140px">
-        <h2>Meet the beaver</h2>
-        <p style="color:var(--ink-2);margin:0 0 18px">Busy, careful and a little proud of his teeth. He's our mascot, and our standard.</p>
-        <a class="btn btn-yellow" href="#quote">Get a Free Estimate</a>
-      </aside>
+      <figure class="about-who-photo rv rv-right">
+        <img src="{root}{who}" width="{ww}" height="{wh}" loading="lazy" decoding="async" alt="{esc(who_alt)}">
+      </figure>
     </div>
   </section>
 
-{steps_block()}
+  <section class="about-sec alt" aria-labelledby="approach-title">
+    <div class="wrap">
+      <div class="section-head center rv"><p class="eyebrow">Our values</p><h2 id="approach-title">What You Can Expect From Us</h2></div>
+      <ul class="type-grid type-grid-4 about-cards">
+{cards}
+      </ul>
+    </div>
+{modals}
+  </section>
 
-{quote_block(root, "Let's take care of your list", "About")}"""
+  <section class="about-sec about-how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head center rv"><p class="eyebrow">How it works</p><h2 id="how-title">Getting Things Done Is Simple.</h2></div>
+      <ol class="about-steps">
+{steps}
+      </ol>
+    </div>
+  </section>
+
+  <section class="about-sec alt" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head center rv"><p class="eyebrow">Our work</p><h2 id="work-title">Real Projects. Real Results.</h2><p>A closer look at the work we do for homeowners and property managers throughout Central Kentucky.</p></div>
+      <ul class="about-gallery">
+{shot_html}
+      </ul>
+      <div class="about-more rv"><a class="btn btn-outline-dark about-arrow-btn" href="{root}our-work.html">View All Projects{icon("i-arrow")}</a></div>
+    </div>
+  </section>
+
+  {reviews}"""
     render("about.html", "About | Busy Beaver Handyman, Lexington KY",
            "Busy Beaver Handyman is a local handyman service for homes in Lexington and nearby Central Kentucky towns.",
            main, root)
@@ -979,7 +1594,7 @@ def build_thank_you():
         </div>
         <p class="ty-offer" data-offer-only>Claimed the new customer deal? It's noted on your request. You'll see $50 off your first job.</p>
       </div>
-      <img class="ty-beaver" src="{root}images/brand/mascot.webp" width="613" height="678" alt="Busy Beaver mascot giving a thumbs up">
+      <img class="ty-beaver" src="{root}images/brand/mascot.webp" width="626" height="693" alt="Busy Beaver mascot giving a thumbs up">
     </div>
   </div>
 
@@ -991,6 +1606,223 @@ def build_thank_you():
   </section>
   <!-- Google Ads conversion tag goes here when the Ads account is set up -->"""
     render("thank-you.html", "Thank You | Busy Beaver Handyman", "Your estimate request was received.", main, root, noindex=True)
+
+
+# ---------- dedicated estimate page (/request-estimate) ----------
+
+# key, label, icon. Keys are what ?service= accepts; service-page slugs are mapped in estimate.js
+ESTIMATE_SERVICES = [
+    ("tv-mounting", "TV Mounting", "s-tv"),
+    ("furniture-assembly", "Furniture Assembly", "s-box"),
+    ("drywall-painting", "Drywall & Painting", "s-paint"),
+    ("door-repair", "Door Repair & Installation", "s-door"),
+    ("shelving", "Shelving & Wall Hanging", "i-shelf"),
+    ("general-repairs", "General Home Repairs", "s-wrench"),
+    ("property-maintenance", "Property Maintenance", "i-building"),
+    ("other", "Other / Multiple Jobs", "i-plus"),
+]
+
+US_STATES = ["AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME",
+             "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI",
+             "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY"]
+
+
+def build_request_estimate():
+    root = ""
+    tiles = "\n".join(
+        f'          <label class="est-tile"><input type="checkbox" value="{esc(label)}" data-key="{key}">'
+        f'<span class="est-tile-icon">{icon(ic)}</span><span class="est-tile-name">{esc(label)}</span>'
+        f'<span class="est-tile-check">{icon("i-check")}</span></label>'
+        for key, label, ic in ESTIMATE_SERVICES)
+    states = "".join(f'<option{" selected" if st == "KY" else ""}>{st}</option>' for st in US_STATES)
+    photo_fields = "\n".join(f'        <input type="file" name="photo{i}" accept="image/*" tabindex="-1" aria-hidden="true">' for i in range(1, 6))
+    main = f"""  <div class="est-wrap">
+    <noscript><p class="est-noscript">This form needs JavaScript. You can also call or text us at <a data-tel href="#" data-phone></a>.</p></noscript>
+    <!-- Netlify Forms "estimate": every field below is declared here so Netlify stores it. Photos go in photo1..photo5. -->
+    <form class="est" id="est-form" name="estimate" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="company" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="form-name" value="estimate">
+      <input type="hidden" name="services" id="f-services">
+      <input type="hidden" name="address" id="f-address">
+      <input type="hidden" name="page" id="f-page" value="Request estimate page">
+      <input type="hidden" name="offer" id="f-offer">
+      <div class="vh" aria-hidden="true">
+        <label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label>
+{photo_fields}
+      </div>
+
+      <div class="est-progress" aria-live="polite">
+        <p class="est-progress-label"><span id="est-step-no">Step 1 of 3</span> · <span id="est-step-name">Your project</span></p>
+        <ol class="est-bar" aria-hidden="true"><li class="on"></li><li></li><li></li></ol>
+      </div>
+
+      <div class="est-offer" id="est-offer" hidden><span>{icon("i-tag")}New customer offer applied: <strong>$50 off your first job</strong></span><button type="button" id="est-offer-remove">Remove</button></div>
+
+      <section class="est-step" data-step="1" data-name="Your project" aria-labelledby="h-step1">
+        <h1 id="h-step1" tabindex="-1">How can we help?</h1>
+        <p class="est-sub">Select the service you need.</p>
+        <fieldset class="est-tiles" aria-describedby="e-services">
+          <legend class="vh">Services</legend>
+{tiles}
+        </fieldset>
+        <p class="est-error" id="e-services" aria-live="polite"></p>
+      </section>
+
+      <section class="est-step" data-step="2" data-name="Project location" aria-labelledby="h-step2" hidden>
+        <h1 id="h-step2" tabindex="-1">Tell us about your project.</h1>
+        <p class="est-sub">Where do you need our help?</p>
+        <div class="est-address" data-address-group>
+          <div class="est-field">
+            <label for="f-street">Street address</label>
+            <input id="f-street" name="street" type="text" autocomplete="address-line1" required data-address="street" aria-describedby="e-street">
+            <p class="est-error" id="e-street" aria-live="polite"></p>
+          </div>
+          <button class="est-link" type="button" data-reveal="unit-field" aria-expanded="false">+ Add apartment or unit</button>
+          <div class="est-field" id="unit-field" hidden>
+            <label for="f-unit">Apartment / Unit <span class="est-opt">(optional)</span></label>
+            <input id="f-unit" name="unit" type="text" autocomplete="address-line2" data-address="unit">
+          </div>
+          <div class="est-row">
+            <div class="est-field est-city">
+              <label for="f-city">City</label>
+              <input id="f-city" name="city" type="text" autocomplete="address-level2" required data-address="city" aria-describedby="e-city">
+              <p class="est-error" id="e-city" aria-live="polite"></p>
+            </div>
+            <div class="est-field est-state">
+              <label for="f-state">State</label>
+              <select id="f-state" name="state" autocomplete="address-level1" data-address="state">{states}</select>
+            </div>
+            <div class="est-field est-zip">
+              <label for="f-zip">ZIP code</label>
+              <input id="f-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" required data-address="zip" aria-describedby="e-zip">
+              <p class="est-error" id="e-zip" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="est-field">
+          <label for="f-details">What needs to be done? <span class="est-opt">(optional)</span></label>
+          <textarea id="f-details" name="details" rows="3" placeholder="For example: mount a 65&quot; TV above the fireplace and patch two small holes."></textarea>
+        </div>
+
+        <div class="est-photos" aria-labelledby="h-photos">
+          <div class="est-photos-head">
+            <span class="est-photos-icon">{icon("i-camera")}</span>
+            <div><h2 id="h-photos">Add project photos <span class="est-opt">(optional)</span></h2><p>Photos help us understand your project. Up to 5.</p></div>
+          </div>
+          <div class="est-photo-btns">
+            <label class="est-photo-btn">{icon("i-camera")}Take a photo<input id="f-camera" type="file" accept="image/*" capture="environment" class="vh"></label>
+            <label class="est-photo-btn">{icon("i-upload")}Upload photos<input id="f-upload" type="file" accept="image/*" multiple class="vh"></label>
+          </div>
+          <ul class="est-thumbs" id="est-thumbs" aria-label="Attached photos"></ul>
+          <p class="est-error" id="e-photos" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="est-step" data-step="3" data-name="Contact details" aria-labelledby="h-step3" hidden>
+        <h1 id="h-step3" tabindex="-1">Almost done!</h1>
+        <p class="est-sub">How can we reach you about your estimate?</p>
+        <div class="est-field">
+          <label for="f-name">Full name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+          <p class="est-error" id="e-name" aria-live="polite"></p>
+        </div>
+        <div class="est-field">
+          <label for="f-phone">Phone number</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(859) 555-0123" aria-describedby="e-phone">
+          <p class="est-error" id="e-phone" aria-live="polite"></p>
+        </div>
+        <button class="est-link" type="button" data-reveal="email-field" aria-expanded="false">+ Add email (optional)</button>
+        <div class="est-field" id="email-field" hidden>
+          <label for="f-email">Email <span class="est-opt">(optional)</span></label>
+          <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email">
+          <p class="est-error" id="e-email" aria-live="polite"></p>
+        </div>
+
+        <div class="est-summary" aria-labelledby="h-summary">
+          <h2 id="h-summary">Your request</h2>
+          <dl>
+            <div><dt>Services</dt><dd id="s-services"></dd><button class="est-edit" type="button" data-goto="1">Edit<span class="vh"> services</span></button></div>
+            <div><dt>Address</dt><dd id="s-address"></dd><button class="est-edit" type="button" data-goto="2">Edit<span class="vh"> address</span></button></div>
+            <div id="s-photos-row" hidden><dt>Photos</dt><dd id="s-photos"></dd><button class="est-edit" type="button" data-goto="2">Edit<span class="vh"> photos</span></button></div>
+          </dl>
+        </div>
+        <p class="est-consent">We'll use your contact information only to respond to this request. No promotional messages. <a href="{root}privacy.html">Privacy Policy</a></p>
+      </section>
+
+      <div class="est-actions" hidden>
+        <button class="est-back" type="button" id="est-back" hidden>{icon("i-arrow")}Back</button>
+        <button class="est-next" type="button" id="est-next">Continue</button>
+        <button class="est-submit" type="submit" id="est-submit" hidden>Request My Free Estimate</button>
+      </div>
+      <p class="est-note" id="est-note" hidden>Free estimate. No obligation.</p>
+      <p class="est-status" id="est-status" role="alert"></p>
+    </form>
+  </div>"""
+    render("request-estimate.html", "Request a Free Estimate | Busy Beaver Handyman",
+           "Request a free handyman estimate from Busy Beaver Handyman in Lexington and Central Kentucky. Choose your services, add your address and photos.",
+           main, root, noindex=True, minimal=True)
+
+
+# ---------- our work page ----------
+
+# Install videos: (file in images/videos/, poster image, title). Files that don't exist yet are skipped.
+VIDEOS = [
+    ("fireplace-tv-timelapse.mp4", "fireplace-tv-timelapse.webp", "Time-lapse: mounting a TV above a fireplace"),
+]
+
+
+def build_our_work():
+    root = ""
+    vids = [v for v in VIDEOS if (ROOT / "images" / "videos" / v[0]).exists()]
+    video_html = ""
+    if len(vids) == 1:
+        video_html = f"""
+
+  <section aria-labelledby="videos-title">
+    <div class="wrap">
+{video_feature(root, vids[0], "Watch a TV go up over a fireplace.", "A real install in Central Kentucky, sped up. Planned, mounted level and finished clean.").replace("<h2>", '<h2 id="videos-title">')}
+    </div>
+  </section>"""
+    elif vids:
+        cards = "\n".join(
+            f'        <li><figure class="video-card"><video controls playsinline preload="none" poster="{root}images/videos/{esc(poster)}">'
+            f'<source src="{root}images/videos/{esc(f)}" type="video/mp4"></video><figcaption>{esc(t)}</figcaption></figure></li>'
+            for f, poster, t in vids)
+        video_html = f"""
+
+  <section aria-labelledby="videos-title">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">{icon("s-tv")}On the job</p><h2 id="videos-title">Watch us work.</h2><p>Short clips from real installs around Lexington.</p></div>
+      <ul class="video-grid">
+{cards}
+      </ul>
+    </div>
+  </section>"""
+    main = page_hero(root, [("Our Work", "")], "Real Work. Real Results.",
+                     "Before and after photos from real jobs in homes across Lexington and Central Kentucky.",
+                     eyebrow="Our Work", bg="images/work/slat-wall-sconces.webp", pos="85% 40%", overlay=.58) + video_html + f"""
+
+  <section class="alt" aria-labelledby="installs-title">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">{icon("s-tv")}TV mounting</p><h2 id="installs-title">Recent TV installs.</h2><p>Real jobs in homes and apartments around Lexington. Tap a photo to see it full size.</p></div>
+{install_grid(root)}
+    </div>
+  </section>
+
+  <section class="work" aria-labelledby="ba-title">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">{icon("i-camera")}Before &amp; after</p><h2 id="ba-title">Recent projects.</h2><p>Tap a photo to open it, then tap again to zoom in on the details.</p></div>
+      <ul class="gallery">
+{chr(10).join(gallery_items(root))}
+      </ul>
+      <div class="work-foot"><a class="btn btn-yellow" href="{root}services.html">Explore Our Services</a></div>
+    </div>
+  </section>
+
+{quote_block(root, "Want results like these?", "Our Work")}"""
+    render("our-work.html", "Our Work: Before & After Photos | Busy Beaver Handyman, Lexington KY",
+           "Before and after photos of real handyman jobs by Busy Beaver Handyman in Lexington and Central Kentucky: TV mounting, wall panels, shelves, handrails and more.",
+           main, root)
 
 
 def build_404():
@@ -1009,10 +1841,10 @@ def build_404():
           <li><a href="{root}service-areas.html">Service areas</a></li>
           <li><a href="{root}blog.html">Blog</a></li>
           <li><a href="{root}contact.html">Contact</a></li>
-          <li><a href="{root}index.html#quote">Get a free estimate</a></li>
+          <li><a href="#quote">Get a free estimate</a></li>
         </ul>
       </div>
-      <img class="ty-beaver" src="{root}images/brand/mascot.webp" width="613" height="678" alt="">
+      <img class="ty-beaver" src="{root}images/brand/mascot.webp" width="626" height="693" alt="">
     </div>
   </div>"""
     render("404.html", "Page Not Found | Busy Beaver Handyman", "This page could not be found.", main, root, noindex=True)
@@ -1036,20 +1868,26 @@ def main():
     build_services_hub()
     for s in SERVICES:
         build_service(s)
+    for x in SUBSERVICES:
+        build_subservice(x)
     build_areas_hub()
     for t in TOWNS:
         build_town(t)
     build_contact()
     build_blog_hub()
     build_property_managers()
+    for x in PM_SERVICES:
+        build_pm_service(x)
     build_about()
+    build_our_work()
     build_privacy()
     build_thank_you()
+    build_request_estimate()
     build_404()
     for p in POSTS:
         build_post(p)
     pages = sorted(str(p.relative_to(DIST)) for p in DIST.rglob("*.html"))
-    seo_pages = [p for p in pages if p not in ("thank-you.html", "404.html")]
+    seo_pages = [p for p in pages if p not in ("thank-you.html", "404.html", "request-estimate.html")]
     build_sitemap(seo_pages)
     print(f"Built {len(pages)} pages into dist/")
 
