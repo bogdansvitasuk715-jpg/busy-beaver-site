@@ -15,6 +15,7 @@ import math
 from src.content import SERVICES, TOWNS
 from src.blog import POSTS
 from src.reviews import RATING, REVIEWS
+from src.pm_services import PM_SERVICES
 from src.subservices import SUBSERVICES, MOUNT_TEXT, WALLS, WALLS_NOTE
 
 ROOT = Path(__file__).parent
@@ -924,7 +925,7 @@ def cta_band(root, title, text, query):
   </section>"""
 
 
-def build_subservice_custom(x, root, parent, q, check, price):
+def build_subservice_custom(x, root, parent, q, check, price, crumb=None, related=None, path=None):
     """Detail page with its own sections, written for that one job type."""
     blocks = []
     for i, sec in enumerate(x["sections"], 1):
@@ -938,9 +939,15 @@ def build_subservice_custom(x, root, parent, q, check, price):
         blocks.append(f'      <section class="sub-block" aria-labelledby="sec{i}-title">\n        <h2 id="sec{i}-title">{esc(sec["title"])}</h2>\n' + "\n".join(body) + "\n      </section>")
     faq = "\n".join(f'        <details>\n          <summary>{esc(a)}{icon("i-plus")}</summary>\n          <p>{esc(b)}</p>\n        </details>' for a, b in x["faq"])
     band_title, band_text = x.get("cta_band", (f"Get a free estimate for {x['name']}", "Tell us what you need and get a free estimate."))
+    if crumb is None:
+        crumb = (f'<a href="{root}services.html">Services</a> <span aria-hidden="true">/</span> '
+                 f'<a href="{root}services/{parent["slug"]}.html">{esc(parent["name"])}</a> <span aria-hidden="true">/</span> ')
+    if related is None:
+        related = sub_related(root, x, parent)
+    path = path or f"services/{x['slug']}.html"
     main = f"""  <div class="sub-hero">
     <div class="wrap">
-      <nav class="breadcrumb dark" aria-label="Breadcrumb"><a href="{root}index.html">Home</a> <span aria-hidden="true">/</span> <a href="{root}services.html">Services</a> <span aria-hidden="true">/</span> <a href="{root}services/{parent["slug"]}.html">{esc(parent["name"])}</a> <span aria-hidden="true">/</span> <span aria-current="page">{esc(x["name"])}</span></nav>
+      <nav class="breadcrumb dark" aria-label="Breadcrumb"><a href="{root}index.html">Home</a> <span aria-hidden="true">/</span> {crumb}<span aria-current="page">{esc(x["name"])}</span></nav>
       <h1>{esc(x["title"])}</h1>
       <p class="lede">{esc(x["lede"])}</p>
       <div class="hero-actions">
@@ -964,14 +971,14 @@ def build_subservice_custom(x, root, parent, q, check, price):
       <section class="sub-block" aria-labelledby="rel-title">
         <h2 id="rel-title">Related pages</h2>
         <ul class="related-grid">
-{sub_related(root, x, parent)}
+{related}
         </ul>
       </section>
     </div>
   </div>
 
 {cta_band(root, band_title, band_text, q)}"""
-    render(f"services/{x['slug']}.html", f"{x['title']} | Busy Beaver Handyman", x["lede"], main, root, cta_query=q, footer_cta=False)
+    render(path, f"{x['title']} | Busy Beaver Handyman", x["lede"], main, root, cta_query=q, footer_cta=False)
 
 
 def build_areas_hub():
@@ -1243,18 +1250,10 @@ def json_str(text):
 
 def build_property_managers():
     root = ""
-    services = [
-        ("s-door", "Rental Turnovers", "Make-ready repairs between tenants so units list sooner."),
-        ("i-clipboard", "Maintenance Work Orders", "Send the list the way you already write it. We work through it."),
-        ("s-drywall", "Drywall Repairs & Painting", "Patches, holes and touch-ups, finished and painted to match."),
-        ("s-door", "Door & Hardware Repairs", "Sticking doors, new locks for new tenants, hinges and handles."),
-        ("s-box", "Furniture & Fixture Installation", "Light fixtures, bath hardware, shelving and furniture assembly."),
-        ("s-wrench", "Commercial Property Maintenance", "Small repairs and upkeep for offices and commercial spaces."),
-        ("i-check", "Punch List Repairs", "The small items left before move-in, inspection or sale."),
-        ("i-cycle", "Preventive Maintenance", "Routine checks and fixes before small problems get bigger."),
-    ]
     svc_html = "\n".join(
-        f'        <li><span class="pm-icon">{icon(ic)}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></li>' for ic, t, d in services)
+        f'        <li><a class="type-card" href="{root}property-managers/{x["slug"]}.html"><span class="type-icon">{icon(x["icon"])}</span>'
+        f'<span class="type-arrow" aria-hidden="true">{icon("i-arrow")}</span><h3>{esc(x["name"])}</h3><p>{esc(x["card"])}</p></a></li>'
+        for x in PM_SERVICES)
     steps = [
         ("Submit a work order", "Use the form below or call. Include the address, what needs doing, photos if you have them, and how we get in."),
         ("Receive an estimate", "We send a clear price for the list before any work starts."),
@@ -1271,7 +1270,7 @@ def build_property_managers():
   <section aria-labelledby="pm-services">
     <div class="wrap">
       <div class="section-head"><h2 id="pm-services">What we handle for your properties</h2><p>One local handyman for the repairs and upkeep that keep units rented and tenants happy.</p></div>
-      <ul class="pm-grid">
+      <ul class="type-grid type-grid-4">
 {svc_html}
       </ul>
     </div>
@@ -1291,6 +1290,17 @@ def build_property_managers():
     render("property-managers.html", "Handyman for Property Managers & Landlords in Lexington, KY | Busy Beaver",
            "Make-ready repairs, turnovers and work orders for rental properties in Lexington and nearby Kentucky towns. Clear prices within 1 business day.",
            main, root, cta_query="?service=property-maintenance")
+
+
+def build_pm_service(x):
+    root = "../"
+    q = "?service=property-maintenance"
+    check = lambda items: "\n".join(f'          <li>{icon("i-check")}{esc(i)}</li>' for i in items)
+    crumb = f'<a href="{root}property-managers.html">Property Managers</a> <span aria-hidden="true">/</span> '
+    others = [y for y in PM_SERVICES if y["slug"] != x["slug"]][:3]
+    related = "\n".join(f'        <li><a class="related-card" href="{root}property-managers/{y["slug"]}.html"><strong>{esc(y["name"])}</strong><span>{esc(y["card"])}</span></a></li>' for y in others)
+    related += f'\n        <li><a class="related-card" href="{root}property-managers.html"><strong>All property services</strong><span>Everything we handle for landlords and property managers.</span></a></li>'
+    build_subservice_custom(x, root, None, q, check, "", crumb=crumb, related=related, path=f"property-managers/{x['slug']}.html")
 
 
 def build_privacy():
@@ -1713,6 +1723,8 @@ def main():
     build_contact()
     build_blog_hub()
     build_property_managers()
+    for x in PM_SERVICES:
+        build_pm_service(x)
     build_about()
     build_our_work()
     build_privacy()
