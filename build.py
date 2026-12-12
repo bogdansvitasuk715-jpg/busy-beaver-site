@@ -123,6 +123,8 @@ def service_cards(root, slugs=None):
 # Extra homepage tiles for jobs that have no service page yet: (name, icon, link, photo or None)
 HOME_EXTRA_TILES = [
     ("Faucets & Toilets", "s-drop", "request-estimate.html?service=faucets-and-toilets", None),
+    ("Garage Doors", "s-garage", "request-estimate.html?service=garage-doors", None),
+    ("Something Else", "i-plus", "request-estimate.html?service=other", None),
 ]
 
 
@@ -132,7 +134,9 @@ def service_tiles(root):
     for s in SERVICES:
         img = f"images/services/{s['slug']}.webp"
         rows.append((s["name"], s["icon"], f"{root}services/{s['slug']}.html", img if (ROOT / img).exists() else None))
-    rows += [(n, ic, f"{root}{href}", ph) for n, ic, href, ph in HOME_EXTRA_TILES]
+    for n, ic, href, ph in HOME_EXTRA_TILES:
+        auto = "images/services/" + re.sub(r"[^a-z]+", "-", n.lower()).strip("-") + ".webp"   # e.g. garage-doors.webp
+        rows.append((n, ic, f"{root}{href}", ph or (auto if (ROOT / auto).exists() else None)))
     items = []
     for name, ic, href, ph in rows:
         photo = (f'<img class="svc-tile-photo" src="{root}{ph}" width="1536" height="1024" loading="lazy" decoding="async" alt="">' if ph
