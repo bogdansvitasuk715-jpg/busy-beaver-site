@@ -136,13 +136,6 @@ SERVICES = [
             ("i-tag", "Clear pricing", "You get the full price before any work begins. TV mounting starts at $99."),
             ("i-shield", "A finished look", "A level screen, tidy cables and a wall that looks right with the TV on it."),
         ],
-        # (number, prefix, suffix, label). Only figures the owner has confirmed.
-        "stats": [
-            (5, "", "\u2605", "Google rating"),
-            (99, "$", "", "Starting price"),
-            (25, "", " mi", "Service area radius"),
-            (7, "", "", "Towns we serve"),
-        ],
         "video": "fireplace-tv-timelapse.mp4",
         "faq": [
             ("Do you supply the mount?", "We can bring one or install yours. Tell us the TV size and whether you want it fixed, tilting or full-motion, and we'll include it in the estimate."),

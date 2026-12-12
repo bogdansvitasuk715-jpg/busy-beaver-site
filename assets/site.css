@@ -1103,3 +1103,6 @@
   .town-pills svg { width: 18px; height: 18px; color: var(--brown); flex: none; }
   .area-note { margin: 26px auto 0; max-width: 56ch; color: var(--ink-2); font-size: .97rem; line-height: 1.6; }
   @media (prefers-reduced-motion: reduce) { .town-pills a { transition: none; } .town-pills a:hover { transform: none; } }
+  .pill-list li { transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease); cursor: default; }
+  .pill-list li:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(59,36,22,.14); border-color: var(--brown); }
+  @media (prefers-reduced-motion: reduce) { .pill-list li { transition: none; } .pill-list li:hover { transform: none; } }
