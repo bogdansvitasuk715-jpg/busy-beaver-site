@@ -123,6 +123,17 @@ SERVICES = [
                 ],
                 "related_posts": ["tv-mounting-walls", "quote-from-photos"],
                 "work_tags": ["TV mounting"],
+        "install_photos": True,
+        "hero": {
+            "h1": "TV Mounting in Lexington &",
+            "accent": "Central Kentucky",
+            "lede": "Clean installs, tidy wires and secure mounting that looks right the first time. Homes, apartments, offices and rentals.",
+            "photo": "gas-fireplace-tv",
+            "alt": "TV mounted by Busy Beaver above a gas fireplace in a Lexington home",
+            "badge_top": ("Same day", "Scheduling available"),
+            "badge_bottom": ("Free", "Estimates"),
+        },
+        "video": "fireplace-tv-timelapse.mp4",
         "faq": [
             ("Do you supply the mount?", "We can bring one or install yours. Tell us the TV size and whether you want it fixed, tilting or full-motion, and we'll include it in the estimate."),
             ("Can you hide the wires inside the wall?", "Often, yes, using an in-wall kit made for TV cables. If the wall has a fire block or is brick, we'll suggest a clean cable cover instead."),

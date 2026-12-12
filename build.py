@@ -210,6 +210,40 @@ def gallery_items(root, tags=None):
     return items
 
 
+# Real install photos (single "after" shots): file in images/installs/, w, h, caption, alt
+INSTALL_PHOTOS = [
+    ("gas-fireplace-tv", 900, 1200, "TV above a gas fireplace", "Flat-screen TV mounted on a green wall above a white fireplace mantel"),
+    ("mantel-built-ins-tv", 900, 1200, "TV over a mantel between built-ins", "TV mounted above a white mantel between built-in bookshelves"),
+    ("large-living-room-tv", 1200, 900, "Large living room TV", "Large TV mounted on a yellow living room wall"),
+    ("wood-panel-wall-tv", 900, 1200, "TV on a wood-paneled wall", "TV mounted on a wood-paneled basement wall"),
+    ("small-living-room-tv", 900, 1200, "TV in a small living room", "TV mounted on a beige wall in a small living room"),
+    ("apartment-bedroom-tv", 900, 1200, "Apartment TV mount", "TV mounted on a white apartment wall next to a door"),
+]
+
+
+def install_grid(root, photos=INSTALL_PHOTOS):
+    items = "\n".join(
+        f"""        <li><button class="shot photo-shot" type="button" data-full="{root}images/installs/{f}.webp" data-title="{esc(t)}">
+          <img src="{root}images/installs/{f}.webp" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}">
+          <span class="shot-caption"><span>{esc(t)}</span><span class="shot-zoom">{icon("i-zoom")}</span></span>
+        </button></li>""" for f, w, h, t, alt in photos)
+    return f'      <ul class="photo-grid">\n{items}\n      </ul>'
+
+
+def video_feature(root, v, heading, text, level="h2"):
+    f, poster, title = v
+    return f"""      <div class="video-feature">
+        <figure class="video-card"><video controls playsinline preload="none" poster="{root}images/videos/{esc(poster)}" aria-label="{esc(title)}">
+          <source src="{root}images/videos/{esc(f)}" type="video/mp4"></video></figure>
+        <div class="video-copy">
+          <p class="eyebrow">{icon("s-tv")}Watch us work</p>
+          <{level}>{esc(heading)}</{level}>
+          <p>{esc(text)}</p>
+          <a class="btn btn-yellow" href="#quote">Get a Free Estimate</a>
+        </div>
+      </div>"""
+
+
 def work_gallery(root):
     items = gallery_items(root)
     return f"""  <!-- Our work: real before/after photos -->
@@ -512,19 +546,36 @@ def service_types(root, s):
   </section>"""
 
 
-def service_work(root, s):
-    items = gallery_items(root, s.get("work_tags")) if s.get("work_tags") else []
-    if not items:
+def service_video(root, s):
+    v = next((x for x in VIDEOS if x[0] == s.get("video") and (ROOT / "images" / "videos" / x[0]).exists()), None)
+    if not v:
         return ""
+    return f"""
+
+  <section class="alt" aria-labelledby="svc-video-title">
+    <div class="wrap">
+{video_feature(root, v, "A fireplace install, start to finish.", "A real job, sped up: we planned the height, mounted the bracket level into the wall and hung the TV above the fireplace.").replace("<h2>", '<h2 id="svc-video-title">')}
+    </div>
+  </section>"""
+
+
+def service_work(root, s):
+    if s.get("install_photos"):
+        grid = install_grid(root)
+        sub = "Real TV installs from homes and apartments we've worked in. Tap a photo to see it full size."
+    else:
+        items = gallery_items(root, s.get("work_tags")) if s.get("work_tags") else []
+        if not items:
+            return ""
+        grid = '      <ul class="gallery gallery-even">\n' + "\n".join(items) + "\n      </ul>"
+        sub = "Real jobs, before and after. Tap a photo to zoom in."
     return f"""
 
   <section class="work" aria-labelledby="svc-work-title">
     <div class="wrap">
       <div class="section-head"><p class="eyebrow">{icon("i-camera")}Our work</p><h2 id="svc-work-title">Recent installs around Lexington.</h2>
-        <p>Real jobs, before and after. Tap a photo to zoom in.</p></div>
-      <ul class="gallery gallery-even">
-{chr(10).join(items)}
-      </ul>
+        <p>{sub}</p></div>
+{grid}
       <div class="work-foot"><a class="btn btn-outline-dark" href="{root}our-work.html">See all our work</a></div>
     </div>
   </section>"""
@@ -561,6 +612,31 @@ def service_related(root, s):
   </section>"""
 
 
+def service_split_hero(root, s):
+    """Light hero: headline on the left, a real job photo on the right with two small badges."""
+    h = s["hero"]
+    return f"""  <div class="split-hero">
+    <div class="wrap split-hero-grid">
+      <div class="split-hero-copy">
+        <nav class="breadcrumb dark" aria-label="Breadcrumb"><a href="{root}index.html">Home</a> <span aria-hidden="true">/</span> <a href="{root}services.html">Services</a> <span aria-hidden="true">/</span> <span aria-current="page">{esc(s["name"])}</span></nav>
+        <p class="split-pill"><span class="dot" aria-hidden="true"></span>Busy Beaver Handyman</p>
+        <h1>{esc(h["h1"])} <span class="accent">{esc(h["accent"])}</span></h1>
+        <p class="lede">{esc(h["lede"])}</p>
+        <div class="hero-actions">
+          <a class="btn btn-yellow" href="#quote">Get a Free Estimate{icon("i-arrow")}</a>
+          <a class="btn btn-outline-dark" data-tel href="#">{icon("i-phone")}Call Now</a>
+        </div>
+        <p class="split-rating"><span class="stars" aria-hidden="true">{"".join(icon("i-star") for _ in range(5))}</span><strong>5.0 on Thumbtack</strong><span class="sep" aria-hidden="true">·</span>Call or text <a data-tel href="#" data-phone></a></p>
+      </div>
+      <figure class="split-photo">
+        <img src="{root}images/installs/{h["photo"]}.webp" width="900" height="1200" fetchpriority="high" alt="{esc(h["alt"])}">
+        <div class="split-badge split-badge-top"><strong>{esc(h["badge_top"][0])}</strong><span>{esc(h["badge_top"][1])}</span></div>
+        <div class="split-badge split-badge-bottom"><strong>{esc(h["badge_bottom"][0])}</strong><span>{esc(h["badge_bottom"][1])}</span></div>
+      </figure>
+    </div>
+  </div>"""
+
+
 def build_service(s):
     root = "../"
     others = [x["slug"] for x in SERVICES if x["slug"] != s["slug"]][:3]
@@ -578,8 +654,10 @@ def build_service(s):
         </ul>
         <p class="walls-note">{esc(s.get("walls_note", ""))}</p>"""
     faqs = s["faq"] + s.get("more_faq", [])
-    main = page_hero(root, [("Services", f"{root}services.html"), (s["name"], "")], s["title"], s["intro"],
-                     eyebrow=s["name"], bg=f"images/services/{s['slug']}.webp", pos="60% 40%") + service_types(root, s) + f"""
+    hero = service_split_hero(root, s) if s.get("hero") else page_hero(
+        root, [("Services", f"{root}services.html"), (s["name"], "")], s["title"], s["intro"],
+        eyebrow=s["name"], bg=f"images/services/{s['slug']}.webp", pos="60% 40%")
+    main = hero + service_types(root, s) + f"""
 
   <section aria-labelledby="included-title">
     <div class="wrap content-grid">
@@ -597,7 +675,7 @@ def build_service(s):
 
 {service_process(s)}
 
-{faq_block(faqs, f"{s['name']}: common questions")}{service_related(root, s)}
+{faq_block(faqs, f"{s['name']}: common questions")}{service_video(root, s)}{service_related(root, s)}
 
   <section aria-labelledby="where-title">
     <div class="wrap">
@@ -1248,14 +1326,24 @@ def build_request_estimate():
 # ---------- our work page ----------
 
 # Install videos: (file in images/videos/, poster image, title). Files that don't exist yet are skipped.
-VIDEOS = []
+VIDEOS = [
+    ("fireplace-tv-timelapse.mp4", "fireplace-tv-timelapse.webp", "Time-lapse: mounting a TV above a fireplace"),
+]
 
 
 def build_our_work():
     root = ""
     vids = [v for v in VIDEOS if (ROOT / "images" / "videos" / v[0]).exists()]
     video_html = ""
-    if vids:
+    if len(vids) == 1:
+        video_html = f"""
+
+  <section aria-labelledby="videos-title">
+    <div class="wrap">
+{video_feature(root, vids[0], "Watch a TV go up over a fireplace.", "A real install in Central Kentucky, sped up. Planned, mounted level and finished clean.").replace("<h2>", '<h2 id="videos-title">')}
+    </div>
+  </section>"""
+    elif vids:
         cards = "\n".join(
             f'        <li><figure class="video-card"><video controls playsinline preload="none" poster="{root}images/videos/{esc(poster)}">'
             f'<source src="{root}images/videos/{esc(f)}" type="video/mp4"></video><figcaption>{esc(t)}</figcaption></figure></li>'
@@ -1273,6 +1361,13 @@ def build_our_work():
     main = page_hero(root, [("Our Work", "")], "Real Work. Real Results.",
                      "Before and after photos from real jobs in homes across Lexington and Central Kentucky.",
                      eyebrow="Our Work", bg="images/work/slat-wall-sconces.webp", pos="85% 40%", overlay=.58) + video_html + f"""
+
+  <section class="alt" aria-labelledby="installs-title">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">{icon("s-tv")}TV mounting</p><h2 id="installs-title">Recent TV installs.</h2><p>Real jobs in homes and apartments around Lexington. Tap a photo to see it full size.</p></div>
+{install_grid(root)}
+    </div>
+  </section>
 
   <section class="work" aria-labelledby="ba-title">
     <div class="wrap">
