@@ -197,14 +197,21 @@ WORK = [
 ]
 
 
-def work_gallery(root):
+def gallery_items(root, tags=None):
     items = []
     for slug, w, h, tag, title, alt in WORK:
+        if tags and tag not in tags:
+            continue
         items.append(f"""        <li><button class="shot" type="button" data-full="{root}images/work/{slug}.webp" data-title="{esc(title)}">
           <img src="{root}images/work/{slug}.webp" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}">
           <span class="ba ba-before">Before</span><span class="ba ba-after">After</span>
           <span class="shot-caption"><span><span class="shot-tag">{esc(tag)}</span>{esc(title)}</span><span class="shot-zoom">{icon("i-zoom")}</span></span>
         </button></li>""")
+    return items
+
+
+def work_gallery(root):
+    items = gallery_items(root)
     return f"""  <!-- Our work: real before/after photos -->
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="wrap">
@@ -483,13 +490,96 @@ def build_services_hub():
            main, root)
 
 
+def service_types(root, s):
+    """Cards for the kinds of jobs within a service (hover: yellow bar, filled icon, arrow)."""
+    if not s.get("types"):
+        return ""
+    est = f"{root}{ESTIMATE_PAGE}?service={s['slug']}"
+    cards = "\n".join(
+        f'        <li><a class="type-card" href="{est}"><span class="type-icon">{icon(ic)}</span>'
+        f'<span class="type-arrow" aria-hidden="true">{icon("i-arrow")}</span>'
+        f'<h3>{esc(t)}</h3><p>{esc(d)}</p></a></li>' for ic, t, d in s["types"])
+    return f"""
+
+  <section class="alt" aria-labelledby="types-title">
+    <div class="wrap">
+      <div class="section-head center"><p class="eyebrow">{icon(s["icon"])}{esc(s["name"])}</p><h2 id="types-title">{esc(s["name"])} for every space.</h2>
+        <p>From a bedroom TV to a full office setup, every install gets the same clean, level, secure work.</p></div>
+      <ul class="type-grid">
+{cards}
+      </ul>
+    </div>
+  </section>"""
+
+
+def service_work(root, s):
+    items = gallery_items(root, s.get("work_tags")) if s.get("work_tags") else []
+    if not items:
+        return ""
+    return f"""
+
+  <section class="work" aria-labelledby="svc-work-title">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">{icon("i-camera")}Our work</p><h2 id="svc-work-title">Recent installs around Lexington.</h2>
+        <p>Real jobs, before and after. Tap a photo to zoom in.</p></div>
+      <ul class="gallery gallery-even">
+{chr(10).join(items)}
+      </ul>
+      <div class="work-foot"><a class="btn btn-outline-dark" href="{root}our-work.html">See all our work</a></div>
+    </div>
+  </section>"""
+
+
+def service_process(s):
+    if not s.get("process"):
+        return steps_block()
+    steps = "\n".join(f"        <li><h3>{esc(t)}</h3><p>{esc(d)}</p></li>" for t, d in s["process"])
+    return f"""  <section aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head center"><h2 id="how-title">How the installation goes</h2><p>No surprises, from the first hole to the last cable.</p></div>
+      <ol class="steps steps-4">
+{steps}
+      </ol>
+    </div>
+  </section>"""
+
+
+def service_related(root, s):
+    posts = [p for p in POSTS if p["slug"] in s.get("related_posts", [])]
+    if not posts:
+        return ""
+    links = "\n".join(f'        <li><a class="related-card" href="{root}blog/{p["slug"]}.html"><strong>{esc(p["title"])}</strong><span>{esc(p["category"])} · {read_time(p)} min read</span></a></li>' for p in posts)
+    return f"""
+
+  <section aria-labelledby="related-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="related-title">Helpful reading</h2></div>
+      <ul class="related-grid">
+{links}
+      </ul>
+    </div>
+  </section>"""
+
+
 def build_service(s):
     root = "../"
     others = [x["slug"] for x in SERVICES if x["slug"] != s["slug"]][:3]
     checklist = "\n".join(f'          <li>{icon("i-check")}{esc(i)}</li>' for i in s["includes"])
     body = "\n".join(f"        <p>{esc(p)}</p>" for p in s["body"])
+    extra = ""
+    if s.get("mount"):
+        extra += "\n        <h2>Do you need to buy your own mount?</h2>\n" + "\n".join(f"        <p>{esc(p)}</p>" for p in s["mount"])
+    if s.get("walls"):
+        walls = "\n".join(f'          <li>{icon("i-check")}{esc(w)}</li>' for w in s["walls"])
+        extra += f"""
+        <h2>Wall types we work with</h2>
+        <ul class="checklist checklist-1">
+{walls}
+        </ul>
+        <p class="walls-note">{esc(s.get("walls_note", ""))}</p>"""
+    faqs = s["faq"] + s.get("more_faq", [])
     main = page_hero(root, [("Services", f"{root}services.html"), (s["name"], "")], s["title"], s["intro"],
-                     eyebrow=s["name"], bg=f"images/services/{s['slug']}.webp", pos="60% 40%") + f"""
+                     eyebrow=s["name"], bg=f"images/services/{s['slug']}.webp", pos="60% 40%") + service_types(root, s) + f"""
 
   <section aria-labelledby="included-title">
     <div class="wrap content-grid">
@@ -499,15 +589,15 @@ def build_service(s):
 {checklist}
         </ul>
         <h2>How we do it</h2>
-{body}
+{body}{extra}
       </div>
 {aside_card(root)}
     </div>
-  </section>
+  </section>{service_work(root, s)}
 
-{steps_block()}
+{service_process(s)}
 
-{faq_block(s["faq"], f"{s['name']}: common questions")}
+{faq_block(faqs, f"{s['name']}: common questions")}{service_related(root, s)}
 
   <section aria-labelledby="where-title">
     <div class="wrap">
@@ -952,7 +1042,7 @@ def build_about():
 
   <section aria-labelledby="work-title">
     <div class="wrap">
-      <div class="section-head"><h2 id="work-title">Some of our work</h2><p>Real jobs from homes we've worked in. See more <a href="index.html#work">before and after photos</a>.</p></div>
+      <div class="section-head"><h2 id="work-title">Some of our work</h2><p>Real jobs from homes we've worked in. See more <a href="our-work.html">before and after photos</a>.</p></div>
       <ul class="about-shots">
 {shot_html}
       </ul>
@@ -1155,6 +1245,51 @@ def build_request_estimate():
            main, root, noindex=True, minimal=True)
 
 
+# ---------- our work page ----------
+
+# Install videos: (file in images/videos/, poster image, title). Files that don't exist yet are skipped.
+VIDEOS = []
+
+
+def build_our_work():
+    root = ""
+    vids = [v for v in VIDEOS if (ROOT / "images" / "videos" / v[0]).exists()]
+    video_html = ""
+    if vids:
+        cards = "\n".join(
+            f'        <li><figure class="video-card"><video controls playsinline preload="none" poster="{root}images/videos/{esc(poster)}">'
+            f'<source src="{root}images/videos/{esc(f)}" type="video/mp4"></video><figcaption>{esc(t)}</figcaption></figure></li>'
+            for f, poster, t in vids)
+        video_html = f"""
+
+  <section aria-labelledby="videos-title">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">{icon("s-tv")}On the job</p><h2 id="videos-title">Watch us work.</h2><p>Short clips from real installs around Lexington.</p></div>
+      <ul class="video-grid">
+{cards}
+      </ul>
+    </div>
+  </section>"""
+    main = page_hero(root, [("Our Work", "")], "Real Work. Real Results.",
+                     "Before and after photos from real jobs in homes across Lexington and Central Kentucky.",
+                     eyebrow="Our Work", bg="images/work/slat-wall-sconces.webp", pos="85% 40%", overlay=.58) + video_html + f"""
+
+  <section class="work" aria-labelledby="ba-title">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">{icon("i-camera")}Before &amp; after</p><h2 id="ba-title">Recent projects.</h2><p>Tap a photo to open it, then tap again to zoom in on the details.</p></div>
+      <ul class="gallery">
+{chr(10).join(gallery_items(root))}
+      </ul>
+      <div class="work-foot"><a class="btn btn-yellow" href="{root}services.html">Explore Our Services</a></div>
+    </div>
+  </section>
+
+{quote_block(root, "Want results like these?", "Our Work")}"""
+    render("our-work.html", "Our Work: Before & After Photos | Busy Beaver Handyman, Lexington KY",
+           "Before and after photos of real handyman jobs by Busy Beaver Handyman in Lexington and Central Kentucky: TV mounting, wall panels, shelves, handrails and more.",
+           main, root)
+
+
 def build_404():
     root = "/"
     main = f"""  <div class="ty-hero">
@@ -1205,6 +1340,7 @@ def main():
     build_blog_hub()
     build_property_managers()
     build_about()
+    build_our_work()
     build_privacy()
     build_thank_you()
     build_request_estimate()
