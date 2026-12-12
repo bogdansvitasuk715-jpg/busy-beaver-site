@@ -358,4 +358,6 @@ document.querySelectorAll(".cmp").forEach((box) => {
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
   els.forEach((el) => io.observe(el));
+  // A fast jump (anchor, End key) can skip blocks; show anything already scrolled past
+  addEventListener("scroll", () => els.forEach((el) => { if (!el.classList.contains("in") && el.getBoundingClientRect().top < innerHeight) { el.classList.add("in"); io.unobserve(el); } }), { passive: true });
 })();
