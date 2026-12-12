@@ -15,6 +15,7 @@ import math
 from src.content import SERVICES, TOWNS
 from src.blog import POSTS
 from src.reviews import RATING, REVIEWS
+from src.subservices import SUBSERVICES, MOUNT_TEXT, WALLS, WALLS_NOTE
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
@@ -526,13 +527,18 @@ def build_services_hub():
 
 def service_types(root, s):
     """Cards for the kinds of jobs within a service (hover: yellow bar, filled icon, arrow)."""
-    if not s.get("types"):
+    subs = [x for x in SUBSERVICES if x["parent"] == s["slug"]]
+    if subs:
+        items = [(x["icon"], x["name"], x["card"], f"{root}services/{x['slug']}.html") for x in subs]
+    elif s.get("types"):
+        est = f"{root}{ESTIMATE_PAGE}?service={s['slug']}"
+        items = [(ic, t, d, est) for ic, t, d in s["types"]]
+    else:
         return ""
-    est = f"{root}{ESTIMATE_PAGE}?service={s['slug']}"
     cards = "\n".join(
-        f'        <li><a class="type-card" href="{est}"><span class="type-icon">{icon(ic)}</span>'
+        f'        <li><a class="type-card" href="{href}"><span class="type-icon">{icon(ic)}</span>'
         f'<span class="type-arrow" aria-hidden="true">{icon("i-arrow")}</span>'
-        f'<h3>{esc(t)}</h3><p>{esc(d)}</p></a></li>' for ic, t, d in s["types"])
+        f'<h3>{esc(t)}</h3><p>{esc(d)}</p></a></li>' for ic, t, d, href in items)
     return f"""
 
   <section class="alt" aria-labelledby="types-title">
@@ -684,17 +690,105 @@ def build_service(s):
     </div>
   </section>
 
-  <section class="alt" aria-labelledby="more-title">
+{"" if any(x["parent"] == s["slug"] for x in SUBSERVICES) else f"""  <section class="alt" aria-labelledby="more-title">
     <div class="wrap">
       <div class="section-head"><h2 id="more-title">Often booked together</h2></div>
 {service_cards(root, others)}
     </div>
   </section>
-
+"""}
 {quote_block(root, f"Get a {s['name']} quote", s["name"], query=f"?service={s['slug']}")}"""
     render(f"services/{s['slug']}.html", f"{s['title']} | Busy Beaver Handyman",
            f"{s['intro']} Serving Lexington, Nicholasville, Georgetown and nearby towns. Free estimates from photos.",
            main, root, cta_query=f"?service={s['slug']}")
+
+
+def build_subservice(x):
+    """Detail page behind a job-type card, written to be easy to read before booking."""
+    root = "../"
+    parent = SERVICE_BY_SLUG[x["parent"]]
+    q = f"?service={x['parent']}"
+    check = lambda items: "\n".join(f'          <li>{icon("i-check")}{esc(i)}</li>' for i in items)
+    price = f'<p class="sub-price">{esc(x["price"])}</p>' if x.get("price") else ""
+    blocks = [f"""      <section class="sub-block" aria-labelledby="inc-title">
+        <h2 id="inc-title">{esc(x["included_title"])}</h2>
+        <p>{esc(x["included_intro"])}</p>
+        <ul class="checklist checklist-1">
+{check(x["included"])}
+        </ul>
+      </section>"""]
+    if x.get("mount"):
+        blocks.append('      <section class="sub-block" aria-labelledby="mount-title">\n        <h2 id="mount-title">Do you need to buy your own mount?</h2>\n'
+                      + "\n".join(f"        <p>{esc(p)}</p>" for p in MOUNT_TEXT) + "\n      </section>")
+    if x.get("walls"):
+        blocks.append(f"""      <section class="sub-block" aria-labelledby="walls-title">
+        <h2 id="walls-title">Wall types we work with</h2>
+        <p>Most homes around Lexington have drywall over wood studs, which is the simplest case. We also work with harder walls.</p>
+        <ul class="checklist checklist-1">
+{check(WALLS)}
+        </ul>
+        <p>{esc(WALLS_NOTE)}</p>
+      </section>""")
+    if x.get("special"):
+        blocks.append(f"""      <section class="sub-block" aria-labelledby="special-title">
+        <h2 id="special-title">{esc(x["special_title"])}</h2>
+        <p>{esc(x["special_intro"])}</p>
+        <ul class="checklist checklist-1">
+{check(x["special"])}
+        </ul>
+      </section>""")
+    steps = "\n".join(f"          <li><strong>{esc(a)}</strong> {esc(b)}</li>" for a, b in x["steps"])
+    blocks.append(f"""      <section class="sub-block" aria-labelledby="how-title">
+        <h2 id="how-title">How the installation goes</h2>
+        <ol class="sub-steps">
+{steps}
+        </ol>
+      </section>""")
+    blocks.append(f"""      <section class="sub-block" aria-labelledby="ready-title">
+        <h2 id="ready-title">What to have ready</h2>
+        <p>Nothing here is required, but it makes the visit quicker.</p>
+        <ul class="checklist checklist-1">
+{check(x["ready"])}
+        </ul>
+      </section>""")
+    faq = "\n".join(f'        <details>\n          <summary>{esc(a)}{icon("i-plus")}</summary>\n          <p>{esc(b)}</p>\n        </details>' for a, b in x["faq"])
+    rel = [y for y in SUBSERVICES if y["slug"] in x["related"]]
+    rel_html = "\n".join(f'        <li><a class="related-card" href="{root}services/{y["slug"]}.html"><strong>{esc(y["name"])}</strong><span>{esc(y["card"])}</span></a></li>' for y in rel)
+    rel_html += f'\n        <li><a class="related-card" href="{root}services/{parent["slug"]}.html"><strong>All {esc(parent["name"])}</strong><span>Every kind of TV install we do, with photos and a video.</span></a></li>'
+    main = f"""  <div class="sub-hero">
+    <div class="wrap">
+      <nav class="breadcrumb dark" aria-label="Breadcrumb"><a href="{root}index.html">Home</a> <span aria-hidden="true">/</span> <a href="{root}services.html">Services</a> <span aria-hidden="true">/</span> <a href="{root}services/{parent["slug"]}.html">{esc(parent["name"])}</a> <span aria-hidden="true">/</span> <span aria-current="page">{esc(x["name"])}</span></nav>
+      <h1>{esc(x["title"])}</h1>
+      <p class="lede">{esc(x["lede"])}</p>
+      <div class="hero-actions">
+        <a class="btn btn-yellow" href="#quote">Get a Free Estimate{icon("i-arrow")}</a>
+        <a class="btn btn-outline-dark" data-tel href="#">{icon("i-phone")}Call <span data-phone></span></a>
+      </div>
+      <p class="sub-note">Free estimate. You get the full price before any work begins.</p>
+    </div>
+  </div>
+
+  <div class="sub-body">
+    <div class="wrap">
+      <div class="sub-summary"><p>{esc(x["summary"])}</p>{price}</div>
+{chr(10).join(blocks)}
+      <section class="sub-block" aria-labelledby="faq-title">
+        <h2 id="faq-title">Common questions</h2>
+        <div class="faq sub-faq">
+{faq}
+        </div>
+      </section>
+      <section class="sub-block" aria-labelledby="rel-title">
+        <h2 id="rel-title">Related pages</h2>
+        <ul class="related-grid">
+{rel_html}
+        </ul>
+      </section>
+    </div>
+  </div>
+
+{quote_block(root, f"Get a free estimate for {x['name']}", x["name"], query=q)}"""
+    render(f"services/{x['slug']}.html", f"{x['title']} | Busy Beaver Handyman", x["lede"], main, root, cta_query=q)
 
 
 def build_areas_hub():
@@ -1428,6 +1522,8 @@ def main():
     build_services_hub()
     for s in SERVICES:
         build_service(s)
+    for x in SUBSERVICES:
+        build_subservice(x)
     build_areas_hub()
     for t in TOWNS:
         build_town(t)

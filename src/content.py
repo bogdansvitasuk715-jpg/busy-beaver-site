@@ -96,19 +96,6 @@ SERVICES = [
                     ("i-soundbar", "Soundbars & devices", "Soundbars mounted under the screen and streaming boxes, consoles and routers tucked neatly out of sight."),
                     ("i-building", "Offices & rentals", "Conference rooms, waiting areas, menu screens and rental units, scheduled around your hours."),
                 ],
-                "mount": [
-                    "No. Most people already have one, often in the box with the TV. If yours is rated for your screen size and weight, we'll use it.",
-                    "If you don't have one, or you're not sure which type fits, we can bring a mount rated for your TV and include it in your estimate. For most living rooms a fixed or tilting mount is the simplest and cheapest choice. Full-motion arms make sense in corners or when you watch from more than one spot.",
-                ],
-                "walls": [
-                    "Drywall over wood studs, the most common wall in Lexington homes",
-                    "Metal studs, common in apartments and newer builds, with toggle hardware rated for the load",
-                    "Drywall over concrete or block, often in basements",
-                    "Brick, with masonry anchors",
-                    "Stone, with anchor points chosen carefully",
-                    "Plaster and lath in older homes",
-                ],
-                "walls_note": "Brick, stone and plaster take longer and need different hardware. If that changes the price, you'll know before we start, never after.",
                 "process": [
                     ("We plan it with you", "We check the wall, find the studs and agree on the height and position before drilling a single hole."),
                     ("We mount the bracket", "The mount goes up level and square, fastened into studs or the right anchors for your wall."),
