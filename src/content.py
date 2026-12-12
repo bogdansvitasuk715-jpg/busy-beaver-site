@@ -3,7 +3,14 @@
 
 SERVICES = [
     {
-        "slug": "general-repairs", "name": "General Home Repairs", "icon": "s-wrench",
+        "slug": "general-repairs",
+        "hero": {
+            "h1": 'General Home Repairs in Lexington &', "accent": "Central Kentucky",
+            "lede": 'Loose railings, squeaky doors, sticky drawers and the small jobs on your list. Fixed properly in one visit, so you can cross them off for good.',
+            "src": "images/services/general-repairs.webp", "photo_w": 1536, "photo_h": 1024,
+            "alt": 'Handyman tightening a stair railing bracket with a screwdriver',
+            "rating": "5.0 on Google",
+        }, "name": "General Home Repairs", "icon": "s-wrench",
         "card": "Loose railings, squeaky hinges, sticky drawers and the rest of the list.",
         "title": "General Home Repairs in Lexington, KY",
         "intro": "The small things that break around a house rarely need a contractor. They need someone who shows up with the right tools and fixes them properly. That's most of what we do.",
@@ -27,7 +34,14 @@ SERVICES = [
         ],
     },
     {
-        "slug": "drywall-repair", "name": "Drywall Repair", "icon": "s-drywall",
+        "slug": "drywall-repair",
+        "hero": {
+            "h1": 'Drywall Repair in Lexington &', "accent": "Central Kentucky",
+            "lede": "Holes, cracks, dents and water spots patched, taped and sanded smooth, so the repair disappears once it's painted.",
+            "src": "images/services/drywall-repair.webp", "photo_w": 1536, "photo_h": 1024,
+            "alt": 'Handyman smoothing joint compound over a drywall patch',
+            "rating": "5.0 on Google",
+        }, "name": "Drywall Repair", "icon": "s-drywall",
         "card": "Holes, cracks and dents patched smooth and ready for paint.",
         "title": "Drywall Repair in Lexington, KY",
         "intro": "Doorknob holes, anchor holes from old TVs, cracks over doorways and water spots on the ceiling. We patch, tape, mud and sand so the repair disappears once it's painted.",
@@ -50,7 +64,14 @@ SERVICES = [
         ],
     },
     {
-        "slug": "painting", "name": "Painting", "icon": "s-paint",
+        "slug": "painting",
+        "hero": {
+            "h1": 'Interior Painting in Lexington &', "accent": "Central Kentucky",
+            "lede": 'Bedrooms, hallways, trim and doors painted with careful prep and clean, straight lines. Your room is ready to use when we leave.',
+            "src": "images/services/painting.webp", "photo_w": 1536, "photo_h": 1024,
+            "alt": 'Painter rolling a fresh coat of paint on a living room wall',
+            "rating": "5.0 on Google",
+        }, "name": "Painting", "icon": "s-paint",
         "card": "Rooms, trim, doors and touch-ups with clean, straight lines.",
         "title": "Interior Painting in Lexington, KY",
         "intro": "One bedroom, a hallway, a front door or the trim nobody's touched in ten years. We prep properly, cut in clean lines and leave the room ready to use.",
@@ -144,7 +165,14 @@ SERVICES = [
         ],
     },
     {
-        "slug": "furniture-assembly", "name": "Furniture Assembly", "icon": "s-box",
+        "slug": "furniture-assembly",
+        "hero": {
+            "h1": 'Furniture Assembly in Lexington &', "accent": "Central Kentucky",
+            "lede": "Beds, desks, dressers and shelving built right, set where you want them and anchored to the wall when they're tall.",
+            "src": "images/services/furniture-assembly.webp", "photo_w": 1536, "photo_h": 1024,
+            "alt": 'Handyman assembling a wooden shelving unit in a home office',
+            "rating": "5.0 on Google",
+        }, "name": "Furniture Assembly", "icon": "s-box",
         "card": "Beds, desks, dressers and shelving built and set where you want them.",
         "title": "Furniture Assembly in Lexington, KY",
         "intro": "Flat-pack furniture with a hundred parts and instructions with no words. We build it, set it where you want it and anchor tall pieces to the wall.",
@@ -167,7 +195,14 @@ SERVICES = [
         ],
     },
     {
-        "slug": "doors-and-locks", "name": "Doors & Locks", "icon": "s-door",
+        "slug": "doors-and-locks",
+        "hero": {
+            "h1": 'Door & Lock Repair in Lexington &', "accent": "Central Kentucky",
+            "lede": "Doors that stick, rub or won't latch adjusted and repaired. New handles, deadbolts and hardware installed so everything closes and locks the way it should.",
+            "src": "images/services/doors-and-locks.webp", "photo_w": 1536, "photo_h": 1024,
+            "alt": 'Handyman fitting new hardware on an interior door',
+            "rating": "5.0 on Google",
+        }, "name": "Doors & Locks", "icon": "s-door",
         "card": "Doors that stick or won't latch, new handles, deadbolts and hardware.",
         "title": "Door Repair and Lock Installation in Lexington, KY",
         "intro": "Doors that rub, won't latch or let in a draft, and locks that are worn out or need replacing. We adjust, repair and install so everything opens, closes and locks the way it should.",
@@ -190,7 +225,14 @@ SERVICES = [
         ],
     },
     {
-        "slug": "gutter-cleaning", "name": "Gutter Cleaning", "icon": "s-gutter",
+        "slug": "gutter-cleaning",
+        "hero": {
+            "h1": 'Gutter Cleaning in Lexington &', "accent": "Central Kentucky",
+            "lede": 'Leaves and debris cleared out and downspouts flushed, so rainwater goes where it should instead of over the edge and toward your foundation.',
+            "src": "images/services/gutter-cleaning.webp", "photo_w": 1536, "photo_h": 1024,
+            "alt": 'Gloved hands clearing autumn leaves out of a roof gutter into a bucket',
+            "rating": "5.0 on Google",
+        }, "name": "Gutter Cleaning", "icon": "s-gutter",
         "card": "Leaves and debris cleared so water runs away from your house.",
         "title": "Gutter Cleaning in Lexington, KY",
         "intro": "Clogged gutters overflow, soak siding and send water toward your foundation. We clear them out, flush the downspouts and point out anything that looks loose or damaged.",
@@ -212,7 +254,14 @@ SERVICES = [
         ],
     },
     {
-        "slug": "lights-and-fixtures", "name": "Lights & Fixtures", "icon": "s-bulb",
+        "slug": "lights-and-fixtures",
+        "hero": {
+            "h1": 'Light Fixture Installation in Lexington &', "accent": "Central Kentucky",
+            "lede": 'Dated lights swapped for new ones and ceiling fans put up where a light already is. Neat, secure and tested before we leave.',
+            "src": "images/services/lights-and-fixtures.webp", "photo_w": 1536, "photo_h": 1024,
+            "alt": 'Handyman installing a vanity light fixture above a bathroom mirror',
+            "rating": "5.0 on Google",
+        }, "name": "Lights & Fixtures", "icon": "s-bulb",
         "card": "Light fixtures, ceiling fans, faucets and bathroom hardware swapped out.",
         "title": "Light Fixture and Ceiling Fan Installation in Lexington, KY",
         "intro": "Swapping out a dated light, putting up a ceiling fan where a light already is, or replacing a dripping faucet. We handle like-for-like replacements so the new piece works and looks right.",
@@ -234,7 +283,14 @@ SERVICES = [
         ],
     },
     {
-        "slug": "junk-removal", "name": "Junk Removal", "icon": "s-truck",
+        "slug": "junk-removal",
+        "hero": {
+            "h1": 'Junk Removal in Lexington &', "accent": "Central Kentucky",
+            "lede": 'Old furniture, garage clutter and leftovers from a project loaded up and hauled away, so you get your space back.',
+            "src": "images/services/junk-removal.webp", "photo_w": 1536, "photo_h": 1024,
+            "alt": 'Worker carrying an old wooden chair to a trailer for removal',
+            "rating": "5.0 on Google",
+        }, "name": "Junk Removal", "icon": "s-truck",
         "card": "Old furniture, boxes and project leftovers hauled away.",
         "title": "Junk Removal in Lexington, KY",
         "intro": "Old furniture, a garage full of boxes, or the pile left over after a project. We load it up and haul it away so you get your space back.",

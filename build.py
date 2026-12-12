@@ -679,6 +679,8 @@ def service_split_hero(root, s):
     h = s["hero"]
     rating = (f'<span class="stars" aria-hidden="true">{icon("i-star") * 5}</span><strong>{esc(h["rating"])}</strong><span aria-hidden="true">&middot;</span>'
               if h.get("rating") else "")
+    badges = "".join(f'\n        <div class="split-badge split-badge-{pos}"><strong>{esc(h[k][0])}</strong><span>{esc(h[k][1])}</span></div>'
+                     for k, pos in (("badge_top", "top"), ("badge_bottom", "bottom")) if h.get(k))
     return f"""  <div class="split-hero">
     <div class="wrap split-hero-grid">
       <div class="split-hero-copy">
@@ -693,9 +695,7 @@ def service_split_hero(root, s):
         <p class="split-rating">{rating}Call or text <a data-tel href="#" data-phone></a></p>
       </div>
       <figure class="split-photo">
-        <img src="{root}images/installs/{h["photo"]}.webp" width="{h.get("photo_w", 900)}" height="{h.get("photo_h", 1200)}" fetchpriority="high" alt="{esc(h["alt"])}">
-        <div class="split-badge split-badge-top"><strong>{esc(h["badge_top"][0])}</strong><span>{esc(h["badge_top"][1])}</span></div>
-        <div class="split-badge split-badge-bottom"><strong>{esc(h["badge_bottom"][0])}</strong><span>{esc(h["badge_bottom"][1])}</span></div>
+        <img src="{root}{h.get("src") or f'images/installs/{h["photo"]}.webp'}" width="{h.get("photo_w", 900)}" height="{h.get("photo_h", 1200)}" fetchpriority="high" alt="{esc(h["alt"])}">{badges}
       </figure>
     </div>
   </div>"""
