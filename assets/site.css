@@ -1151,3 +1151,89 @@
     stroke-dasharray: 220; stroke-dashoffset: 220; animation: scribble-draw .7s cubic-bezier(.6,.1,.3,1) .5s forwards; }
   @keyframes scribble-draw { to { stroke-dashoffset: 0; } }
   @media (prefers-reduced-motion: reduce) { .scribble path { animation: none; stroke-dashoffset: 0; } }
+
+  /* ---------- About page ---------- */
+  .about-hero h1 { max-width: none; }
+  .about-hero h1 .accent { color: var(--yellow); }
+  /* With the team photo: people stay on the left, text sits on the right over the van */
+  .about-hero.has-bg { min-height: clamp(460px, 42vw, 620px); }
+  .about-hero.has-bg .page-hero-overlay { background: linear-gradient(90deg, rgba(30,20,13,0) 0%, rgba(30,20,13,.08) 38%, rgba(30,20,13,.78) 58%, rgba(30,20,13,.9) 100%); }
+  .about-hero.has-bg .ph-inner { display: flex; justify-content: flex-end; }
+  .about-hero.has-bg .ph-copy { width: min(540px, 46%); }
+  @media (max-width: 860px) {
+    .about-hero.has-bg { display: block; min-height: 0; }
+    .about-hero.has-bg .page-hero-img { position: relative; height: auto; aspect-ratio: 3 / 2; }
+    .about-hero.has-bg .page-hero-overlay { display: none; }
+    .about-hero.has-bg .ph-copy { width: 100%; }
+    .about-hero.has-bg h1, .about-hero.has-bg .lede, .about-hero.has-bg .breadcrumb, .about-hero.has-bg .ph-eyebrow { text-shadow: none; }
+  }
+
+  .about-who { overflow-x: clip; }
+  .about-who-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .about-who-copy h2 { margin-bottom: 18px; }
+  .about-who-copy p:not(.eyebrow) { color: var(--ink-2); font-size: 1.06rem; line-height: 1.7; margin-bottom: 14px; max-width: 60ch; }
+  .about-who-photo { margin: 0; position: relative; }
+  .about-who-photo::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border-radius: 24px; background: var(--yellow); z-index: -1; }
+  .about-who-photo { isolation: isolate; }
+  .about-who-photo img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; border-radius: 24px; box-shadow: 0 24px 50px -24px rgba(59,36,22,.55); }
+  @media (max-width: 860px) {
+    .about-who-grid { grid-template-columns: 1fr; }
+    .about-who-photo { margin-right: 18px; }
+    .about-who-photo img { max-height: 440px; }
+  }
+
+  .about-what-inner { max-width: 760px; margin-inline: auto; text-align: center; }
+  .about-what-inner h2 { margin-bottom: 16px; }
+  .about-what-inner p:not(.eyebrow) { color: var(--ink-2); font-size: 1.08rem; line-height: 1.7; margin: 0 auto 12px; max-width: 62ch; }
+  .about-what-inner .btn, .about-more .btn { margin-top: 14px; }
+  .about-what-inner .btn svg, .about-more .btn svg { width: 18px; height: 18px; transition: transform .3s var(--ease); }
+  .about-what-inner .btn:hover svg, .about-more .btn:hover svg { transform: translateX(4px); }
+  .btn-outline-dark:hover { background: var(--choc); color: var(--white); }
+
+  .about-card { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--cream-2); transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease); }
+  .about-card .type-icon { background: transparent; border: 2px solid #E3CFA8; }
+  .about-card:hover .type-icon, .about-card:focus-visible .type-icon { border-color: var(--choc); }
+  .about-card:hover, .about-card:focus-visible { border-color: var(--yellow); }
+  .about-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .about-card-more { display: inline-block; margin-top: 14px; color: var(--brown); font-weight: 700; font-size: .9rem; }
+  .rv-on .about-cards > li { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+  .rv-on .about-cards > li:nth-child(2) { transition-delay: .08s; } .rv-on .about-cards > li:nth-child(3) { transition-delay: .16s; } .rv-on .about-cards > li:nth-child(4) { transition-delay: .24s; }
+  .rv-on .about-cards.in > li { opacity: 1; transform: none; }
+
+  .about-modal { border: 0; padding: clamp(28px, 4vw, 40px); width: min(520px, calc(100vw - 32px)); max-width: none; border-radius: 22px; background: var(--white); color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.4); border-top: 5px solid var(--yellow); }
+  .about-modal[open] { animation: pop-in .35s var(--ease); }
+  .about-modal::backdrop { background: rgba(43,26,15,.65); backdrop-filter: blur(2px); }
+  .about-modal .type-icon { background: var(--choc); color: var(--yellow); }
+  .about-modal h3 { font-size: 1.45rem; margin-bottom: 6px; padding-right: 40px; }
+  .about-modal-short { color: var(--brown); font-weight: 600; margin-bottom: 14px; }
+  .about-modal p:not(.about-modal-short) { color: var(--ink-2); line-height: 1.7; margin-bottom: 22px; }
+  .about-modal-x { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--cream-2); color: var(--choc); cursor: pointer; display: grid; place-items: center; transition: background-color .25s var(--ease); }
+  .about-modal-x:hover, .about-modal-x:focus-visible { background: var(--yellow); }
+  .about-modal-x svg { width: 18px; height: 18px; }
+  html.modal-open { overflow: hidden; }
+  @media (max-width: 640px) {
+    .about-modal { width: 100%; margin: auto 0 0; border-radius: 22px 22px 0 0; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+    .about-modal[open] { animation-name: sheet-up; }
+    .about-modal .btn { width: 100%; }
+  }
+
+  .about-gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .about-shot img { aspect-ratio: 4 / 3; }
+  .about-shot::after { inset: 45% 0 0; }
+  @media (hover: hover) {
+    .about-shot::after, .about-shot .shot-caption { opacity: 0; transition: opacity .35s var(--ease); }
+    .about-shot .shot-caption { transform: translateY(8px); transition: opacity .35s var(--ease), transform .35s var(--ease); }
+    .about-shot:hover::after, .about-shot:hover .shot-caption, .about-shot:focus-visible::after, .about-shot:focus-visible .shot-caption { opacity: 1; transform: none; }
+  }
+  @media (max-width: 900px) { .about-gallery { grid-template-columns: 1fr 1fr; gap: 14px; } }
+  @media (max-width: 520px) { .about-gallery { grid-template-columns: 1fr; } }
+  .about-more { text-align: center; margin-top: clamp(24px, 4vw, 36px); }
+
+  /* Scroll entrance (About) */
+  .rv-on .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .rv-on .rv.rv-right { transform: translateX(28px); }
+  .rv-on .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .rv-on .rv, .rv-on .about-cards > li { opacity: 1; transform: none; transition: none; }
+    .about-modal[open] { animation: none; }
+  }

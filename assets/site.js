@@ -308,3 +308,54 @@ document.querySelectorAll(".cmp").forEach((box) => {
   r.addEventListener("input", set);
   set();
 });
+
+/* Lightbox swipe: left/right on touch screens moves between photos (skipped while zoomed) */
+(() => {
+  const lb = document.getElementById("lightbox");
+  if (!lb) return;
+  const stage = lb.querySelector(".lb-stage");
+  let x0 = null, y0 = 0;
+  stage.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1 || stage.querySelector("img.zoomed")) { x0 = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+  }, { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+    lb.querySelector(`[data-lb="${dx < 0 ? "next" : "prev"}"]`).click();
+  }, { passive: true });
+})();
+
+/* About: approach cards open a modal (native dialog: Esc + focus trap), click outside closes, page scroll locked */
+(() => {
+  const btns = document.querySelectorAll("[data-modal]");
+  if (!btns.length) return;
+  const html = document.documentElement;
+  btns.forEach((b) => {
+    const dlg = document.getElementById(b.dataset.modal);
+    if (!dlg) return;
+    b.addEventListener("click", () => { dlg.showModal(); html.classList.add("modal-open"); dlg.querySelector("[data-modal-close]").focus(); });
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg) {
+        const r = dlg.getBoundingClientRect();
+        const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) dlg.close();
+      }
+      if (e.target.closest("[data-modal-close]")) dlg.close();
+    });
+    dlg.addEventListener("close", () => { html.classList.remove("modal-open"); b.focus(); });
+  });
+})();
+
+/* Scroll entrance for .rv blocks (About page) */
+(() => {
+  const els = document.querySelectorAll(".rv, .about-cards");
+  if (!els.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("rv-on");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  els.forEach((el) => io.observe(el));
+})();

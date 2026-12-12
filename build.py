@@ -191,7 +191,7 @@ ESTIMATE = ("Get a Free Estimate", "#quote")
 
 
 def page_hero(root, crumbs, h1, lede, eyebrow=None, bg=None, pos="50% 50%", overlay=None,
-              size="md", actions=(ESTIMATE, CALL_NOW), side=""):
+              size="md", actions=(ESTIMATE, CALL_NOW), side="", h1_html=None):
     """Interior page header. Each page picks its own photo, crop, overlay, height and buttons."""
     trail = [f'<a href="{root}index.html">Home</a>']
     for label, href in crumbs[:-1]:
@@ -215,7 +215,7 @@ def page_hero(root, crumbs, h1, lede, eyebrow=None, bg=None, pos="50% 50%", over
     <div class="wrap ph-inner">
       <div class="ph-copy">
         <nav class="breadcrumb" aria-label="Breadcrumb">{' <span aria-hidden="true">/</span> '.join(trail)}</nav>{eb}
-        <h1>{esc(h1)}</h1>
+        <h1>{h1_html or esc(h1)}</h1>
         <p class="lede">{esc(lede)}</p>{btn_html}
       </div>{side}
     </div>
@@ -1400,59 +1400,130 @@ def build_privacy():
     render("privacy.html", "Privacy Policy | Busy Beaver Handyman", "How Busy Beaver Handyman collects, uses and protects information you share through our website.", main, root)
 
 
+ABOUT_APPROACH = [
+    ("i-chat", "Clear Communication",
+     "Stay informed from your first message to the final walkthrough.",
+     "We believe good communication is just as important as quality workmanship. We take the time to understand your project, explain your options, confirm scheduling, and keep you updated throughout the process."),
+    ("i-tag", "Upfront Pricing",
+     "Know the cost before the work begins.",
+     "We provide clear estimates based on the scope of your project. If additional work is needed, we discuss it with you and get your approval before moving forward."),
+    ("i-home", "Respect for Your Home",
+     "We treat your home with the care it deserves.",
+     "We take precautions to protect your floors, furniture, and surrounding areas. Once the work is complete, we clean up the workspace and make sure everything is left in good condition."),
+    ("i-check-circle", "Quality Workmanship",
+     "Careful repairs and installations built to last.",
+     "We pay attention to the details that make a difference, from proper preparation and material selection to the final finishing touches. We check our work before completing each project."),
+]
+
+# Real job photos only. (thumb, full-size image, title, alt)
+ABOUT_PROJECTS = [
+    ("images/pages/about-slat-wall-sconces.webp", "images/pages/about-slat-wall-sconces.webp", "Slat accent wall with sconces",
+     "Wood slat accent wall with a mounted TV and two wall sconces"),
+    ("images/pages/about-floating-shelves.webp", "images/work/compare/floating-shelves-after.webp", "Floating wood shelves",
+     "Three wood floating shelves mounted on a wall"),
+    ("images/pages/about-porch-handrail.webp", "images/work/compare/porch-handrail-after.webp", "Front step handrail",
+     "Black metal handrail installed by a front step"),
+    ("images/pages/about-tv-over-fireplace.webp", "images/work/compare/tv-over-fireplace-after.webp", "TV over a fireplace",
+     "TV mounted above a fireplace"),
+    ("images/installs/mantel-built-ins-tv.webp", "images/installs/mantel-built-ins-tv.webp", "TV between built-ins",
+     "TV mounted above a white mantel between built-in bookshelves"),
+    ("images/installs/wood-panel-wall-tv.webp", "images/installs/wood-panel-wall-tv.webp", "TV on a wood-paneled wall",
+     "TV mounted on a wood-paneled basement wall"),
+]
+
+
 def build_about():
     root = ""
-    approach = [
-        ("i-chat", "Clear communication", "You hear back from a real person, and you know what's happening with your job."),
-        ("i-tag", "Upfront pricing", "A clear price before any work starts. No surprises on the bill."),
-        ("i-check", "Respect for your home", "We protect the work area and leave the space as clean as we found it."),
-        ("s-wrench", "Quality workmanship", "Done carefully and done right, so it holds up after we leave."),
-    ]
-    approach_html = "\n".join(f'        <li><span class="pm-icon">{icon(ic)}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></li>'
-                              for ic, t, d in approach)
-    shots = [("slat-wall-sconces", "Slat accent wall with a mounted TV and sconces"),
-             ("tv-over-fireplace", "TV mounted above a fireplace"),
-             ("floating-shelves", "Three wood floating shelves"),
-             ("porch-handrail", "Black metal handrail by a front step")]
-    shot_html = "\n".join(f'        <li><img src="images/pages/about-{slug}.webp" width="640" height="480" loading="lazy" alt="{esc(alt)}"></li>'
-                          for slug, alt in shots)
-    main = page_hero(root, [("About", "")], "Good Work. Honest Service.",
-                     "We're a local handyman business focused on making home repairs simple, convenient, and dependable.",
-                     eyebrow="Meet Busy Beaver", bg="images/work/slat-wall-sconces.webp", pos="85% 40%", overlay=.58) + f"""
+    # Owner photos drop in here; until then the hero has no photo and "Who we are" uses a real job photo.
+    team = "images/pages/about-team.webp"
+    who = "images/pages/about-who.webp" if (ROOT / "images/pages/about-who.webp").exists() else "images/installs/gas-fireplace-tv.webp"
+    who_alt = "Busy Beaver Handyman at work" if who.endswith("about-who.webp") else "Flat-screen TV mounted on a green wall above a white fireplace mantel"
+    try:
+        from PIL import Image
+        ww, wh = Image.open(ROOT / who).size
+    except Exception:
+        ww, wh = 900, 1200
 
-  <section aria-labelledby="about-title">
-    <div class="wrap about-intro">
-      <div class="prose">
-        <h2 id="about-title">Who we are</h2>
-        <p>Busy Beaver Handyman is a local handyman service for homes in Lexington and the Central Kentucky towns around it.</p>
-        <p>Every house has a list: the closet door that won't stay shut, the TV still leaning against the wall, the hole from the old curtain rod. None of it is big enough for a contractor, and all of it is easy to put off. That list is what we're here for.</p>
-        <h2>What we do</h2>
-        <p>Repairs, installations and everyday upkeep: drywall and painting, TV mounting, doors and locks, light fixtures, furniture assembly, gutter cleaning and junk removal. See all <a href="services.html">services</a>.</p>
-        <!-- OWNER STORY: add the owner's name, a short real story and a real photo here -->
+    cards = "\n".join(f"""        <li><button class="type-card about-card" type="button" data-modal="approach-{i}" aria-haspopup="dialog">
+          <span class="type-icon">{icon(ic)}</span><span class="type-arrow">{icon("i-arrow")}</span>
+          <h3>{esc(t)}</h3><p>{esc(short)}</p>
+          <span class="about-card-more">Learn more</span>
+        </button></li>""" for i, (ic, t, short, _) in enumerate(ABOUT_APPROACH, 1))
+    modals = "\n".join(f"""  <dialog class="about-modal" id="approach-{i}" aria-labelledby="approach-{i}-title">
+    <button class="about-modal-x" type="button" data-modal-close aria-label="Close">{icon("i-x")}</button>
+    <span class="type-icon">{icon(ic)}</span>
+    <h3 id="approach-{i}-title">{esc(t)}</h3>
+    <p class="about-modal-short">{esc(short)}</p>
+    <p>{esc(long)}</p>
+    <a class="btn btn-yellow" href="#quote">Get a Free Estimate</a>
+  </dialog>""" for i, (ic, t, short, long) in enumerate(ABOUT_APPROACH, 1))
+
+    def dims(path):
+        try:
+            from PIL import Image
+            return Image.open(ROOT / path).size
+        except Exception:
+            return (640, 480)
+    shots = []
+    for thumb, full, title, alt in ABOUT_PROJECTS:
+        w, h = dims(thumb)
+        shots.append(f"""        <li class="rv"><button class="shot about-shot" type="button" data-full="{root}{full}" data-title="{esc(title)}">
+          <img src="{root}{thumb}" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}">
+          <span class="shot-caption"><span>{esc(title)}</span><span class="shot-zoom">{icon("i-zoom")}</span></span>
+        </button></li>""")
+    shot_html = "\n".join(shots)
+
+    main = page_hero(root, [("About", "")], "Local People. Quality Work. Honest Service.",
+                     "At Busy Beaver Handyman, we believe taking care of your home should be simple. We provide dependable repairs, professional installations, and everyday maintenance for homeowners and property managers throughout Lexington and Central Kentucky.",
+                     eyebrow="About Busy Beaver Handyman", bg=team, pos="22% 40%", overlay=.55,
+                     h1_html='Local People.<br><span class="accent">Quality Work.</span><br>Honest Service.'
+                     ).replace('class="page-hero ', 'class="page-hero about-hero ', 1) + f"""
+
+  <section class="about-who" aria-labelledby="about-title">
+    <div class="wrap about-who-grid">
+      <div class="about-who-copy rv">
+        <p class="eyebrow">Who we are</p>
+        <h2 id="about-title">Your Local Handyman Team</h2>
+        <p>Busy Beaver Handyman is a locally operated home improvement and maintenance business serving Lexington and surrounding Central Kentucky communities.</p>
+        <p>We understand how difficult it can be to find someone dependable for the smaller projects around your home. That's why we make it easy to get everything from minor repairs to larger installations taken care of in one place.</p>
+        <p>We take pride in clear communication, honest pricing, attention to detail, and treating every customer's home with respect.</p>
+        <p>Our goal is to become the first call you make whenever something needs to be repaired, installed, or improved.</p>
       </div>
-      <img class="about-mascot" src="{root}images/brand/mascot.webp" width="626" height="693" alt="Busy Beaver mascot" loading="lazy">
+      <figure class="about-who-photo rv rv-right">
+        <img src="{root}{who}" width="{ww}" height="{wh}" loading="lazy" alt="{esc(who_alt)}">
+      </figure>
     </div>
   </section>
 
-  <section class="alt" aria-labelledby="approach-title">
+  <section class="alt about-what" aria-labelledby="what-title">
+    <div class="wrap about-what-inner rv">
+      <p class="eyebrow">What we do</p>
+      <h2 id="what-title">One Team for Your Home Projects</h2>
+      <p>From mounting a new TV and assembling furniture to repairing drywall, painting rooms, and fixing doors, we handle a wide range of home improvement projects.</p>
+      <p>Whether you have one small repair or an entire list of projects, we're here to help you get it done.</p>
+      <a class="btn btn-outline-dark" href="{root}services.html">Explore Our Services{icon("i-arrow")}</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="approach-title">
     <div class="wrap">
-      <div class="section-head"><h2 id="approach-title">Our approach</h2></div>
-      <ul class="pm-grid pm-grid-4">
-{approach_html}
+      <div class="section-head center rv"><p class="eyebrow">Our approach</p><h2 id="approach-title">How we take care of your home</h2><p>Tap a card to read more.</p></div>
+      <ul class="type-grid type-grid-4 about-cards">
+{cards}
       </ul>
     </div>
+{modals}
   </section>
 
-  <section aria-labelledby="work-title">
+  <section class="alt" aria-labelledby="work-title">
     <div class="wrap">
-      <div class="section-head"><h2 id="work-title">Some of our work</h2><p>Real jobs from homes we've worked in. See more <a href="our-work.html">before and after photos</a>.</p></div>
-      <ul class="about-shots">
+      <div class="section-head center rv"><p class="eyebrow">Our work</p><h2 id="work-title">Real Projects. Real Results.</h2><p>Take a look at some of the repairs, installations, and improvements we've completed for local homeowners.</p></div>
+      <ul class="about-gallery">
 {shot_html}
       </ul>
+      <div class="about-more rv"><a class="btn btn-outline-dark" href="{root}our-work.html">View All Projects{icon("i-arrow")}</a></div>
     </div>
-  </section>
-
-{quote_block(root, "Let's take care of your list", "About")}"""
+  </section>"""
     render("about.html", "About | Busy Beaver Handyman, Lexington KY",
            "Busy Beaver Handyman is a local handyman service for homes in Lexington and nearby Central Kentucky towns.",
            main, root)
