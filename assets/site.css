@@ -961,8 +961,8 @@
   .split-rating .stars svg { width: 16px; height: 16px; }
   .split-rating strong { color: var(--choc); }
   .split-rating a { color: var(--brown); font-weight: 700; text-decoration: none; }
-  .split-photo { position: relative; margin: 0; justify-self: center; width: min(100%, 440px); padding: 10px; border-radius: 26px; background: var(--white); }
-  .split-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
+  .split-photo { position: relative; margin: 0; justify-self: center; width: min(100%, 520px); padding: 10px; border-radius: 26px; background: var(--white); }
+  .split-photo img { display: block; width: 100%; height: auto; border-radius: 18px; }
   .split-badge { position: absolute; display: grid; gap: 2px; padding: 14px 18px; border-radius: 16px; background: var(--white); box-shadow: 0 14px 30px -18px rgba(59,36,22,.55); }
   .split-badge strong { font-family: var(--font-head); font-size: 1.45rem; line-height: 1.1; color: var(--choc); }
   .split-badge span { font-size: .82rem; color: var(--ink-2); }

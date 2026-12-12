@@ -635,7 +635,7 @@ def service_split_hero(root, s):
         <p class="split-rating"><span class="stars" aria-hidden="true">{"".join(icon("i-star") for _ in range(5))}</span><strong>5.0 on Thumbtack</strong><span class="sep" aria-hidden="true">·</span>Call or text <a data-tel href="#" data-phone></a></p>
       </div>
       <figure class="split-photo">
-        <img src="{root}images/installs/{h["photo"]}.webp" width="900" height="1200" fetchpriority="high" alt="{esc(h["alt"])}">
+        <img src="{root}images/installs/{h["photo"]}.webp" width="{h.get("photo_w", 900)}" height="{h.get("photo_h", 1200)}" fetchpriority="high" alt="{esc(h["alt"])}">
         <div class="split-badge split-badge-top"><strong>{esc(h["badge_top"][0])}</strong><span>{esc(h["badge_top"][1])}</span></div>
         <div class="split-badge split-badge-bottom"><strong>{esc(h["badge_bottom"][0])}</strong><span>{esc(h["badge_bottom"][1])}</span></div>
       </figure>
