@@ -234,8 +234,12 @@ def install_grid(root, photos=INSTALL_PHOTOS):
 def video_feature(root, v, heading, text, level="h2"):
     f, poster, title = v
     return f"""      <div class="video-feature">
-        <figure class="video-card"><video controls playsinline preload="none" poster="{root}images/videos/{esc(poster)}" aria-label="{esc(title)}">
-          <source src="{root}images/videos/{esc(f)}" type="video/mp4"></video></figure>
+        <figure class="video-card has-cover"><video playsinline preload="none" poster="{root}images/videos/{esc(poster)}" aria-label="{esc(title)}">
+          <source src="{root}images/videos/{esc(f)}" type="video/mp4"></video>
+          <button class="video-cover" type="button" aria-label="Play video: {esc(title)}">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+            <span class="video-cover-text"><strong>Before to finished</strong><span>Time-lapse of a real install</span></span>
+          </button></figure>
         <div class="video-copy">
           <p class="eyebrow">{icon("s-tv")}Watch us work</p>
           <{level}>{esc(heading)}</{level}>
@@ -419,7 +423,7 @@ def area_checker(root):
 
 # ---------- page shell ----------
 
-def render(path, title, description, main, root, schema="", noindex=False, cta_query="", minimal=False):
+def render(path, title, description, main, root, schema="", noindex=False, cta_query="", minimal=False, footer_cta=True):
     head = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -450,6 +454,8 @@ def render(path, title, description, main, root, schema="", noindex=False, cta_q
         footer = (part("footer.html")
                   .replace("{{footer_services}}", footer_services(root))
                   .replace("{{footer_areas}}", footer_areas(root)))
+        if not footer_cta:  # the page ends with its own call to action
+            footer = re.sub(r'<!-- j\) CTA \+ footer -->\s*<section class="cta-band".*?</section>\s*', "", footer, count=1, flags=re.S)
         script = "site.js"
     doc = (head + part("sprite.html") + "\n" + header + "\n<main id=\"main\">\n"
            + main + "\n</main>\n\n" + footer
@@ -710,6 +716,8 @@ def build_subservice(x):
     q = f"?service={x['parent']}"
     check = lambda items: "\n".join(f'          <li>{icon("i-check")}{esc(i)}</li>' for i in items)
     price = f'<p class="sub-price">{esc(x["price"])}</p>' if x.get("price") else ""
+    if x.get("sections"):
+        return build_subservice_custom(x, root, parent, q, check, price)
     blocks = [f"""      <section class="sub-block" aria-labelledby="inc-title">
         <h2 id="inc-title">{esc(x["included_title"])}</h2>
         <p>{esc(x["included_intro"])}</p>
@@ -789,6 +797,76 @@ def build_subservice(x):
 
 {quote_block(root, f"Get a free estimate for {x['name']}", x["name"], query=q)}"""
     render(f"services/{x['slug']}.html", f"{x['title']} | Busy Beaver Handyman", x["lede"], main, root, cta_query=q)
+
+
+def sub_related(root, x, parent):
+    rel = [y for y in SUBSERVICES if y["slug"] in x["related"]]
+    out = "\n".join(f'        <li><a class="related-card" href="{root}services/{y["slug"]}.html"><strong>{esc(y["name"])}</strong><span>{esc(y["card"])}</span></a></li>' for y in rel)
+    return out + f'\n        <li><a class="related-card" href="{root}services/{parent["slug"]}.html"><strong>All {esc(parent["name"])}</strong><span>Every kind of TV install we do, with photos and a video.</span></a></li>'
+
+
+def cta_band(root, title, text, query):
+    """Dark closing call to action used on detail pages that have their own written content."""
+    return f"""  <section class="sub-cta" id="quote" aria-labelledby="quote-title">
+    <div class="wrap">
+      <h2 id="quote-title">{esc(title)}</h2>
+      <p>{esc(text)}</p>
+      <div class="sub-cta-actions">
+        <a class="btn btn-yellow" href="{root}{ESTIMATE_PAGE}{esc(query)}">Get a Free Estimate{icon("i-arrow")}</a>
+        <a class="btn btn-outline-light" data-tel href="#">{icon("i-phone")}Call <span data-phone></span></a>
+      </div>
+    </div>
+  </section>"""
+
+
+def build_subservice_custom(x, root, parent, q, check, price):
+    """Detail page with its own sections, written for that one job type."""
+    blocks = []
+    for i, sec in enumerate(x["sections"], 1):
+        body = []
+        if sec.get("intro"):
+            body.append(f"        <p>{esc(sec['intro'])}</p>")
+        body += [f"        <p>{esc(p)}</p>" for p in sec.get("paras", [])]
+        if sec.get("list"):
+            body.append(f'        <ul class="checklist checklist-1">\n{check(sec["list"])}\n        </ul>')
+        body += [f"        <p>{esc(p)}</p>" for p in sec.get("after", [])]
+        blocks.append(f'      <section class="sub-block" aria-labelledby="sec{i}-title">\n        <h2 id="sec{i}-title">{esc(sec["title"])}</h2>\n' + "\n".join(body) + "\n      </section>")
+    faq = "\n".join(f'        <details>\n          <summary>{esc(a)}{icon("i-plus")}</summary>\n          <p>{esc(b)}</p>\n        </details>' for a, b in x["faq"])
+    band_title, band_text = x.get("cta_band", (f"Get a free estimate for {x['name']}", "Tell us what you need and get a free estimate."))
+    main = f"""  <div class="sub-hero">
+    <div class="wrap">
+      <nav class="breadcrumb dark" aria-label="Breadcrumb"><a href="{root}index.html">Home</a> <span aria-hidden="true">/</span> <a href="{root}services.html">Services</a> <span aria-hidden="true">/</span> <a href="{root}services/{parent["slug"]}.html">{esc(parent["name"])}</a> <span aria-hidden="true">/</span> <span aria-current="page">{esc(x["name"])}</span></nav>
+      <h1>{esc(x["title"])}</h1>
+      <p class="lede">{esc(x["lede"])}</p>
+      <div class="hero-actions">
+        <a class="btn btn-yellow" href="#quote">Get a Free Estimate{icon("i-arrow")}</a>
+        <a class="btn btn-outline-dark" data-tel href="#">{icon("i-phone")}Call <span data-phone></span></a>
+      </div>
+      <p class="sub-note">Free estimate. You get the full price before any work begins.</p>
+    </div>
+  </div>
+
+  <div class="sub-body">
+    <div class="wrap">
+      <div class="sub-summary"><p>{esc(x["summary"])}</p>{price}</div>
+{chr(10).join(blocks)}
+      <section class="sub-block" aria-labelledby="faq-title">
+        <h2 id="faq-title">Common questions</h2>
+        <div class="faq sub-faq">
+{faq}
+        </div>
+      </section>
+      <section class="sub-block" aria-labelledby="rel-title">
+        <h2 id="rel-title">Related pages</h2>
+        <ul class="related-grid">
+{sub_related(root, x, parent)}
+        </ul>
+      </section>
+    </div>
+  </div>
+
+{cta_band(root, band_title, band_text, q)}"""
+    render(f"services/{x['slug']}.html", f"{x['title']} | Busy Beaver Handyman", x["lede"], main, root, cta_query=q, footer_cta=False)
 
 
 def build_areas_hub():

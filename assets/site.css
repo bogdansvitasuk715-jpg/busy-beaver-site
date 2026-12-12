@@ -1003,3 +1003,26 @@
   .sub-faq { max-width: none; margin: 4px 0 0; }
   .sub-faq summary { font-size: 1.05rem; }
   .sub-faq details p { font-size: 1.04rem; line-height: 1.65; }
+
+  /* Dark closing call to action on detail pages */
+  .sub-cta { background: linear-gradient(135deg, var(--choc) 0%, #4a2e1c 100%); color: #fff; text-align: center; padding-block: clamp(56px, 7vw, 88px); }
+  .sub-cta .wrap { display: block; text-align: center; }
+  .sub-cta h2 { color: #fff; font-size: clamp(1.7rem, 3.4vw, 2.5rem); margin-bottom: 14px; }
+  .sub-cta p { color: rgba(255,255,255,.82); font-size: 1.08rem; line-height: 1.65; max-width: 58ch; margin: 0 auto 28px; }
+  .sub-cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .sub-cta .btn { border-radius: 14px; }
+  .sub-cta .btn-yellow { box-shadow: none; }
+  .btn-outline-light { border-color: rgba(255,255,255,.7); color: #fff; }
+  .btn-outline-light:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+  @media (max-width: 520px) { .sub-cta-actions .btn { flex: 1 1 100%; } }
+
+  /* Video cover: poster with a play button, controls appear once it plays */
+  .video-card.has-cover { position: relative; }
+  .video-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0; padding: 0 20px 26px; border: 0; cursor: pointer; color: #fff; text-align: center;
+    background: linear-gradient(180deg, rgba(59,36,22,0) 45%, rgba(59,36,22,.55) 72%, rgba(59,36,22,.92) 100%); transition: background-color .2s; }
+  .video-play { position: absolute; top: 50%; left: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--yellow); color: var(--choc); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .2s var(--ease); }
+  .video-play svg { margin-left: 4px; }
+  .video-cover:hover .video-play, .video-cover:focus-visible .video-play { transform: scale(1.08); }
+  .video-cover-text strong { display: block; font-family: var(--font-head); font-size: 1.15rem; margin-bottom: 2px; }
+  .video-cover-text span { font-size: .92rem; color: rgba(255,255,255,.85); }
+  .video-card.is-playing .video-cover { display: none; }

@@ -260,3 +260,20 @@
   });
 
   }
+
+/* Video cover: play on click, show the cover again when the video ends */
+document.querySelectorAll(".video-card.has-cover").forEach((card) => {
+  const v = card.querySelector("video"), b = card.querySelector(".video-cover");
+  if (!v || !b) return;
+  b.addEventListener("click", () => {
+    card.classList.add("is-playing");
+    v.controls = true;
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  });
+  v.addEventListener("ended", () => {
+    card.classList.remove("is-playing");
+    v.controls = false;
+    v.load(); // back to the poster
+  });
+});
