@@ -298,3 +298,13 @@ document.querySelectorAll(".video-card.has-cover").forEach((card) => {
   }, { threshold: 0.5 });
   nums.forEach((el) => { el.textContent = (el.dataset.prefix || "") + "0" + (el.dataset.suffix || ""); io.observe(el); });
 })();
+
+
+/* Drag-to-compare: the range input over each card moves the divider */
+document.querySelectorAll(".cmp").forEach((box) => {
+  const r = box.querySelector(".cmp-range");
+  if (!r) return;
+  const set = () => box.style.setProperty("--pos", r.value + "%");
+  r.addEventListener("input", set);
+  set();
+});

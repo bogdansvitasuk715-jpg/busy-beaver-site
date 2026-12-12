@@ -318,6 +318,44 @@ def work_gallery(root):
   </section>"""
 
 
+# Before/after pairs for the drag-to-compare cards: (file stem in images/work/compare/, title, before alt, after alt)
+COMPARE = [
+    ("floating-shelves", "Floating shelves", "Wall with three hidden shelf brackets installed", "Three wood floating shelves on the wall"),
+    ("tv-over-fireplace", "TV over the fireplace", "Empty wall above a fireplace mantel", "TV mounted above the fireplace"),
+    ("porch-handrail", "Front step handrail", "Front step with no railing", "Black metal handrail by the front step"),
+]
+
+
+def compare_section(root):
+    """Dark panel with drag-to-compare before/after cards (homepage)."""
+    cards = "\n".join(f"""        <li class="cmp-item">
+          <div class="cmp" style="--pos:50%">
+            <img src="{root}images/work/compare/{f}-after.webp" width="636" height="753" loading="lazy" alt="After: {esc(aa)}">
+            <div class="cmp-before"><img src="{root}images/work/compare/{f}-before.webp" width="636" height="753" loading="lazy" alt="Before: {esc(ba)}"></div>
+            <span class="cmp-tag cmp-tag-before">Before</span><span class="cmp-tag cmp-tag-after">After</span>
+            <span class="cmp-line" aria-hidden="true"><span class="cmp-handle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: {esc(t)}">
+          </div>
+          <div class="cmp-meta"><strong>{esc(t)}</strong><span>Drag to compare</span></div>
+        </li>""" for f, t, ba, aa in COMPARE)
+    return f"""  <!-- Our work: drag-to-compare before/after -->
+  <section class="cmp-section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="cmp-panel">
+        <div class="section-head center">
+          <p class="cmp-eyebrow">A closer look</p>
+          <h2 id="work-title">A clean finish. A clear difference.</h2>
+          <p>Real jobs around Lexington. Drag the slider to see each one before and after.</p>
+        </div>
+        <ul class="cmp-grid">
+{cards}
+        </ul>
+        <div class="cmp-foot"><a class="btn btn-yellow" href="{root}our-work.html">See more of our work{icon("i-arrow")}</a></div>
+      </div>
+    </div>
+  </section>"""
+
+
 # ---------- reviews: Thumbtack rating + scrolling review cards ----------
 
 def stars_row(label=True):
@@ -540,7 +578,7 @@ def build_home():
     after = re.sub(r'<a class="btn btn-outline-dark" href="blog/" data-soon>Visit the blog</a>', '<a class="btn btn-outline-dark" href="blog.html">Visit the blog</a>', after)
     after = after.replace('<a class="btn btn-yellow" href="#quote">Check my address</a>',
                           '<a class="btn btn-yellow" href="service-areas.html">See all service areas</a>')
-    before = before.replace("{{work_gallery}}", work_gallery(root))
+    before = before.replace("{{work_gallery}}", compare_section(root))
     before = before.replace("{{reviews}}", reviews_section(root))
     # Blog preview stays on the blog page; the homepage ends with the estimate form
     after = re.sub(r'\n*  <!-- i\) Blog preview.*', "", after, flags=re.S)
