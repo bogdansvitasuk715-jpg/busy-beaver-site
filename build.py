@@ -49,6 +49,56 @@ def footer_services(root):
     return f'<nav class="footer-col" aria-label="Services">\n        <h3>Services</h3>\n        <ul>\n{items}\n        </ul>\n      </nav>'
 
 
+def nav_links(root, items):
+    """Dropdown links: (href, title, note)."""
+    return "\n".join(f'          <a class="drop-link" href="{root}{h}"><strong>{esc(t)}</strong>' + (f'<span>{esc(n)}</span>' if n else "") + "</a>" for h, t, n in items)
+
+
+def main_nav(root):
+    """Desktop navigation; each item opens a panel with its sections on hover or keyboard focus."""
+    chev = '<svg class="nav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    def item(href, label, panel, wide=False):
+        return (f'      <div class="nav-item">\n        <a class="nav-top" href="{root}{href}">{label}{chev}</a>\n'
+                f'        <div class="nav-drop{" nav-drop-wide" if wide else ""}"><div class="drop-panel">\n{panel}\n        </div></div>\n      </div>')
+    cols = "\n".join(
+        f'          <div class="drop-col"><p class="drop-head">{esc(name)}</p>\n'
+        + "\n".join(f'            <a class="drop-plain" href="{root}services/{x}.html">{esc(SERVICE_BY_SLUG[x]["name"])}</a>' for x in slugs)
+        + "\n          </div>" for name, _sub, slugs in SERVICE_GROUPS)
+    services = (f'          <div class="drop-cols">\n{cols}\n          </div>\n'
+                f'          <a class="drop-all" href="{root}services.html">See all services</a>')
+    towns = "\n".join(f'            <a class="drop-plain" href="{root}service-areas/{t["slug"]}.html">{esc(t["name"])}</a>' for t in TOWNS)
+    areas = f'          <div class="drop-grid2">\n{towns}\n          </div>\n          <a class="drop-all" href="{root}service-areas.html">Map and all service areas</a>'
+    posts = sorted(POSTS, key=lambda p: p["date"], reverse=True)[:4]
+    blog = nav_links(root, [(f'blog/{x["slug"]}.html', x["title"], "") for x in posts]) + f'\n          <a class="drop-all" href="{root}blog.html">All articles</a>'
+    return "\n".join([
+        '<nav class="nav" aria-label="Main">',
+        item("services.html", "Services", services, wide=True),
+        item("our-work.html", "Our Work", nav_links(root, [
+            ("our-work.html#videos-title", "Videos", "Watch a full install, sped up"),
+            ("our-work.html#installs-title", "TV installs", "Photos of recent TV mounting jobs"),
+            ("our-work.html#ba-title", "Before & after", "Repairs, painting and more"),
+        ])),
+        item("property-managers.html", "Property Managers", nav_links(root, [
+            ("property-managers.html#pm-services", "What we handle", "Turnovers, repairs and make-ready work"),
+            ("property-managers.html#pm-how", "How work orders work", "From your request to the finished job"),
+            ("request-estimate.html", "Send a work order", "Takes about 2 minutes"),
+        ])),
+        item("service-areas.html", "Service Areas", areas),
+        item("about.html", "About", nav_links(root, [
+            ("about.html#about-title", "Who we are", "Locally owned, based in Lexington"),
+            ("about.html#approach-title", "Our approach", "How we work in your home"),
+            ("index.html#reviews", "Reviews", "What our customers say"),
+            ("index.html#faq", "FAQ", "Answers to common questions"),
+        ])),
+        item("blog.html", "Blog", blog),
+        item("contact.html", "Contact", nav_links(root, [
+            ("request-estimate.html", "Get a free estimate", "Tell us the job and add photos"),
+            ("contact.html#message", "Send a message", "Questions about anything else"),
+        ])),
+        "    </nav>",
+    ])
+
+
 def footer_areas(root):
     items = "\n".join(f'          <li><a href="{root}service-areas/{t["slug"]}.html">{esc(t["name"])}, KY</a></li>' for t in TOWNS)
     return f'<nav class="footer-col" aria-label="Service areas">\n        <h3>Service Areas</h3>\n        <ul>\n{items}\n        </ul>\n      </nav>'
@@ -450,7 +500,7 @@ def render(path, title, description, main, root, schema="", noindex=False, cta_q
     if minimal:
         header, footer, script = part("header-minimal.html"), part("footer-minimal.html"), "estimate.js"
     else:
-        header = part("header.html")
+        header = part("header.html").replace("{{main_nav}}", main_nav(root))
         footer = (part("footer.html")
                   .replace("{{footer_services}}", footer_services(root))
                   .replace("{{footer_areas}}", footer_areas(root)))
