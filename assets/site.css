@@ -1093,3 +1093,13 @@
   .why-card p { color: var(--ink-2); font-size: .97rem; line-height: 1.55; margin: 0; }
   .section-head.center .split-pill { margin-inline: auto; }
   @media (max-width: 700px) { .why-grid { grid-template-columns: 1fr; } }
+
+  /* Service area pills */
+  .area-pills { text-align: center; }
+  .town-pills { list-style: none; margin: 8px auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 980px; }
+  .town-pills a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; background: #fff; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-head); font-weight: 600; font-size: .95rem; color: var(--choc); text-decoration: none;
+    box-shadow: 0 1px 2px rgba(59,36,22,.05); transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease); }
+  .town-pills a:hover, .town-pills a:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(59,36,22,.14); border-color: var(--brown); }
+  .town-pills svg { width: 18px; height: 18px; color: var(--brown); flex: none; }
+  .area-note { margin: 26px auto 0; max-width: 56ch; color: var(--ink-2); font-size: .97rem; line-height: 1.6; }
+  @media (prefers-reduced-motion: reduce) { .town-pills a { transition: none; } .town-pills a:hover { transform: none; } }

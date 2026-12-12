@@ -773,19 +773,34 @@ def build_service(s):
 {aside_card(root)}
     </div>
   </section>"""
-    main = hero + service_trust(s) + service_types(root, s) + middle + f"""{service_work(root, s)}
-
-{service_process(s)}
-
-{faq_block(faqs, f"{s['name']}: common questions")}{service_video(root, s)}{service_related(root, s)}
-
-  <section aria-labelledby="where-title">
+    near = f"""  <section aria-labelledby="where-title">
     <div class="wrap">
       <div class="section-head"><h2 id="where-title">{esc(s['name'])} near you</h2><p>We do this work in Lexington and the towns around it.</p></div>
 {town_links(root)}
     </div>
   </section>
+"""
+    process = "\n\n" + service_process(s)
+    if s.get("why"):  # redesigned page: no dark process cards, reviews near the end, town pills
+        process = ""
+        pills = "\n".join(f'        <li><a href="{root}service-areas/{t["slug"]}.html">{icon("i-pin")}{esc(t["name"])}</a></li>' for t in TOWNS)
+        near = f"""{reviews_section(root)}
 
+  <section class="area-pills" aria-labelledby="where-title">
+    <div class="wrap">
+      <div class="section-head center"><p class="split-pill"><span class="dot" aria-hidden="true"></span>Service area</p><h2 id="where-title">Serving Lexington and nearby.</h2></div>
+      <ul class="town-pills">
+{pills}
+      </ul>
+      <p class="area-note">Locally owned and based right here in Lexington. A little outside these towns? Reach out anyway, we can often make it work.</p>
+    </div>
+  </section>
+"""
+    main = hero + service_trust(s) + service_types(root, s) + middle + f"""{service_work(root, s)}{process}
+
+{faq_block(faqs, f"{s['name']}: common questions")}{service_video(root, s)}{service_related(root, s)}
+
+{near}
 {"" if any(x["parent"] == s["slug"] for x in SUBSERVICES) else f"""  <section class="alt" aria-labelledby="more-title">
     <div class="wrap">
       <div class="section-head"><h2 id="more-title">Often booked together</h2></div>
