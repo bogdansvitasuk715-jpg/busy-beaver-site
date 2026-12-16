@@ -5,6 +5,7 @@ Run:  python3 build.py
 Netlify runs the same command (see netlify.toml) and publishes dist/.
 """
 import html
+import json
 import re
 import shutil
 from pathlib import Path
@@ -17,6 +18,24 @@ from src.blog import POSTS
 from src.reviews import RATING, REVIEWS
 from src.pm_services import PM_SERVICES
 from src.subservices import SUBSERVICES, MOUNT_TEXT, WALLS, WALLS_NOTE
+from src.seo_towns import NEW_TOWNS, TOWN_EXTRA, NEW_ZIPS
+from src.seo_services import EXTRA_SERVICES
+from src.seo_local import CITY_SERVICES
+from src.seo_projects import PROJECTS
+from src.guides import GUIDES
+from src.seo_meta import SEO_META, FAQ_GROUPS
+from src.seo_more import MORE_SERVICES, MORE_PM, MORE_CITY
+
+# Towns: the original seven plus the newer ones; extra local copy and FAQs per town
+TOWNS = TOWNS + NEW_TOWNS
+for _t in TOWNS:
+    _x = TOWN_EXTRA.get(_t["slug"], {})
+    _t["local"] = list(_t["local"]) + _x.get("more", [])
+    _t["faqs"] = list(_t.get("faqs", [])) + _x.get("faqs", [])
+POSTS = POSTS + GUIDES
+EXTRA_SERVICES = EXTRA_SERVICES + MORE_SERVICES
+CITY_SERVICES = CITY_SERVICES + MORE_CITY
+PM_SERVICES = PM_SERVICES + MORE_PM
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
@@ -89,7 +108,7 @@ def main_nav(root):
             ("about.html#about-title", "Who we are", "Locally owned, based in Lexington"),
             ("about.html#approach-title", "Our approach", "How we work in your home"),
             ("index.html#reviews", "Reviews", "What our customers say"),
-            ("index.html#faq", "FAQ", "Answers to common questions"),
+            ("faq.html", "FAQ", "Answers to common questions"),
         ])),
         item("blog.html", "Blog", blog),
         item("contact.html", "Contact", nav_links(root, [
@@ -461,6 +480,7 @@ SERVED_ZIPS = {
     "Richmond": ["40475"],
     "Paris": ["40361"],
 }
+SERVED_ZIPS.update(NEW_ZIPS)
 
 # Map positions follow real latitude/longitude, simplified
 MAP_TOWNS = [
@@ -539,7 +559,43 @@ def area_checker(root):
 
 # ---------- page shell ----------
 
+def page_url(path):
+    return f"https://{DOMAIN}/" + path.replace("index.html", "").replace(".html", "")
+
+
+def breadcrumb_schema(path, main):
+    """BreadcrumbList JSON-LD built from the page's visible breadcrumb trail."""
+    import posixpath
+    m = re.search(r'<nav class="breadcrumb[^"]*" aria-label="Breadcrumb">(.*?)</nav>', main, re.S)
+    if not m:
+        return ""
+    items = []
+    for href, label in re.findall(r'<a href="([^"]+)">(.*?)</a>', m.group(1)):
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(path), href))
+        items.append((html.unescape(re.sub("<[^>]+>", "", label)), page_url(target)))
+    cur = re.search(r'<span aria-current="page">(.*?)</span>', m.group(1))
+    if cur:
+        items.append((html.unescape(cur.group(1)), page_url(path)))
+    data = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(items, 1)]}
+    return '<script type="application/ld+json">' + json.dumps(data, separators=(",", ":")) + "</script>\n"
+
+
+def service_schema(name, description, path, area=None):
+    """Service JSON-LD linked to the business entity on the homepage."""
+    towns = [area] if area else [f"{t['name']}, KY" for t in TOWNS]
+    data = {"@context": "https://schema.org", "@type": "Service", "name": name, "description": description,
+            "serviceType": name, "url": page_url(path),
+            "provider": {"@type": "HomeAndConstructionBusiness", "@id": f"https://{DOMAIN}/#business", "name": "Busy Beaver Handyman", "telephone": "+1-859-800-5955"},
+            "areaServed": [{"@type": "City", "name": t} for t in towns]}
+    return '<script type="application/ld+json">' + json.dumps(data, separators=(",", ":")) + "</script>\n"
+
+
 def render(path, title, description, main, root, schema="", noindex=False, cta_query="", minimal=False, footer_cta=True):
+    if path in SEO_META:
+        title, description = SEO_META[path][0], SEO_META[path][1] or description
+    if not noindex:
+        schema += breadcrumb_schema(path, main)
     head = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -552,6 +608,7 @@ def render(path, title, description, main, root, schema="", noindex=False, cta_q
 <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
 <link rel="canonical" href="https://{DOMAIN}/{path.replace('index.html', '').replace('.html', '')}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{page_url(path)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:image" content="https://{DOMAIN}/images/brand/beaver-head-512.png">
@@ -637,7 +694,7 @@ def build_services_hub():
 {groups}
       <p class="note svc-foot">Don't see your job? <a href="#quote">Ask anyway.</a> If it's not for us, we'll say so.</p>
     </div>
-  </section>
+  </section>{link_cards(root, [f"services/{x['slug']}.html" for x in EXTRA_SERVICES], "Specific jobs we do", "spec-title", "Detailed pages for the installs, repairs and upkeep we're asked about most.", alt=True)}{link_cards(root, ["property-managers.html"] + [f"property-managers/{x['slug']}.html" for x in MORE_PM], "For businesses, landlords and hosts", "biz-title", "Work orders and maintenance for rentals, shops, restaurants and short-term rentals.")}
 
 {steps_block()}
 
@@ -864,7 +921,7 @@ def build_service(s):
 """
     main = hero + service_trust(s) + service_types(root, s) + middle + f"""{service_work(root, s)}{process}
 
-{faq_block(faqs, f"{s['name']}: common questions")}{service_video(root, s)}{service_related(root, s)}
+{faq_block(faqs, f"{s['name']}: common questions")}{service_video(root, s)}{service_related(root, s)}{link_cards(root, [f"services/{x['slug']}.html" for x in EXTRA_SERVICES if x["parent"] == s["slug"]], f"More {s['name'].lower()} services", "spec-title", "Pages for specific jobs within this service.")}{link_cards(root, [f"service-areas/{x['town']}/{x['slug']}.html" for x in CITY_SERVICES if x["service"] == s["slug"]], f"{s['name']} by town", "local-svc-title", alt=True)}
 
 {near}
 {"" if any(x["parent"] == s["slug"] for x in SUBSERVICES) else f"""  <section class="alt" aria-labelledby="more-title">
@@ -990,7 +1047,7 @@ def cta_band(root, title, text, query):
   </section>"""
 
 
-def build_subservice_custom(x, root, parent, q, check, price, crumb=None, related=None, path=None):
+def build_subservice_custom(x, root, parent, q, check, price, crumb=None, related=None, path=None, area=None):
     """Detail page with its own sections, written for that one job type."""
     blocks = []
     for i, sec in enumerate(x["sections"], 1):
@@ -1026,6 +1083,7 @@ def build_subservice_custom(x, root, parent, q, check, price, crumb=None, relate
   <div class="sub-body">
     <div class="wrap">
       <div class="sub-summary"><p>{esc(x["summary"])}</p>{price}</div>
+{photo_strip(root, x.get("photos"))}
 {chr(10).join(blocks)}
       <section class="sub-block" aria-labelledby="faq-title">
         <h2 id="faq-title">Common questions</h2>
@@ -1043,7 +1101,9 @@ def build_subservice_custom(x, root, parent, q, check, price, crumb=None, relate
   </div>
 
 {cta_band(root, band_title, band_text, q)}"""
-    render(path, f"{x['title']} | Busy Beaver Handyman", x["lede"], main, root, cta_query=q, footer_cta=False)
+    desc = x.get("meta") or x["lede"]
+    schema = service_schema(x.get("service_name", x["name"]), desc, path, area)
+    render(path, x.get("seo_title") or f"{x['title']} | Busy Beaver Handyman", desc, main, root, schema=schema, cta_query=q, footer_cta=False)
 
 
 def build_areas_hub():
@@ -1073,50 +1133,6 @@ def build_areas_hub():
 {quote_block(root, "Check your address and get a quote", "Service Areas")}"""
     render("service-areas.html", "Service Areas | Busy Beaver Handyman, Lexington KY",
            "Busy Beaver Handyman serves Lexington, Nicholasville, Georgetown, Versailles, Winchester, Richmond and Paris, Kentucky.",
-           main, root)
-
-
-def build_town(t):
-    root = "../"
-    local = "\n".join(f"        <p>{esc(p)}</p>" for p in t["local"])
-    nearby = town_links(root, t["nearby"])
-    faqs = [
-        (f"How soon can you get to {t['name']}?", "We reply as soon as we can, usually within a business day, then offer you the next open time that fits your schedule."),
-        (f"What jobs do you do in {t['name']}?", "Everything on our services list: general repairs, drywall, painting, TV mounting, furniture assembly, doors and locks, gutter cleaning, light fixtures and junk removal."),
-    ]
-    main = page_hero(root, [("Service Areas", f"{root}service-areas.html"), (f"{t['name']}, KY", "")], t["title"], t["intro"],
-                     eyebrow=f"{t['county']} · {t['distance']}", bg="images/pages/service-areas.webp", pos="50% 55%", overlay=.5) + f"""
-
-  <section aria-labelledby="local-title">
-    <div class="wrap content-grid">
-      <div class="prose">
-        <h2 id="local-title">Handyman help in {esc(t['name'])}</h2>
-{local}
-      </div>
-{aside_card(root)}
-    </div>
-  </section>
-
-  <section class="alt" aria-labelledby="popular-title">
-    <div class="wrap">
-      <div class="section-head"><h2 id="popular-title">Popular jobs in {esc(t['name'])}</h2></div>
-{service_cards(root, t["popular"])}
-      <div class="services-foot"><a class="btn btn-outline-dark" href="{root}services.html">See all services</a></div>
-    </div>
-  </section>
-
-{faq_block(faqs, f"{t['name']} handyman questions")}
-
-  <section aria-labelledby="nearby-title">
-    <div class="wrap">
-      <div class="section-head"><h2 id="nearby-title">Nearby towns we serve</h2></div>
-{nearby}
-    </div>
-  </section>
-
-{quote_block(root, f"Get a quote in {t['name']}", t["name"], town=t["name"])}"""
-    render(f"service-areas/{t['slug']}.html", f"{t['title']} | Busy Beaver Handyman",
-           f"Handyman services in {t['name']}, KY ({t['county']}): repairs, drywall, painting, TV mounting and more. Free estimates from photos, reply within 1 business day.",
            main, root)
 
 
@@ -1302,7 +1318,7 @@ def build_post(post):
   </section>
 
 {quote_block(root, "Get a quote for this job", "Blog: " + post["title"])}"""
-    render(f"blog/{post['slug']}.html", f"{post['title']} | Busy Beaver Handyman",
+    render(f"blog/{post['slug']}.html", post.get("seo_title") or f"{post['title']} | Busy Beaver Handyman",
            post["summary"], main, root, schema=schema)
 
 
@@ -1809,7 +1825,14 @@ def build_our_work():
     </div>
   </section>
 
-  <section class="work" aria-labelledby="ba-title">
+  <section aria-labelledby="proj-title">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">{icon("i-camera")}Project pages</p><h2 id="proj-title">Read about each project.</h2><p>What we did on each job, with before and after photos.</p></div>
+{project_cards(root, PROJECTS)}
+    </div>
+  </section>
+
+  <section class="work alt" aria-labelledby="ba-title">
     <div class="wrap">
       <div class="section-head"><p class="eyebrow">{icon("i-camera")}Before &amp; after</p><h2 id="ba-title">Recent projects.</h2><p>Tap a photo to open it, then tap again to zoom in on the details.</p></div>
       <ul class="gallery">
@@ -1850,6 +1873,244 @@ def build_404():
     render("404.html", "Page Not Found | Busy Beaver Handyman", "This page could not be found.", main, root, noindex=True)
 
 
+# ---------- SEO pages: specific services, town + service pages, projects, FAQ ----------
+
+def page_index():
+    """Name and one-line description for every content page, keyed by root-relative path."""
+    idx = {
+        "services.html": ("All services", "Everything we fix, install and maintain."),
+        "service-areas.html": ("Service areas", "Lexington, Central Kentucky towns and Louisville."),
+        "our-work.html": ("Our work", "Before and after photos from real jobs."),
+        "property-managers.html": ("Property managers", "Work orders, turnovers and upkeep for rentals."),
+        "faq.html": ("Handyman FAQ", "Pricing, booking, services and service area."),
+        "blog.html": ("Homeowner tips", "Guides and checklists from our blog."),
+    }
+    for s in SERVICES:
+        idx[f"services/{s['slug']}.html"] = (s["name"], s["card"])
+    for x in SUBSERVICES + EXTRA_SERVICES:
+        idx[f"services/{x['slug']}.html"] = (x["name"], x["card"])
+    for x in PM_SERVICES:
+        idx[f"property-managers/{x['slug']}.html"] = (x["name"], x["card"])
+    for t in TOWNS:
+        idx[f"service-areas/{t['slug']}.html"] = (f"Handyman in {t['name']}", f"{t['county']} · {t['distance']}")
+    for x in CITY_SERVICES:
+        idx[f"service-areas/{x['town']}/{x['slug']}.html"] = (x["title"].replace(", KY", ""), x["lede"][:110].rsplit(" ", 1)[0] + "…")
+    for p in PROJECTS:
+        idx[f"projects/{p['slug']}.html"] = (p["title"], "Project: " + p["service"])
+    for p in POSTS:
+        idx[f"blog/{p['slug']}.html"] = (p["title"], f"{p['category']} · {read_time(p)} min read")
+    return idx
+
+
+def rel_cards(root, paths):
+    idx = page_index()
+    out = []
+    for p in paths:
+        if p not in idx:
+            raise KeyError(f"related link to unknown page: {p}")
+        name, card = idx[p]
+        out.append(f'        <li><a class="related-card" href="{root}{p}"><strong>{esc(name)}</strong><span>{esc(card)}</span></a></li>')
+    return "\n".join(out)
+
+
+def link_cards(root, items, heading, hid, sub="", alt=False):
+    """A titled section of related-card links: items are root-relative paths."""
+    if not items:
+        return ""
+    head_sub = f"<p>{esc(sub)}</p>" if sub else ""
+    return f"""
+
+  <section{' class="alt"' if alt else ""} aria-labelledby="{hid}">
+    <div class="wrap">
+      <div class="section-head"><h2 id="{hid}">{esc(heading)}</h2>{head_sub}</div>
+      <ul class="related-grid related-grid-3">
+{rel_cards(root, items)}
+      </ul>
+    </div>
+  </section>"""
+
+
+def project_cards(root, projects):
+    items = "\n".join(f"""        <li><a class="proj-card" href="{root}projects/{p['slug']}.html">
+          <img src="{root}images/work/{p['image']}.webp" width="1283" height="753" loading="lazy" alt="">
+          <span class="proj-body"><span class="shot-tag">{esc(p['service'])}</span><strong>{esc(p['title'])}</strong><span>{esc(p['summary'])}</span></span>
+        </a></li>""" for p in projects)
+    return f'      <ul class="proj-cards">\n{items}\n      </ul>'
+
+
+def town_meta(t):
+    d = t.get("meta") or f"Local handyman in {t['name']}, KY: home repairs, drywall, painting, TV mounting, assembly and upkeep. Free estimates from photos."
+    return d if len(d) <= 160 else d[:157].rsplit(" ", 1)[0] + "…"
+
+
+def build_town(t):
+    root = "../"
+    local = "\n".join(f"        <p>{esc(p)}</p>" for p in t["local"])
+    nearby = town_links(root, t["nearby"])
+    faqs = list(t.get("faqs", [])) + [
+        (f"How soon can you get to {t['name']}?", "We reply as soon as we can, usually within a business day, then offer you the next open time that fits your schedule."),
+        (f"What jobs do you do in {t['name']}?", "Repairs, drywall, painting, TV mounting, furniture assembly, doors and locks, light fixtures, gutter cleaning, junk removal and the smaller installs listed on our services page. If you're not sure, send a photo and ask."),
+    ]
+    local_pages = [f"service-areas/{t['slug']}/{x['slug']}.html" for x in CITY_SERVICES if x["town"] == t["slug"]]
+    more = ["services/" + x["slug"] + ".html" for x in EXTRA_SERVICES][:9]
+    louisville = t["slug"] == "louisville-ky"
+    main = page_hero(root, [("Service Areas", f"{root}service-areas.html"), (f"{t['name']}, KY", "")], t["title"], t["intro"],
+                     eyebrow=f"{t['county']} · {t['distance']}", bg="images/pages/service-areas.webp", pos="50% 55%", overlay=.5) + f"""
+
+  <section aria-labelledby="local-title">
+    <div class="wrap content-grid">
+      <div class="prose">
+        <h2 id="local-title">{"Local handyman" if louisville else "Handyman help"} in {esc(t['name'])}</h2>
+{local}
+      </div>
+{aside_card(root)}
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="popular-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="popular-title">Popular jobs in {esc(t['name'])}</h2></div>
+{service_cards(root, t["popular"])}
+      <div class="services-foot"><a class="btn btn-outline-dark" href="{root}services.html">See all services</a></div>
+    </div>
+  </section>{link_cards(root, local_pages, f"{t['name']} service pages", "local-pages-title", f"Details for the jobs we're asked about most in {t['name']}.")}{link_cards(root, more, "Smaller installs and repairs", "more-svc-title", "Jobs that don't need a big project to be worth a visit.", alt=not local_pages)}
+
+  <section{' class="alt"' if local_pages else ""} aria-labelledby="proj-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="proj-title">Recent work around Central Kentucky</h2><p>Real before and after photos from our jobs.</p></div>
+{project_cards(root, PROJECTS[:3])}
+    </div>
+  </section>
+
+{faq_block(faqs, f"{t['name']} handyman questions")}
+
+  <section aria-labelledby="nearby-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="nearby-title">Nearby towns we serve</h2></div>
+{nearby}
+    </div>
+  </section>
+
+{quote_block(root, f"Get a quote in {t['name']}", t["name"], town=t["name"])}"""
+    title = f"{t['title']} | Busy Beaver" if louisville else f"{t['title']} | Home Repairs | Busy Beaver"
+    render(f"service-areas/{t['slug']}.html", title, town_meta(t), main, root)
+
+
+def photo_strip(root, photos):
+    if not photos:
+        return ""
+    items = []
+    for src, alt in photos:
+        w, h = _img_size(src, (900, 1200))
+        items.append(f"""        <li><button class="shot photo-shot" type="button" data-full="{root}{src}" data-title="{esc(alt)}">
+          <img src="{root}{src}" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}">
+          <span class="shot-caption"><span>{esc(alt)}</span><span class="shot-zoom">{icon("i-zoom")}</span></span>
+        </button></li>""")
+    return '      <section class="sub-block" aria-label="Photos from our jobs">\n      <ul class="photo-grid photo-grid-3">\n' + "\n".join(items) + "\n      </ul>\n      </section>"
+
+
+def build_extra_service(x):
+    root = "../"
+    parent = SERVICE_BY_SLUG[x["parent"]]
+    q = f"?service={x.get('estimate', x['parent'])}"
+    check = lambda items: "\n".join(f'          <li>{icon("i-check")}{esc(i)}</li>' for i in items)
+    crumb = (f'<a href="{root}services.html">Services</a> <span aria-hidden="true">/</span> '
+             f'<a href="{root}services/{parent["slug"]}.html">{esc(parent["name"])}</a> <span aria-hidden="true">/</span> ')
+    build_subservice_custom(x, root, parent, q, check, "", crumb=crumb, related=rel_cards(root, x["related"]), path=f"services/{x['slug']}.html")
+
+
+def build_city_service(x):
+    root = "../../"
+    t = TOWN_BY_SLUG[x["town"]]
+    q = f"?service={x['service']}"
+    check = lambda items: "\n".join(f'          <li>{icon("i-check")}{esc(i)}</li>' for i in items)
+    crumb = (f'<a href="{root}service-areas.html">Service Areas</a> <span aria-hidden="true">/</span> '
+             f'<a href="{root}service-areas/{t["slug"]}.html">{esc(t["name"])}, KY</a> <span aria-hidden="true">/</span> ')
+    x = dict(x, cta_band=x.get("cta_band", (f"Get a free estimate in {t['name']}", "Send a few photos and the address, and we'll get back to you with a clear price.")))
+    related = rel_cards(root, x["related"] + [f"service-areas/{t['slug']}.html"])
+    build_subservice_custom(x, root, None, q, check, "", crumb=crumb, related=related,
+                            path=f"service-areas/{t['slug']}/{x['slug']}.html", area=f"{t['name']}, KY")
+
+
+def build_project(p):
+    root = "../"
+    paras = "\n".join(f"        <p>{esc(x)}</p>" for x in p["paras"])
+    work = "\n".join(f'          <li>{icon("i-check")}{esc(i)}</li>' for i in p["work"])
+    w, h = _img_size(f"images/work/{p['image']}.webp", (1283, 753))
+    compare = ""
+    if p.get("compare"):
+        b, a = p["compare"]
+        bw, bh = _img_size(b, (900, 900))
+        aw, ah = _img_size(a, (900, 900))
+        compare = f"""
+        <h2>Before and after, side by side</h2>
+        <div class="proj-compare">
+          <figure><img src="{root}{b}" width="{bw}" height="{bh}" loading="lazy" alt="{esc(p['title'])}: before"><figcaption>Before</figcaption></figure>
+          <figure><img src="{root}{a}" width="{aw}" height="{ah}" loading="lazy" alt="{esc(p['title'])}: after"><figcaption>After</figcaption></figure>
+        </div>"""
+    city = f'<li>{icon("i-pin")}{esc(p["city"])}, KY</li>' if p.get("city") else ""
+    others = [y for y in PROJECTS if y["slug"] != p["slug"]][:3]
+    main = page_hero(root, [("Our Work", f"{root}our-work.html"), (p["title"], "")], p["title"], p["summary"],
+                     eyebrow=f"Project · {p['service']}", size="sm", actions=(ESTIMATE, CALL_NOW)) + f"""
+
+  <section aria-labelledby="proj-about">
+    <div class="wrap content-grid">
+      <div class="prose">
+        <figure class="proj-main"><img src="{root}images/work/{p['image']}.webp" width="{w}" height="{h}" alt="{esc(p['title'])}: before (left) and after (right)" fetchpriority="high"><figcaption>Before on the left, after on the right.</figcaption></figure>
+        <ul class="proj-facts"><li>{icon("i-check")}<a href="{root}{p['service_link']}">{esc(p['service'])}</a></li>{city}</ul>
+        <h2 id="proj-about">About this project</h2>
+{paras}
+        <h2>What the work involved</h2>
+        <ul class="checklist checklist-1">
+{work}
+        </ul>{compare}
+      </div>
+{aside_card(root)}
+    </div>
+  </section>{link_cards(root, p["related"], "Related services and guides", "proj-rel", alt=True)}
+
+  <section aria-labelledby="more-proj">
+    <div class="wrap">
+      <div class="section-head"><h2 id="more-proj">More projects</h2></div>
+{project_cards(root, others)}
+    </div>
+  </section>
+
+{quote_block(root, "Want something like this done?", "Project: " + p["title"], query=f"?service={p['service_link'].split('/')[-1].replace('.html', '')}")}"""
+    render(f"projects/{p['slug']}.html", p["seo_title"], p["meta"], main, root)
+
+
+def build_faq():
+    root = ""
+    groups, qa = [], []
+    for gi, (name, items) in enumerate(FAQ_GROUPS, 1):
+        det = "\n".join(f'        <details>\n          <summary>{esc(q)}{icon("i-plus")}</summary>\n          <p>{esc(a)}</p>\n        </details>' for q, a in items)
+        groups.append(f"""  <section{' class="alt"' if gi % 2 == 0 else ""} aria-labelledby="faq-g{gi}">
+    <div class="wrap">
+      <div class="section-head"><h2 id="faq-g{gi}">{esc(name)}</h2></div>
+      <div class="faq">
+{det}
+      </div>
+    </div>
+  </section>""")
+        qa += items
+    schema = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}, separators=(",", ":")) + "</script>\n"
+    jump = " · ".join(f'<a href="#faq-g{i}">{esc(n)}</a>' for i, (n, _) in enumerate(FAQ_GROUPS, 1))
+    main = page_hero(root, [("FAQ", "")], "Handyman Questions, Answered.",
+                     "Straight answers about estimates, pricing, booking, the jobs we take and where we work.",
+                     eyebrow="Frequently Asked Questions", size="sm") + f"""
+
+  <nav class="wrap faq-jump" aria-label="FAQ topics"><p>{jump}</p></nav>
+
+{chr(10).join(groups)}
+
+{quote_block(root, "Still have a question?", "FAQ")}"""
+    render("faq.html", "Handyman FAQ: Pricing, Booking & Services | Busy Beaver",
+           "Answers to common questions about Busy Beaver Handyman: free estimates, pricing, scheduling, the jobs we take and the towns we serve.",
+           main, root, schema=schema)
+
+
 def build_sitemap(paths):
     urls = "\n".join(f"  <url><loc>https://{DOMAIN}/{p.replace('index.html', '').replace('.html', '')}</loc></url>" for p in paths)
     (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
@@ -1886,6 +2147,13 @@ def main():
     build_404()
     for p in POSTS:
         build_post(p)
+    for x in EXTRA_SERVICES:
+        build_extra_service(x)
+    for x in CITY_SERVICES:
+        build_city_service(x)
+    for p in PROJECTS:
+        build_project(p)
+    build_faq()
     pages = sorted(str(p.relative_to(DIST)) for p in DIST.rglob("*.html"))
     seo_pages = [p for p in pages if p not in ("thank-you.html", "404.html", "request-estimate.html")]
     build_sitemap(seo_pages)
