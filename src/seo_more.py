@@ -899,3 +899,245 @@ MORE_CITY = [
         "related": ["service-areas/nicholasville-ky/home-repairs.html", "services/drywall-repair.html", "services/painting.html", "blog/drywall-repair-diy-or-hire.html"],
     },
 ]
+
+
+# ---------- topics the competitor covers that match work already listed on our service pages ----------
+MORE_SERVICES += [
+    {
+        "slug": "faucet-toilet-repair", "parent": "general-repairs", "icon": "s-drop", "estimate": "faucets-and-toilets",
+        "name": "Faucet and toilet repair",
+        "card": "Running toilets, drippy faucets and worn parts fixed, and like-for-like faucet and toilet swaps.",
+        "title": "Faucet & Toilet Repair in Lexington, KY",
+        "seo_title": "Faucet & Toilet Repair in Lexington, KY | Busy Beaver",
+        "meta": "Faucet and toilet repair in Lexington and Central Kentucky: running toilets, drips, wobbly toilets and like-for-like faucet and toilet replacement.",
+        "lede": "Running toilets, drippy faucets, wobbly toilets and worn-out fixtures repaired or swapped like for like, on the plumbing that's already there.",
+        "summary": "A running toilet can waste a surprising amount of water, and a drip under the sink can quietly ruin a cabinet floor. These are small repairs that don't need a plumber's emergency rate. We fix and replace faucets and toilets on existing supply and drain lines, and tell you straight away if what we find is a job for a licensed plumber.",
+        "sections": [
+            {"title": "What we fix and replace", "list": [
+                "Running toilets: flappers, fill valves and flush handles",
+                "Wobbly toilets reset on a new wax ring",
+                "Whole toilets replaced like for like",
+                "Dripping kitchen and bathroom faucets repaired or replaced",
+                "Showerheads, handheld showers and tub spouts",
+                "Supply lines and shut-off valve handles that leak at the connection",
+            ]},
+            {"title": "Repair or replace?", "paras": [
+                "Many drips and running toilets are fixed with a few inexpensive parts. When a faucet is old, corroded or parts aren't available any more, replacing it is often better value. We'll tell you which makes sense before we start, and you choose.",
+            ]},
+            {"title": "What a plumber should do", "paras": [
+                "We work on existing fixtures and connections. New supply or drain lines, moving a fixture, water heaters, sewer problems, leaks inside walls and anything that needs the main shut off for long are for a licensed plumber. If we open a cabinet and find one of those, we'll say so and stop there.",
+            ]},
+        ],
+        "faq": [
+            ("Do I need to buy the faucet or toilet?", "Usually, yes. Send us a photo of the sink or the toilet and we'll tell you what to look for so the new one fits."),
+            ("Can you fix a toilet that rocks?", "Yes. We pull it, check the flange, set it on a new wax ring and bolt it down so it's solid."),
+            ("Do you take away the old toilet?", "Yes, we can haul away the old fixture. Mention it when you book."),
+            ("Is this cheaper than a plumber?", "For simple repairs and swaps it often is. For anything beyond existing fixtures, a plumber is the right call, and we'll tell you."),
+        ],
+        "cta_band": ("Toilet running or faucet dripping?", "Send a photo and a short description, and we'll get back to you with a clear price."),
+        "related": ["services/general-repairs.html", "services/bathroom-accessory-installation.html", "services/caulking-weatherproofing.html", "services/ceiling-water-damage-repair.html"],
+    },
+    {
+        "slug": "garage-door-repair", "parent": "doors-and-locks", "icon": "s-garage", "estimate": "garage-doors",
+        "name": "Garage door repair",
+        "card": "Openers, safety sensors, weather seals, hinges and rollers fixed so the door runs smooth and seals tight.",
+        "title": "Garage Door Repair in Lexington, KY",
+        "seo_title": "Garage Door Repair in Lexington, KY | Busy Beaver",
+        "meta": "Garage door repair in Lexington and Central Kentucky: openers, safety sensors, bottom seals, weatherstripping, hinges and rollers. Free estimates from photos.",
+        "lede": "Garage doors that won't close, reverse for no reason, scrape, rattle or let in water and leaves: openers, sensors, seals, hinges and rollers fixed.",
+        "summary": "A garage door is the biggest moving thing in most houses, and it's often the main way in. When it starts reversing halfway, grinding or leaving a gap at the bottom, it's worth fixing before it gets worse. We handle the common garage door repairs and opener installs for homes around Lexington.",
+        "sections": [
+            {"title": "What we repair", "list": [
+                "Safety sensors that are misaligned or dirty, so the door reverses",
+                "Garage door opener replacement and remote or keypad setup",
+                "Bottom seals and side and top weatherstripping",
+                "Worn hinges, rollers and loose hardware",
+                "Doors that are noisy, jerky or off balance",
+                "Dents or damaged sections assessed for repair or replacement",
+            ]},
+            {"title": "Springs and cables", "paras": [
+                "Garage door springs hold a lot of stored energy. A broken torsion or extension spring, or a frayed lift cable, is dangerous to work on without the right training and tools. We'll look at the door and tell you honestly whether it's a job for us or for a garage door specialist.",
+            ]},
+            {"title": "Openers", "paras": [
+                "We replace openers where there's an existing outlet on the ceiling for it, set the travel limits and force, align the safety sensors and program remotes and keypads. Adding an outlet for an opener is an electrician's job.",
+            ]},
+        ],
+        "faq": [
+            ("Why does my garage door go down and then back up?", "Most often the safety sensors near the floor are misaligned, dirty or blocked. It can also be the opener's force or limit settings. Both are usually quick to fix."),
+            ("Can you replace a garage door opener?", "Yes, where there's an existing outlet. You can buy the opener, or ask us to recommend one."),
+            ("Do you replace broken springs?", "Send a photo. Spring work is dangerous, and we'll tell you honestly whether it's something we take on for your door or whether a garage door specialist should handle it."),
+            ("Can you stop water and leaves getting under the door?", "Yes, a new bottom seal and fresh side weatherstripping usually fix it."),
+        ],
+        "cta_band": ("Garage door acting up?", "Send a photo or a short video of the problem, and we'll get back to you with a clear price."),
+        "related": ["services/doors-and-locks.html", "services/caulking-weatherproofing.html", "services/smart-home-installation.html", "service-areas/lexington-ky/door-repair.html"],
+    },
+    {
+        "slug": "caulking-weatherproofing", "parent": "general-repairs", "icon": "s-drop",
+        "name": "Caulking and weatherproofing",
+        "card": "Tubs, showers, sinks, windows and doors recaulked, and weatherstripping and door sweeps replaced.",
+        "title": "Caulking & Weatherproofing in Lexington, KY",
+        "seo_title": "Caulking & Weatherproofing in Lexington, KY | Busy Beaver",
+        "meta": "Caulking and weatherproofing in Lexington and Central Kentucky: tubs, showers, sinks, windows and doors recaulked, weatherstripping and door sweeps replaced.",
+        "lede": "Cracked, moldy or peeling caulk cut out and replaced around tubs, showers, sinks, windows and trim, and drafty doors sealed with new weatherstripping and sweeps.",
+        "summary": "Caulk is a small thing that protects big things. When it cracks around a tub, water gets behind the tile; when it fails around a window, drafts and moisture get in. Kentucky's swings between humid summers and freezing winters are hard on it. We remove the old caulk properly and lay a clean, even bead that lasts.",
+        "sections": [
+            {"title": "What we seal", "list": [
+                "Tubs, showers and tile edges",
+                "Kitchen and bathroom sinks, countertops and backsplashes",
+                "Interior window and door trim before painting",
+                "Exterior gaps around windows, doors and trim",
+                "Weatherstripping around entry doors",
+                "Door sweeps and threshold seals",
+            ]},
+            {"title": "Out with the old caulk first", "paras": [
+                "Putting new caulk over old caulk is the most common reason it fails again. We cut out and scrape away the old bead, clean the joint, let it dry, and use a caulk made for the spot: mildew-resistant silicone in wet areas, paintable caulk on trim, and exterior-grade sealant outside.",
+            ]},
+            {"title": "Drafty doors", "paras": [
+                "If you can see daylight around an entry door, or feel a draft at the bottom, new weatherstripping and a door sweep make a noticeable difference. We also adjust the strike and hinges so the door closes firmly against the seal.",
+            ]},
+        ],
+        "faq": [
+            ("How long before I can shower?", "It depends on the caulk; many silicone caulks need about 24 hours before getting wet. We'll tell you for the product we use."),
+            ("Can you get rid of black mold in caulk?", "Mold that has grown into caulk can't be cleaned out. We remove it, clean the joint and recaulk. If there's mold behind the tile or on the wall, that's a bigger job."),
+            ("Do you regrout tile?", "Small areas of cracked grout, yes. Full regrouting of a large shower can be quoted separately."),
+            ("Do you caulk outside?", "Yes, around windows, doors and trim we can reach safely from a ladder."),
+        ],
+        "cta_band": ("Caulk cracked or doors drafty?", "Send a photo of the area, and we'll get back to you with a clear price."),
+        "related": ["services/general-repairs.html", "services/faucet-toilet-repair.html", "services/window-screen-repair.html", "blog/fall-home-checklist.html"],
+    },
+    {
+        "slug": "window-screen-repair", "parent": "general-repairs", "icon": "i-home",
+        "name": "Window and screen repair",
+        "card": "Torn screens rescreened, bent frames replaced, sticking windows freed and broken locks and cranks swapped.",
+        "title": "Window Screen & Window Repair in Lexington, KY",
+        "seo_title": "Window Screen Repair in Lexington, KY | Busy Beaver",
+        "meta": "Window screen and window repair in Lexington and Central Kentucky: torn screens rescreened, sticking windows freed, locks, cranks and balances replaced.",
+        "lede": "Torn or bent window screens repaired or replaced, sticking windows freed, and broken sash locks, cranks and balances swapped so windows open, close and lock again.",
+        "summary": "Windows get ignored until spring, when the first warm day shows the torn screen and the sash that won't open. Most of these fixes are small: new screen mesh, a replacement crank, a sash lock or a balance. We repair what we can and tell you honestly when the window itself needs replacing.",
+        "sections": [
+            {"title": "What we fix", "list": [
+                "Torn window and door screens rescreened",
+                "Bent screen frames rebuilt or replaced",
+                "Pet-resistant screen mesh fitted where you want it",
+                "Sticking or painted-shut windows freed",
+                "Broken sash locks, casement cranks and handles replaced",
+                "Worn window balances and tilt latches on double-hung windows",
+            ]},
+            {"title": "Repair or replace?", "paras": [
+                "Many window problems are hardware: a crank, a lock or a balance that can be replaced. Parts for older or uncommon windows can be hard to find, so a photo of the label on the window frame or of the broken part helps us find a match. If the frame is rotted or the glass seal has failed, that's a window replacement, and we'll say so.",
+            ]},
+            {"title": "What we don't do", "paras": [
+                "We don't replace whole windows or glass units, and we don't install new windows in new openings. For broken insulated glass, a glass company or window installer is the right call.",
+            ]},
+        ],
+        "faq": [
+            ("Can you rescreen my existing frames?", "Yes, if the frame is straight. Bent frames are usually replaced with a new frame cut to size."),
+            ("Do you fix sliding patio screen doors?", "Yes: new mesh, rollers and handles, and adjusting the door so it slides properly."),
+            ("My window won't stay open. Can you fix it?", "That's usually a worn balance on a double-hung window. Send a photo of the window and any label on the frame."),
+            ("Do you replace broken glass?", "No. Single-pane glass and insulated glass units are best handled by a glass company."),
+        ],
+        "cta_band": ("Screens torn or windows sticking?", "Send a photo of the window, and we'll get back to you with a clear price."),
+        "related": ["services/general-repairs.html", "services/caulking-weatherproofing.html", "services/curtain-rod-installation.html", "blog/spring-storm-prep.html"],
+    },
+    {
+        "slug": "cabinet-repair", "parent": "general-repairs", "icon": "i-shelf",
+        "name": "Cabinet repair",
+        "card": "Sagging doors, loose hinges, broken drawer slides and new hardware for kitchen and bathroom cabinets.",
+        "title": "Cabinet Repair in Lexington, KY",
+        "seo_title": "Kitchen Cabinet Repair in Lexington, KY | Busy Beaver",
+        "meta": "Cabinet repair in Lexington and Central Kentucky: sagging doors, stripped hinges, broken drawer slides, new knobs and pulls, and soft-close upgrades.",
+        "lede": "Kitchen and bathroom cabinet doors that sag or won't close, stripped hinges, broken drawer slides and tired hardware fixed, adjusted or upgraded.",
+        "summary": "Cabinets take a beating: doors opened dozens of times a day, drawers overloaded with pans, and hinge screws that slowly strip out of particleboard. Most cabinet problems can be fixed without replacing anything big, and a hardware refresh can make an older kitchen feel newer for very little.",
+        "sections": [
+            {"title": "What we fix", "list": [
+                "Doors that sag, rub or don't line up",
+                "Stripped hinge screw holes repaired",
+                "Hinges replaced, including soft-close upgrades",
+                "Broken or sticking drawer slides replaced",
+                "Drawer boxes reglued and drawer fronts reattached",
+                "New knobs and pulls, with templates so every one lines up",
+            ]},
+            {"title": "Stripped holes in particleboard", "paras": [
+                "Particleboard and MDF don't hold screws well once the hole is stripped. A longer screw only buys time. We fill and redrill the hole, or use repair plates, so the hinge holds for good.",
+            ]},
+            {"title": "Hardware refresh", "paras": [
+                "Swapping knobs and pulls is a quick update, but crooked hardware is very noticeable. We use a drilling template so every pull sits at the same height, and fill old holes when the new pulls have different spacing.",
+            ]},
+        ],
+        "faq": [
+            ("Can you add soft-close to my cabinets?", "Often, yes, with soft-close hinges or add-on dampers, depending on the hinge type. Send a photo of an open door showing the hinge."),
+            ("Do you install new cabinets?", "We can hang individual wall cabinets and install simple storage cabinets. Full kitchen installs are a job for a kitchen contractor."),
+            ("Can you fix a drawer that falls out?", "Yes, usually by replacing the slides or repairing the drawer box."),
+            ("Do you paint cabinets?", "Cabinet painting is a bigger project. Ask, and we'll tell you whether it's something we can quote."),
+        ],
+        "cta_band": ("Cabinet doors sagging?", "Send a photo of the cabinets and the problem, and we'll get back to you with a clear price."),
+        "related": ["services/general-repairs.html", "services/shelf-installation.html", "services/caulking-weatherproofing.html", "services/pre-sale-home-repairs.html"],
+    },
+    {
+        "slug": "ceiling-water-damage-repair", "parent": "drywall-repair", "icon": "s-drywall",
+        "name": "Ceiling water damage repair",
+        "card": "Stained, cracked or sagging ceiling drywall cut out, replaced, textured and painted after the leak is fixed.",
+        "title": "Ceiling Water Damage Repair in Lexington, KY",
+        "seo_title": "Ceiling Water Damage Repair in Lexington, KY",
+        "meta": "Water-damaged ceiling repair in Lexington and Central Kentucky: stains sealed, soft drywall replaced, texture matched and painted once the leak is fixed.",
+        "lede": "Brown stains, bubbling paint and sagging drywall repaired once the leak above has been fixed: damaged sections replaced, texture matched and painted.",
+        "summary": "A water stain on the ceiling is a reminder of a leak, even after it's fixed: a toilet upstairs, an AC drain line, an ice dam or a roof leak. Paint alone won't cover a water stain, and soft drywall won't get stronger. We repair the ceiling properly so the stain doesn't bleed through and the patch doesn't show.",
+        "sections": [
+            {"title": "First, the leak", "paras": [
+                "We repair the ceiling after the source has been found and fixed. If you're not sure where the water came from, we can look at the obvious suspects, like the toilet, tub or AC line above. Roof leaks need a roofer, and plumbing leaks inside walls need a plumber.",
+            ]},
+            {"title": "How we repair it", "list": [
+                "Checking the drywall is dry and solid, with a moisture meter where needed",
+                "Cutting out soft, sagging or crumbling sections back to sound material",
+                "Fitting new drywall, taping and finishing the seams",
+                "Matching the ceiling texture: smooth, knockdown, orange peel or popcorn",
+                "Sealing remaining stains with a stain-blocking primer",
+                "Painting the patch, or the whole ceiling for an even finish",
+            ]},
+            {"title": "Popcorn ceilings and asbestos", "paras": [
+                "Some popcorn ceiling texture applied before the 1980s contains asbestos. If your home is from that era, have the texture tested before any cutting or scraping. We'll ask about the age of the house when you book.",
+            ]},
+        ],
+        "faq": [
+            ("Can't I just paint over the stain?", "Regular paint lets water stains bleed through. A stain-blocking primer first is what stops it, and soft or sagging drywall needs replacing."),
+            ("Will the patch show?", "Matching texture and painting the whole ceiling, edge to edge, gives the most invisible result. Painting only the patch can show on an older, faded ceiling."),
+            ("Is there mold?", "If the drywall stayed wet for a long time, there can be. We'll tell you if we see signs of it; large areas of mold need a remediation company."),
+            ("Will insurance cover it?", "That depends on your policy and the cause. We can give you an itemized estimate and photos to send to your insurer."),
+        ],
+        "cta_band": ("Water stain on the ceiling?", "Send a photo of the stain and tell us whether the leak has been fixed, and we'll get back to you with a clear price."),
+        "related": ["services/drywall-repair.html", "services/painting.html", "blog/drywall-repair-diy-or-hire.html", "service-areas/lexington-ky/drywall-repair.html"],
+    },
+    {
+        "slug": "honey-do-list", "parent": "general-repairs", "icon": "i-clipboard",
+        "name": "Honey-do list help",
+        "card": "One visit for the list of small jobs that's been building up: repairs, installs and odd jobs together.",
+        "title": "Honey-Do List Handyman in Lexington, KY",
+        "seo_title": "Honey-Do List Handyman in Lexington, KY | Busy Beaver",
+        "meta": "Honey-do list help in Lexington and Central Kentucky: small repairs, installs and odd jobs done together in one visit. Send the list for a free estimate.",
+        "lede": "The list on the fridge, finally done: small repairs, installs and odd jobs worked through in one visit, priced up front from your list and a few photos.",
+        "summary": "Most houses have one: a list of small jobs that are each too small to call someone about, and together never seem to get done. A loose towel bar, a sticking door, a light to swap, a shelf to hang, a screen to fix. Small jobs are most of what we do, and grouping them into one visit is the best value for you.",
+        "sections": [
+            {"title": "How it works", "list": [
+                "Write the list down, one item per line, and add photos where you can",
+                "We price the list, item by item or as a whole",
+                "We bring the parts we've agreed on, or you buy specific items you want",
+                "We work through the list in one visit, longest jobs first",
+                "Anything that needs another trade, we tell you up front",
+            ]},
+            {"title": "Typical items", "paras": [
+                "Doors that stick or don't latch, caulk around the tub, drywall holes, light fixtures and fans, curtain rods and blinds, shelves and pictures, furniture to assemble, a TV to mount, smoke alarms to replace, cabinet hinges, screens, weatherstripping, and the odd job that doesn't fit a category.",
+            ]},
+            {"title": "Make the list go further", "paras": [
+                "Measurements, photos and product links save time on the day. If you're buying fixtures or hardware yourself, have them in the house before the visit. Our guide to getting more done in one visit has more tips.",
+            ]},
+        ],
+        "faq": [
+            ("Is there a minimum?", "Ask when you send the list. Grouping small jobs into one visit is usually the best value."),
+            ("Do you charge by the hour or by the job?", "We give you the price for your list up front, before any work starts."),
+            ("Can I add things on the day?", "Yes, if there's time. We'll tell you the price for the extra item before we do it."),
+            ("Can you come back regularly?", "Yes. Some customers keep a running list and book a visit every few months."),
+        ],
+        "cta_band": ("Got a list?", "Send it with a few photos, and we'll get back to you with a clear price."),
+        "related": ["services/general-repairs.html", "blog/handyman-list-one-visit.html", "services/senior-home-maintenance.html", "services/caulking-weatherproofing.html"],
+    },
+]
