@@ -753,11 +753,12 @@
   @media (max-width: 760px) {
     body { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
     .mobile-bar {
-      display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; position: fixed; z-index: 55; left: 0; right: 0; bottom: 0;
+      display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 8px; position: fixed; z-index: 55; left: 0; right: 0; bottom: 0;
       padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
       background: var(--choc); border-top: 1px solid var(--line-dark);
     }
-    .mobile-bar .btn { width: 100%; padding: 0 12px; }
+    .mobile-bar .btn { width: 100%; padding: 0 8px; gap: 6px; white-space: nowrap; }
+    .mobile-bar .btn svg { flex: none; }
   }
 
   /* Small toast for pages not built yet */
