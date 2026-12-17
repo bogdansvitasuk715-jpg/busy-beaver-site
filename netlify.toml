@@ -5,3 +5,24 @@
 # Serve /services/tv-mounting for services/tv-mounting.html
 [build.processing.html]
   pretty_urls = true
+
+# Pages removed in the final SEO update, sent to the closest matching page
+[[redirects]]
+  from = "/projects/slat-wall-tv-sconces"
+  to = "/projects/framed-tv-slat-wall"
+  status = 301
+
+[[redirects]]
+  from = "/projects/porch-handrail"
+  to = "/services/general-repairs"
+  status = 301
+
+[[redirects]]
+  from = "/projects/living-room-tv"
+  to = "/services/tv-mounting"
+  status = 301
+
+[[redirects]]
+  from = "/service-areas/lexington-ky/ceiling-fan-installation"
+  to = "/services/ceiling-fan-installation"
+  status = 301

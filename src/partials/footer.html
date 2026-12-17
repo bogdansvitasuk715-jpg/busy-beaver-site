@@ -3,7 +3,7 @@
   <div class="wrap">
     <div>
       <h2 id="cta-title">Got a honey-do list? We'll chew through it.</h2>
-      <p>Send it over with a few photos. You'll hear back within 1 business day.</p>
+      <p>Send it over with a few photos and we'll get back to you with a clear price.</p>
     </div>
     <div class="cta-actions">
       <a class="btn btn-dark" href="#quote">Get a Free Estimate<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -31,9 +31,9 @@
         <ul>
           <li><a href="{{root}}about.html">About</a></li>
           <li><a href="{{root}}property-managers.html">Property Managers</a></li>
-          <li><a href="{{root}}index.html#work">Our Work</a></li>
+          <li><a href="{{root}}our-work.html">Our Work</a></li>
           <li><a href="{{root}}index.html#reviews">Reviews</a></li>
-          <li><a href="{{root}}index.html#faq">FAQ</a></li>
+          <li><a href="{{root}}faq.html">FAQ</a></li>
           <li><a href="{{root}}blog.html">Blog</a></li>
           <li><a href="#quote">Get a Free Estimate</a></li>
           <li><a href="{{root}}contact.html">Contact</a></li>
@@ -48,6 +48,7 @@
 </footer>
 
 <!-- New-customer offer: text from CONFIG.offer -->
+<div data-nosnippet>
 <dialog class="offer" id="offer" aria-labelledby="offer-amount">
   <button class="offer-x" type="button" data-offer-close aria-label="Close offer"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   <div class="offer-body">
@@ -58,12 +59,14 @@
     <button class="btn btn-yellow" type="button" data-offer-claim>Claim My Offer<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
     <button class="offer-no" type="button" data-offer-close>No thanks</button>
   </div>
-  <div class="offer-art"><img src="{{root}}images/brand/mascot.webp" width="613" height="678" loading="lazy" alt=""></div>
+  <div class="offer-art"><img src="{{root}}images/brand/mascot.webp" width="626" height="693" loading="lazy" alt=""></div>
 </dialog>
+</div>
 
 <!-- Ask Busy Beaver: quick answers, no server needed -->
+<div data-nosnippet>
 <button class="helper-btn" type="button" id="helper-btn" aria-expanded="false" aria-controls="helper-panel">
-  <span class="label">Questions? Ask me!</span><img src="{{root}}images/brand/mascot.webp" width="613" height="678" alt=""><span class="vh">Ask Busy Beaver</span>
+  <span class="label">Questions? Ask me!</span><img src="{{root}}images/brand/mascot.webp" width="626" height="693" alt=""><span class="vh">Ask Busy Beaver</span>
 </button>
 <div class="helper-panel" id="helper-panel" role="dialog" aria-label="Ask Busy Beaver" hidden>
   <div class="helper-head">
@@ -78,7 +81,6 @@
     <button type="button" data-q="price">How much?</button>
     <button type="button" data-q="offer">Any discount?</button>
     <button type="button" data-q="when">How soon?</button>
-    <button type="button" data-q="insured">Insured?</button>
     <button type="button" data-q="book">Get a quote</button>
     <button type="button" data-q="human">Talk to a person</button>
   </div>
@@ -88,9 +90,11 @@
     <button type="submit" aria-label="Send"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
   </form>
 </div>
+</div>
 
 <div class="mobile-bar" role="region" aria-label="Quick contact">
   <a class="btn btn-outline" data-tel href="#"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+  <a class="btn btn-outline" href="sms:+18598005955" aria-label="Text us at (859) 800-5955"><svg aria-hidden="true"><use href="#i-chat"/></svg>Text Us</a>
   <a class="btn btn-yellow" href="#quote">Get a Quote</a>
 </div>
 
