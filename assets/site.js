@@ -103,7 +103,22 @@
     say(label, "me");
     setTimeout(() => (answers[q] || (() => say("Good question, and I don't want to guess. Send it with the quote form and a real person will answer.", "bot", [act("Open the quote form", toQuote, true)])))(), 350);
   };
+  // The beaver head stays out of the way at first and shows up after a while or once the visitor has read part of the page
+  let helperShown = false;
+  const showHelper = () => {
+    if (helperShown) return;
+    if (document.querySelector("dialog[open]")) { setTimeout(showHelper, 3000); return; }   // never on top of the offer popup
+    helperShown = true; helperBtn.classList.remove("is-away"); helperBtn.classList.add("show-label");
+    setTimeout(() => helperBtn.classList.remove("show-label"), 5000);
+  };
+  setTimeout(showHelper, 25000);
+  const onHelperScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    if (h > 0 && scrollY / h > 0.6) { removeEventListener("scroll", onHelperScroll); showHelper(); }
+  };
+  addEventListener("scroll", onHelperScroll, { passive: true });
   const setHelper = open => {
+    if (open) { helperShown = true; helperBtn.classList.remove("is-away"); }
     helper.hidden = !open; helperBtn.setAttribute("aria-expanded", String(open));
     if (open && !log.children.length) say("Hi, I'm Busy Beaver! Ask me about our services, prices, towns or the new customer deal.");
     if (open) document.getElementById("helper-input").focus(); else helperBtn.focus();
