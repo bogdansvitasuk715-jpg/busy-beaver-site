@@ -635,7 +635,7 @@ def render(path, title, description, main, root, schema="", noindex=False, cta_q
 {head_first}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<meta name="theme-color" content="#262825">
+<meta name="theme-color" content="#1C2638">
 {'<meta name="robots" content="noindex">' + chr(10) if noindex else ""}<link rel="icon" href="{root}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
 <link rel="canonical" href="https://{DOMAIN}/{path.replace('index.html', '').replace('.html', '')}">
@@ -757,13 +757,38 @@ def home_contact(root):
   </section>"""
 
 
+def home_hero(root):
+    """Homepage top: full-width photo with a dark overlay, headline, two buttons, short facts and an estimate card."""
+    facts = ["Free estimates", "Reply within 1 business day",
+             f"{RATING['score']} from {RATING['count']} reviews on {RATING['source']}",
+             f"Lexington and {len(TOWNS) - 1} nearby towns"]
+    facts_html = "".join(f"<li>{icon('i-check')}{esc(f)}</li>" for f in facts)
+    return f"""  <div class="home-hero">
+    <img class="home-hero-bg" src="{root}images/pages/contact.webp" width="1600" height="900" fetchpriority="high" alt="">
+    <div class="wrap home-hero-grid">
+      <div class="home-hero-copy">
+        <h1>Reliable <span class="accent">Handyman Services</span> in Central Kentucky</h1>
+        <p class="home-hero-line">Repairs, installs and upkeep for homes and businesses across Lexington, with a clear price before we start.</p>
+        <div class="home-hero-actions">
+          <a class="btn btn-primary btn-lg" href="#quote">Get a Free Estimate</a>
+          <a class="btn btn-ghost btn-lg" href="tel:{PHONE_TEL}">{icon("i-phone")}{PHONE_DISPLAY}</a>
+        </div>
+        <ul class="home-hero-facts">{facts_html}</ul>
+      </div>
+      <div class="home-hero-card">
+        <h2>Request a free estimate</h2>
+        <p class="home-hero-card-sub">Tell us what you need and add a few photos. We reply within 1 business day.</p>
+        <a class="btn btn-primary btn-lg" href="#quote">Start My Request{icon("i-arrow")}</a>
+        <p class="home-hero-card-alt">Or call or text <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>.</p>
+      </div>
+    </div>
+  </div>"""
+
+
 def build_home():
     root = ""
     main = "\n\n".join([
-        hero(root, "Reliable Handyman Services in Central Kentucky",
-             "Repairs, installs and upkeep for homes and businesses, with a clear price first.",
-             photo="images/services/tv-mounting.webp", pos="50% 50%",
-             alt="Wall-mounted TV above a floating wood console"),
+        home_hero(root),
         featured_projects(root),
         f"""  <section id="services" aria-labelledby="services-title">
     <div class="wrap">
