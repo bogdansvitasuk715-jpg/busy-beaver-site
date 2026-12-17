@@ -764,7 +764,7 @@ def home_hero(root):
              f"Lexington and {len(TOWNS) - 1} nearby towns"]
     facts_html = "".join(f"<li>{icon('i-check')}{esc(f)}</li>" for f in facts)
     return f"""  <div class="home-hero">
-    <img class="home-hero-bg" src="{root}images/pages/contact.webp" width="1600" height="900" fetchpriority="high" alt="">
+    <img class="home-hero-bg" src="{root}images/pages/home-hero.webp" srcset="{root}images/pages/home-hero-900.webp 900w, {root}images/pages/home-hero.webp 1672w" sizes="100vw" width="1672" height="941" fetchpriority="high" alt="">
     <div class="wrap home-hero-grid">
       <div class="home-hero-copy">
         <h1>Reliable <span class="accent">Handyman Services</span> in Central Kentucky</h1>
