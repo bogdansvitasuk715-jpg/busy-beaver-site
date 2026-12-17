@@ -595,7 +595,7 @@ def service_schema(name, description, path, area=None, price_from=None):
     return '<script type="application/ld+json">' + json.dumps(data, separators=(",", ":")) + "</script>\n"
 
 
-def render(path, title, description, main, root, schema="", noindex=False, cta_query="", minimal=False, footer_cta=True):
+def render(path, title, description, main, root, schema="", noindex=False, cta_query="", minimal=False, footer_cta=True, head_first=""):
     if path in SEO_META:
         title, description = SEO_META[path][0], SEO_META[path][1] or description
     if not noindex:
@@ -604,7 +604,7 @@ def render(path, title, description, main, root, schema="", noindex=False, cta_q
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{head_first}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="theme-color" content="#3B2416">
@@ -1600,6 +1600,28 @@ def build_about():
            main, root)
 
 
+# Runs before anything else on /thank-you, including the Google tag that Netlify injects at the end of <head>.
+# The Google Ads conversion fires on any page view of /thank-you, so the page only stays when our form
+# script has just confirmed a successful submission (one-time flag in sessionStorage). Direct visits,
+# refreshes and back/forward visits stop loading here, before the Google tag is requested, and go home.
+THANK_YOU_GUARD = r"""<script>
+(function () {
+  var t = null, nav = {};
+  try { t = sessionStorage.getItem("bb-lead"); sessionStorage.removeItem("bb-lead"); } catch (e) {}
+  try { nav = performance.getEntriesByType("navigation")[0] || {}; } catch (e) {}
+  var fresh = t && Date.now() - Number(t) < 10 * 60 * 1000 && nav.type !== "reload" && nav.type !== "back_forward";
+  // Fallback when our script didn't run: the browser posted the form itself straight from a form page
+  var posted = !t && nav.type === "navigate" && /^\/(request-estimate|contact)(\.html)?$/.test(
+    (function () { try { var r = new URL(document.referrer); return r.origin === location.origin ? r.pathname : ""; } catch (e) { return ""; } })());
+  if (fresh || posted) return;
+  window["ga-disable-AW-18621350215"] = true;
+  try { window.stop(); } catch (e) {}
+  location.replace("/");
+})();
+</script>
+"""
+
+
 def build_thank_you():
     # Absolute paths: Netlify serves this from the site root
     root = "/"
@@ -1631,8 +1653,9 @@ def build_thank_you():
 {post_cards(root, picks)}
     </div>
   </section>
-  <!-- Google Ads conversion tag goes here when the Ads account is set up -->"""
-    render("thank-you.html", "Thank You | Busy Beaver Handyman", "Your estimate request was received.", main, root, noindex=True)
+"""
+    render("thank-you.html", "Thank You | Busy Beaver Handyman", "Your estimate request was received.", main, root, noindex=True,
+           head_first=THANK_YOU_GUARD)
 
 
 # ---------- dedicated estimate page (/request-estimate) ----------
@@ -1666,14 +1689,14 @@ def build_request_estimate():
     main = f"""  <div class="est-wrap">
     <noscript><p class="est-noscript">This form needs JavaScript. You can also call or text us at <a data-tel href="#" data-phone></a>.</p></noscript>
     <!-- Netlify Forms "estimate": every field below is declared here so Netlify stores it. Photos go in photo1..photo5. -->
-    <form class="est" id="est-form" name="estimate" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="company" enctype="multipart/form-data" novalidate>
+    <form class="est" id="est-form" name="estimate" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="form-name" value="estimate">
       <input type="hidden" name="services" id="f-services">
       <input type="hidden" name="address" id="f-address">
       <input type="hidden" name="page" id="f-page" value="Request estimate page">
       <input type="hidden" name="offer" id="f-offer">
       <div class="vh" aria-hidden="true">
-        <label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label>
+        <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label>
 {photo_fields}
       </div>
 

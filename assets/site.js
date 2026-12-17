@@ -252,26 +252,35 @@
     el.addEventListener("blur", () => { if (el.value) check(el); });
     el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") check(el); });
   });
+  let sending = false;   // ignores double clicks and repeated Enter while a request is in flight
   form.addEventListener("submit", async e => {
     e.preventDefault();
+    if (sending) return;
     status.className = "form-status"; status.textContent = "";
     const bad = Object.keys(rules).map(n => form.elements[n]).filter(el => !check(el));
     if (bad.length) { bad[0].focus(); return; }
     if (!CONFIG.liveForm) { status.classList.add("bad"); status.textContent = "Preview only: the form starts sending once the site is live."; return; }
     const btn = form.querySelector('[type="submit"]');
     const data = new FormData(form); data.delete("photos"); photos.forEach(f => data.append("photos", f));
-    btn.disabled = true; btn.textContent = "Sending…";
+    sending = true; btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.textContent = "Sending…";
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 60000);
     try {
-      // Post to the thank-you page: Netlify records the submission and answers with that page
-      const res = await fetch("/thank-you", { method: "POST", body: data });
-      if (res.status >= 500) throw new Error(res.status);
-      form.reset(); photos = []; render(); offerChip.hidden = true;
-      status.classList.add("ok"); status.textContent = "Got it! We'll get back to you soon.";
-      // Thank-you page: Google Ads counts a lead when it loads
-      location.assign("/thank-you");
+      // Netlify records the submission and answers 200 with the thank-you page.
+      // Anything else (404, 422, 5xx, network error, timeout) is a failure: nothing was saved.
+      const res = await fetch("/thank-you", { method: "POST", body: data, signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      status.classList.add("ok"); status.textContent = "Got it! Taking you to the confirmation page…";
+      // One-time flag: /thank-you only stays open (and Google Ads only counts it) right after a confirmed submission
+      try { sessionStorage.setItem("bb-lead", String(Date.now())); } catch {}
+      location.replace("/thank-you");
     } catch {
-      status.classList.add("bad"); status.textContent = "That didn't send. Check your connection and try again, or call us.";
-    } finally { btn.disabled = false; btn.textContent = "Get My Free Estimate"; }
+      clearTimeout(timer);
+      // Nothing is cleared: the customer's answers and photos stay in the form for another try
+      sending = false; btn.disabled = false; btn.removeAttribute("aria-busy"); btn.textContent = "Get My Free Estimate";
+      status.classList.add("bad");
+      status.textContent = "Your message didn't go through. Everything you typed is still here, so please try again. If it keeps happening, call or text us at (859) 800-5955.";
+    }
   });
 
   }

@@ -240,13 +240,20 @@
     submitBtn.setAttribute("aria-busy", "true");
     submitBtn.textContent = photos.length ? "Sending your request and photos…" : "Sending your request…";
     status.className = "est-status"; status.textContent = "";
+    // Give up after 60 s so a stalled upload doesn't leave the button spinning forever
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 60000);
     try {
-      // Netlify records the submission and answers with the thank-you page
-      const res = await fetch("/thank-you", { method: "POST", body: data });
+      // Netlify records the submission and answers 200 with the thank-you page.
+      // Anything else (404, 422, 5xx, network error, timeout) is a failure: nothing was saved.
+      const res = await fetch("/thank-you", { method: "POST", body: data, signal: ctrl.signal });
+      clearTimeout(timer);
       if (!res.ok) throw new Error("HTTP " + res.status);
       store.clear();
-      location.assign("/thank-you");   // Google Ads counts the lead when this page loads
+      // One-time flag: /thank-you only stays open (and Google Ads only counts it) right after a confirmed submission
+      try { sessionStorage.setItem("bb-lead", String(Date.now())); } catch {}
+      location.replace("/thank-you");
     } catch (err) {
+      clearTimeout(timer);
       sending = false;
       submitBtn.disabled = false; backBtn.disabled = false;
       submitBtn.removeAttribute("aria-busy");
