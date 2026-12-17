@@ -30,7 +30,7 @@ MORE_SERVICES = [
                 "A wider wall plate also matters. Most homes here have studs 16 inches apart, and a screen this size should be carried by as many of them as the mount can reach.",
             ]},
             {"title": "The lift", "paras": [
-                "A screen this size is always a two-person lift. We plan it ahead: who lifts, where the TV rests while the brackets go on, and how it gets hooked onto the wall plate without twisting the panel. Large panels are thin and can be damaged by pressing on the middle, so we only handle them by the frame.",
+                "A screen this size is always a two-person lift, and we'll confirm how the lift will be handled when we schedule. We plan it ahead: where the TV rests while the brackets go on, and how it gets hooked onto the wall plate without twisting the panel. Large panels are thin and can be damaged by pressing on the middle, so we only handle them by the frame.",
             ]},
             {"title": "Height and viewing distance", "paras": [
                 "With a 100 inch screen, mounting height makes a bigger difference than with a smaller TV. Most people are happiest with the middle of the screen a little above seated eye level and seats roughly 10 to 14 feet back. If the only wall is above a fireplace, read our fireplace page first, because a tilting mount becomes more important at this size.",
@@ -43,7 +43,7 @@ MORE_SERVICES = [
             ("Can my wall hold a 100 inch TV?", "Most drywall-over-stud walls can, with a mount rated for the weight and fastened into enough studs. Brick and concrete can too, with the right anchors. Send a photo of the wall and the model number and we'll tell you before you book."),
             ("Do I need to buy the mount?", "You can buy your own or ask us to recommend one. Either way, we check its weight rating against your TV before the visit."),
             ("Will it fit through my door?", "The TV usually does, but the box can be awkward on stairs and turns. If you're worried, tell us the route and we'll plan for unboxing in another room."),
-            ("Is this priced like a normal TV install?", "No. Screens this size take more planning, more time and a second person, so they get their own quote. You get the price before any work starts."),
+            ("Is this priced like a normal TV install?", "No. Screens this size take more planning, more time and a two-person lift, so they get their own quote. You get the price before any work starts."),
         ],
         "cta_band": ("Mounting a 98 or 100 inch TV?", "Send the model number and a photo of the wall, and we'll get back to you with a clear plan and price."),
         "related": ["services/large-tv-mounting.html", "services/fireplace-tv-mounting.html", "services/tv-wire-hiding.html", "blog/tv-mounting-walls.html"],
@@ -535,7 +535,7 @@ MORE_SERVICES = [
             ("Do you change locks?", "We replace locks with new ones you choose, and can swap deadbolts for smart locks."),
         ],
         "cta_band": ("Moving soon?", "Send photos of the rooms and your moving dates, and we'll get back to you with a clear price."),
-        "related": ["property-managers/rental-turnovers.html", "services/drywall-repair.html", "services/doors-and-locks.html", "blog/handyman-list-one-visit.html"],
+        "related": ["property-managers/rental-turnovers.html", "services/drywall-repair.html", "services/vinyl-plank-flooring-installation.html", "services/doors-and-locks.html"],
     },
     {
         "slug": "pre-sale-home-repairs", "parent": "general-repairs", "icon": "i-clipboard",
@@ -573,7 +573,7 @@ MORE_SERVICES = [
             ("How fast can you finish an inspection list?", "It depends on the list and our schedule. Tell us your closing date when you send the report and we'll be honest about timing."),
         ],
         "cta_band": ("Getting ready to sell?", "Send your fix list or the inspection report, and we'll get back to you with a clear price."),
-        "related": ["services/realtor-handyman-services.html", "services/general-repairs.html", "services/painting.html", "blog/handyman-list-one-visit.html"],
+        "related": ["services/realtor-handyman-services.html", "services/flooring-installation-repair.html", "services/painting.html", "blog/handyman-list-one-visit.html"],
     },
     {
         "slug": "realtor-handyman-services", "parent": "general-repairs", "icon": "i-home",
@@ -604,7 +604,7 @@ MORE_SERVICES = [
             ]},
         ],
         "faq": [
-            ("Can the seller pay at closing?", "Payment terms are arranged per job. Ask when you send the request and we'll tell you what we can do."),
+            ("Who gets the invoice?", "The seller, the agent or the brokerage, whichever you tell us. You get an estimate for approval first and an itemized invoice when the work is done."),
             ("Do you work on vacant listings?", "Yes, with lockbox access arranged through you or the seller. We send photos when we finish."),
             ("Can you help with staging?", "We can assemble furniture, hang artwork, mirrors and curtains, and mount TVs for staging. We don't supply the furniture."),
             ("Do you do inspection repair re-checks?", "We send photos of every finished item. If the buyer's inspector wants to re-inspect, the photos and invoice help."),
@@ -647,7 +647,7 @@ MORE_SERVICES = [
             ("Do you install stair lifts or ramps?", "No. Those are specialist installs. We do handrails, grab bars and smaller accessibility changes."),
         ],
         "cta_band": ("Making a home safer for a parent?", "Send the list or a few photos, and we'll get back to you with a clear price."),
-        "related": ["services/bathroom-accessory-installation.html", "services/general-repairs.html", "projects/porch-handrail.html", "services/lights-and-fixtures.html"],
+        "related": ["services/bathroom-accessory-installation.html", "services/general-repairs.html", "services/honey-do-list.html", "services/lights-and-fixtures.html"],
     },
 ]
 
@@ -687,6 +687,7 @@ MORE_PM = [
             ("Can you handle several locations?", "Yes, within our service area. Send each location's list and we'll price them separately."),
             ("Do you install store fixtures from a planogram?", "Freestanding and wall fixtures, yes. Send the layout and the fixture list and we'll quote it."),
             ("Can you hang signage?", "Non-illuminated signs, banners and graphics on walls, yes. Lit signs need an electrician."),
+            ("Do you invoice the store or the company?", "Yes. We invoice the business, the store or the property manager, whichever you tell us, with an itemized list and photos of the finished work."),
         ],
         "cta_band": ("Store repairs piling up?", "Send the list and a few photos, and we'll get back to you with a clear price."),
     },
@@ -726,6 +727,7 @@ MORE_PM = [
             ("Do you repair kitchen equipment?", "No. Equipment, refrigeration and gas appliances need a specialist technician."),
             ("Can you work early in the morning?", "Ask when you book. We'll try to fit around your service times."),
             ("Can you set up a regular maintenance visit?", "Yes. Many businesses keep a running list and have us work through it on a set schedule."),
+            ("Do you invoice the restaurant?", "Yes. You get an estimate for approval first, then an itemized invoice to the business when the work is done."),
         ],
         "cta_band": ("Restaurant repairs to sort out?", "Send the list and a few photos, and we'll get back to you with a clear price."),
     },
@@ -779,7 +781,7 @@ MORE_CITY = [
         "name": "TV mounting in Louisville",
         "title": "TV Mounting in Louisville, KY",
         "seo_title": "TV Mounting in Louisville, KY | Busy Beaver Handyman",
-        "meta": "TV mounting in Louisville, KY by appointment: large TVs, brick and plaster walls, above fireplaces. Best value when combined with other installs.",
+        "meta": "TV mounting in Louisville, KY by appointment: large TVs, brick and plaster walls, above fireplaces. TV mounting starts at $99; travel quoted up front.",
         "lede": "TV mounting in Louisville by appointment: big screens, brick, plaster and above-fireplace installs, planned from photos so the visit is quick and clean.",
         "summary": "Louisville is a drive for us, so we schedule Louisville TV installs by appointment and plan them carefully from photos. They work best when there's more than one job: several TVs, or a TV plus shelves, mirrors or furniture assembly. Older Louisville homes in the Highlands, Crescent Hill and Old Louisville often have plaster walls and brick fireplaces, which we're used to.",
         "photos": [("images/installs/gas-fireplace-tv.webp", "TV mounted on a green wall above a white fireplace mantel"),
@@ -801,6 +803,7 @@ MORE_CITY = [
         ],
         "faq": [
             ("How far do you travel in Louisville?", "Most of Louisville and Jefferson County, by appointment. Send your address and we'll confirm."),
+            ("How much does TV mounting cost in Louisville?", "TV mounting starts at $99. The final price depends on the TV, the wall and the mount, plus any travel cost, and it's all in the price we send before you book."),
             ("Is there a travel charge?", "Any travel cost is included in the price we send you before you book, so there are no surprises."),
             ("Can you mount over a fireplace in an older home?", "Usually, yes. We check the wall, the heat and the viewing height from photos first."),
         ],
@@ -811,7 +814,7 @@ MORE_CITY = [
         "name": "TV mounting in Richmond",
         "title": "TV Mounting in Richmond, KY",
         "seo_title": "TV Mounting in Richmond, KY | Busy Beaver Handyman",
-        "meta": "TV mounting in Richmond, KY: homes, apartments and rentals near EKU. Mounted level into the studs, cables tidied, landlord-friendly patching on move-out.",
+        "meta": "TV mounting in Richmond, KY for homes, apartments and rentals near EKU: level, into the studs, cables tidied, patching on move-out. Starts at $99.",
         "lede": "TV mounting in Richmond for homes, apartments and rentals near EKU, mounted level into the studs with the cables tidied, and taken down and patched when it's time to move.",
         "summary": "Richmond is a quick run down I-75 from Lexington. With Eastern Kentucky University in town, a lot of Richmond housing is rented: students, families and landlords who'd rather have a TV mounted properly than have tenants try it themselves. Newer neighborhoods off the bypass have plenty of living room and bedroom walls waiting for a TV too.",
         "sections": [
@@ -830,6 +833,7 @@ MORE_CITY = [
             ]},
         ],
         "faq": [
+            ("How much does TV mounting cost in Richmond?", "TV mounting starts at $99. The final price depends on the TV size, the wall, the mount and the cable work, and you get it before any work begins."),
             ("Can you take down a TV mount and patch the wall?", "Yes. That's a common move-out job in Richmond. We fill, sand and touch up so the wall is ready for inspection."),
             ("Do I need to buy a mount?", "You can buy your own or ask us to recommend one for your TV and wall."),
             ("Do you serve Berea too?", "Yes. Berea is just south of Richmond; see our Berea page."),
@@ -952,11 +956,11 @@ MORE_SERVICES += [
                 "Garage door opener replacement and remote or keypad setup",
                 "Bottom seals and side and top weatherstripping",
                 "Worn hinges, rollers and loose hardware",
-                "Doors that are noisy, jerky or off balance",
+                "Doors that are noisy or jerky on the track",
                 "Dents or damaged sections assessed for repair or replacement",
             ]},
             {"title": "Springs and cables", "paras": [
-                "Garage door springs hold a lot of stored energy. A broken torsion or extension spring, or a frayed lift cable, is dangerous to work on without the right training and tools. We'll look at the door and tell you honestly whether it's a job for us or for a garage door specialist.",
+                "Spring and lift cable work isn't part of this service. Garage door springs hold a lot of stored energy, and a broken torsion or extension spring or a frayed cable should be handled by a garage door spring specialist. If we notice a spring or cable problem while we're working on the door, we'll point it out.",
             ]},
             {"title": "Openers", "paras": [
                 "We replace openers where there's an existing outlet on the ceiling for it, set the travel limits and force, align the safety sensors and program remotes and keypads. Adding an outlet for an opener is an electrician's job.",
@@ -965,7 +969,7 @@ MORE_SERVICES += [
         "faq": [
             ("Why does my garage door go down and then back up?", "Most often the safety sensors near the floor are misaligned, dirty or blocked. It can also be the opener's force or limit settings. Both are usually quick to fix."),
             ("Can you replace a garage door opener?", "Yes, where there's an existing outlet. You can buy the opener, or ask us to recommend one."),
-            ("Do you replace broken springs?", "Send a photo. Spring work is dangerous, and we'll tell you honestly whether it's something we take on for your door or whether a garage door specialist should handle it."),
+            ("Do you replace broken springs?", "No. Spring and cable replacement isn't part of our garage door service; a garage door spring specialist should handle it. We take care of openers, sensors, seals, hinges and rollers."),
             ("Can you stop water and leaves getting under the door?", "Yes, a new bottom seal and fresh side weatherstripping usually fix it."),
         ],
         "cta_band": ("Garage door acting up?", "Send a photo or a short video of the problem, and we'll get back to you with a clear price."),
@@ -999,11 +1003,11 @@ MORE_SERVICES += [
         "faq": [
             ("How long before I can shower?", "It depends on the caulk; many silicone caulks need about 24 hours before getting wet. We'll tell you for the product we use."),
             ("Can you get rid of black mold in caulk?", "Mold that has grown into caulk can't be cleaned out. We remove it, clean the joint and recaulk. If there's mold behind the tile or on the wall, that's a bigger job."),
-            ("Do you regrout tile?", "Small areas of cracked grout, yes. Full regrouting of a large shower can be quoted separately."),
+            ("Do you regrout tile?", "Yes. See our grout repair page for regrouting floors, backsplashes and showers."),
             ("Do you caulk outside?", "Yes, around windows, doors and trim we can reach safely from a ladder."),
         ],
         "cta_band": ("Caulk cracked or doors drafty?", "Send a photo of the area, and we'll get back to you with a clear price."),
-        "related": ["services/general-repairs.html", "services/faucet-toilet-repair.html", "services/window-screen-repair.html", "blog/fall-home-checklist.html"],
+        "related": ["services/grout-repair.html", "services/tile-installation-repair.html", "services/faucet-toilet-repair.html", "services/window-screen-repair.html"],
     },
     {
         "slug": "window-screen-repair", "parent": "general-repairs", "icon": "i-home",
@@ -1105,7 +1109,7 @@ MORE_SERVICES += [
             ("Will insurance cover it?", "That depends on your policy and the cause. We can give you an itemized estimate and photos to send to your insurer."),
         ],
         "cta_band": ("Water stain on the ceiling?", "Send a photo of the stain and tell us whether the leak has been fixed, and we'll get back to you with a clear price."),
-        "related": ["services/drywall-repair.html", "services/painting.html", "blog/drywall-repair-diy-or-hire.html", "service-areas/lexington-ky/drywall-repair.html"],
+        "related": ["services/drywall-replacement.html", "services/drywall-repair.html", "services/painting.html", "service-areas/lexington-ky/drywall-repair.html"],
     },
     {
         "slug": "honey-do-list", "parent": "general-repairs", "icon": "i-clipboard",

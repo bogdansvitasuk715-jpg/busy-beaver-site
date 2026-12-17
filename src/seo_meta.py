@@ -3,8 +3,10 @@
 # descriptions under ~160 so Google shows them in full.
 
 SEO_META = {
-    "index.html": ("Busy Beaver Handyman | Local Handyman in Lexington, KY",
-                   "Local handyman services in Lexington and Central Kentucky: home repairs, TV mounting, drywall, painting and installs. Free estimates from photos."),
+    "index.html": ("Busy Beaver Handyman | Home Repairs in Central Kentucky",
+                   "Busy Beaver Handyman serves Lexington and Central Kentucky: home repairs, TV mounting from $99, drywall, flooring, painting and installs. Free estimates."),
+    "service-areas/lexington-ky.html": ("Handyman in Lexington, KY | Home Repairs | Busy Beaver",
+                   "Handyman in Lexington, KY: home repairs, drywall, painting, TV mounting from $99, flooring and furniture assembly across Fayette County. Free estimates."),
     "services.html": ("Handyman Services in Lexington & Central KY | Busy Beaver",
                       "Professional handyman services: home repairs, drywall, painting, TV mounting, furniture assembly, doors, fixtures and more across Central Kentucky."),
     "service-areas.html": ("Service Areas | Handyman in Central Kentucky | Busy Beaver",

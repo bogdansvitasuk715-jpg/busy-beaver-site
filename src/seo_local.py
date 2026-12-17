@@ -11,9 +11,9 @@ CITY_SERVICES = [
         "meta": "Professional TV mounting in Lexington, KY: drywall, brick, plaster and over the fireplace. Level, into the studs, cables tidied. TV mounting starts at $99.",
         "lede": "Professional TV mounting anywhere in Lexington: on drywall, brick, plaster or above the fireplace, mounted level into the studs with the cables tidied.",
         "summary": "TV mounting is the job we do most in Lexington. Every house is different, from 1920s homes with plaster walls near downtown to new builds in Hamburg and Masterson Station with a fireplace wall made for a TV. We plan each install around your wall, your TV and where you sit, and you get the price before we start.",
-        "photos": [("images/installs/mantel-built-ins-tv.webp", "TV mounted above a white mantel between built-in bookshelves"),
+        "photos": [("images/installs/gas-fireplace-tv.webp", "TV mounted on a green wall above a white fireplace mantel"),
                    ("images/installs/large-living-room-tv.webp", "Large TV mounted on a yellow living room wall"),
-                   ("images/installs/apartment-bedroom-tv.webp", "TV mounted on a white apartment wall next to a door")],
+                   ("images/installs/wood-panel-wall-tv.webp", "TV mounted on a wood-paneled basement wall")],
         "sections": [
             {"title": "Lexington walls we mount on", "paras": [
                 "Most Lexington homes built since the 1950s have drywall over wood studs, the simplest case: we find the studs, mount level and fasten the bracket into solid wood.",
@@ -38,7 +38,7 @@ CITY_SERVICES = [
         "name": "TV mounting in Nicholasville",
         "title": "TV Mounting in Nicholasville, KY",
         "seo_title": "TV Mounting in Nicholasville, KY | Busy Beaver Handyman",
-        "meta": "TV mounting in Nicholasville and Jessamine County: living rooms, bedrooms, fireplaces and bonus rooms. Level, secure, cables tidied. Free estimates.",
+        "meta": "TV mounting in Nicholasville and Jessamine County: living rooms, bedrooms, fireplaces and bonus rooms. Level, secure, cables tidied. Starts at $99.",
         "lede": "TV mounting in Nicholasville and around Jessamine County, from new-build living rooms and bonus rooms to fireplace walls in established neighborhoods.",
         "summary": "Nicholasville has grown quickly, and many homes here are newer builds with open living rooms, bonus rooms over the garage and fireplace walls designed with a TV in mind. That makes TV mounting one of our most common Nicholasville jobs, often paired with shelves or furniture assembly in the same visit.",
         "photos": [("images/installs/gas-fireplace-tv.webp", "Flat-screen TV mounted on a green wall above a white fireplace mantel"),
@@ -56,6 +56,7 @@ CITY_SERVICES = [
             ]},
         ],
         "faq": [
+            ("How much does TV mounting cost in Nicholasville?", "TV mounting starts at $99. The final price depends on the TV size, the wall, the mount and the cable work, and you get the full price before any work begins."),
             ("Do you mount TVs in Wilmore too?", "Yes, Wilmore and the rest of Jessamine County. Include your address and we'll confirm."),
             ("What mount should I buy?", "For most living rooms, a fixed or tilting mount is simplest. A full-motion arm makes sense for a corner or when you watch from more than one spot. We can bring a mount if you don't have one."),
             ("How long does it take?", "A standard install on drywall is usually one short visit. Fireplaces, very large screens and corner mounts take longer, and we'll tell you ahead of time."),
@@ -67,7 +68,7 @@ CITY_SERVICES = [
         "name": "TV mounting in Georgetown",
         "title": "TV Mounting in Georgetown, KY",
         "seo_title": "TV Mounting in Georgetown, KY | Busy Beaver Handyman",
-        "meta": "TV mounting in Georgetown and Scott County: new homes, fireplaces, bonus rooms and apartments. Mounted level into the studs, cables tidied. Free estimates.",
+        "meta": "TV mounting in Georgetown and Scott County: new homes, fireplaces, bonus rooms and apartments. Level, into the studs, cables tidied. Starts at $99.",
         "lede": "TV mounting in Georgetown and around Scott County, from new homes off Cherry Blossom Way to older houses near downtown and Georgetown College.",
         "summary": "Georgetown's growth means a lot of new homes, and new homes mean blank walls. TV mounting is one of the first jobs people call us for after they move in. We also mount TVs in older homes near downtown, in apartments and in small offices.",
         "photos": [("images/installs/wood-panel-wall-tv.webp", "TV mounted on a wood-paneled basement wall"),
@@ -84,7 +85,7 @@ CITY_SERVICES = [
         "faq": [
             ("Can you mount a TV over a fireplace in a new Georgetown home?", "Yes. Many new homes have a fireplace wall built for a TV. We check the mantel and heat first and suggest the best height and mount."),
             ("Do you mount TVs in apartments?", "Yes. Check your lease first. Many apartments use metal studs, and we bring hardware rated for them."),
-            ("How do I get a price?", "Send the TV size, the wall type and a photo through the estimate form, or call or text us."),
+            ("How much does TV mounting cost in Georgetown?", "TV mounting starts at $99. Send the TV size, the wall type and a photo through the estimate form, or call or text us, and you get the full price before any work begins."),
         ],
         "related": ["services/tv-mounting.html", "services/fireplace-tv-mounting.html", "services/tv-wire-hiding.html", "service-areas/georgetown-ky.html"],
     },

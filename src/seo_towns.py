@@ -101,19 +101,23 @@ NEW_TOWNS = [
     },
     {
         "slug": "louisville-ky", "name": "Louisville", "county": "Jefferson County", "distance": "About 75 miles west of Lexington",
-        "title": "Local Handyman in Louisville, KY",
-        "intro": "Louisville is the biggest city in Kentucky and a longer drive from our Lexington base. We take Louisville jobs by appointment, best suited to a list of work rather than one small fix.",
+        "title": "Handyman in Louisville, KY",
+        "meta": "Handyman in Louisville, KY by appointment: home repairs, TV mounting from $99, drywall, flooring, furniture assembly and commercial work orders.",
+        "intro": "Home repairs, installs and commercial maintenance in Louisville and Jefferson County, by appointment. Send the whole list with photos and get one clear price, travel included, before anything is scheduled.",
         "local": [
             "Louisville's older neighborhoods, like the Highlands, Crescent Hill and Germantown, are full of homes built a century or more ago. Plaster walls, deep window trim and doors that have settled over the years are part of the charm, and they're also exactly the kind of work that takes patience to repair well.",
             "Newer homes in the East End and suburbs like St. Matthews and Jeffersontown tend to need installs: TV mounting, shelves, mirrors, curtain rods and furniture assembly.",
+            "Louisville businesses book us too: offices, retail stores, restaurants and rental properties with a list of repairs, fixtures and installs. We work from your list or work order and invoice the business when the job is done.",
+            "Flooring and drywall make good Louisville jobs on their own: a room or basement of vinyl plank, a tile repair, drywall replaced after a leak or a wall patched and painted before a sale.",
             "Because of the distance, the best way to book us in Louisville is to send the whole list with photos. We'll tell you honestly whether we can fit it in and when, and you'll have a clear price before anything is scheduled.",
         ],
         "faqs": [
             ("Do you really work in Louisville?", "Yes, by appointment. Louisville is about an hour and a quarter from our Lexington base, so we schedule Louisville visits around a full list of work. Send your address and list and we'll confirm."),
             ("Is there a minimum for Louisville jobs?", "A single small job usually doesn't justify the drive on its own. Add whatever else is on your list and we'll quote it all together. If it still isn't a fit, we'll say so."),
             ("Can you patch plaster in an older Louisville home?", "Yes. Plaster cracks and holes need different materials than drywall, and we match the surrounding wall so the repair blends in."),
+            ("Do you take commercial jobs in Louisville?", "Yes. We handle repair and maintenance lists for offices, shops, restaurants and rental properties, and we invoice the business."),
         ],
-        "popular": ["drywall-repair", "tv-mounting", "furniture-assembly", "painting"],
+        "popular": ["general-repairs", "tv-mounting", "drywall-repair", "furniture-assembly", "doors-and-locks", "lights-and-fixtures"],
         "nearby": ["frankfort-ky", "lawrenceburg-ky", "lexington-ky"],
     },
 ]

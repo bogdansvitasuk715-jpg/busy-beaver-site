@@ -48,6 +48,7 @@
 </footer>
 
 <!-- New-customer offer: text from CONFIG.offer -->
+<div data-nosnippet>
 <dialog class="offer" id="offer" aria-labelledby="offer-amount">
   <button class="offer-x" type="button" data-offer-close aria-label="Close offer"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   <div class="offer-body">
@@ -60,8 +61,10 @@
   </div>
   <div class="offer-art"><img src="{{root}}images/brand/mascot.webp" width="626" height="693" loading="lazy" alt=""></div>
 </dialog>
+</div>
 
 <!-- Ask Busy Beaver: quick answers, no server needed -->
+<div data-nosnippet>
 <button class="helper-btn" type="button" id="helper-btn" aria-expanded="false" aria-controls="helper-panel">
   <span class="label">Questions? Ask me!</span><img src="{{root}}images/brand/mascot.webp" width="626" height="693" alt=""><span class="vh">Ask Busy Beaver</span>
 </button>
@@ -86,6 +89,7 @@
     <input id="helper-input" type="text" autocomplete="off" placeholder="Ask a question">
     <button type="submit" aria-label="Send"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
   </form>
+</div>
 </div>
 
 <div class="mobile-bar" role="region" aria-label="Quick contact">

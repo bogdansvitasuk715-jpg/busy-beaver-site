@@ -211,7 +211,7 @@ EXTRA_SERVICES = [
             ("Do you build new fences?", "No. We stick to repairs and gates, and we'll point you to a fence contractor for new fence lines."),
         ],
         "cta_band": ("Fence or gate need fixing?", "Send a photo of the problem area, and we'll send a clear price."),
-        "related": ["services/mailbox-installation.html", "services/general-repairs.html", "projects/porch-handrail.html"],
+        "related": ["services/mailbox-installation.html", "services/general-repairs.html", "services/fence-repair.html"],
     },
     {
         "slug": "commercial-handyman-services", "parent": "general-repairs", "icon": "i-building",
@@ -242,7 +242,8 @@ EXTRA_SERVICES = [
         "faq": [
             ("Do you work for property managers and landlords?", "Yes. See our property manager page for turnovers, work orders and ongoing maintenance."),
             ("Can you mount TVs in a conference room?", "Yes. We mount TVs and displays level and tidy the cables with surface raceway. See Office & Rental TV Installation for details."),
-            ("Can you send an invoice to our business?", "Yes. Tell us who should receive the estimate and invoice when you send the request."),
+            ("Do you invoice businesses?", "Yes. We take commercial maintenance jobs and invoice the business. Tell us who should receive the estimate and the itemized invoice when you send the request."),
+            ("Do you handle commercial work orders?", "Yes. Send work orders for retail stores, restaurants, offices or managed properties with photos, and we price each one for approval before any work."),
             ("Do you do large commercial build-outs?", "No. We handle handyman-scale repairs and installs, not construction projects."),
         ],
         "cta_band": ("Have a list for your business?", "Send your list and a few photos, and we'll send one clear quote."),

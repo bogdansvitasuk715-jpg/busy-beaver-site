@@ -33,7 +33,7 @@
     "drywall-repair": "drywall-painting", "painting": "drywall-painting", "drywall-painting": "drywall-painting",
     "doors-and-locks": "door-repair", "door-repair": "door-repair", "shelving": "shelving",
     "general-repairs": "general-repairs", "lights-and-fixtures": "general-repairs", "gutter-cleaning": "general-repairs",
-    "junk-removal": "other", "faucets-and-toilets": "general-repairs", "garage-doors": "door-repair", "property-maintenance": "property-maintenance", "other": "other"
+    "junk-removal": "other", "faucets-and-toilets": "general-repairs", "garage-doors": "door-repair", "property-maintenance": "property-maintenance", "standard-tv-mounting": "tv-mounting", "fireplace-tv-mounting": "tv-mounting", "shelf-installation": "shelving", "other": "other"
   };
   const SERVICE_NAMES = { "lights-and-fixtures": "Lights & fixtures", "gutter-cleaning": "Gutter cleaning", "junk-removal": "Junk removal", "faucets-and-toilets": "Faucets & toilets", "garage-doors": "Garage doors" };
   // One tile per request ("Other / Multiple Jobs" covers several); picking a tile moves on to step 2

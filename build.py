@@ -25,6 +25,7 @@ from src.seo_projects import PROJECTS
 from src.guides import GUIDES
 from src.seo_meta import SEO_META, FAQ_GROUPS
 from src.seo_more import MORE_SERVICES, MORE_PM, MORE_CITY
+from src.seo_final import FINAL_SERVICES, FINAL_CITY
 
 # Towns: the original seven plus the newer ones; extra local copy and FAQs per town
 TOWNS = TOWNS + NEW_TOWNS
@@ -33,8 +34,8 @@ for _t in TOWNS:
     _t["local"] = list(_t["local"]) + _x.get("more", [])
     _t["faqs"] = list(_t.get("faqs", [])) + _x.get("faqs", [])
 POSTS = POSTS + GUIDES
-EXTRA_SERVICES = EXTRA_SERVICES + MORE_SERVICES
-CITY_SERVICES = CITY_SERVICES + MORE_CITY
+EXTRA_SERVICES = EXTRA_SERVICES + MORE_SERVICES + FINAL_SERVICES
+CITY_SERVICES = CITY_SERVICES + MORE_CITY + FINAL_CITY
 PM_SERVICES = PM_SERVICES + MORE_PM
 
 ROOT = Path(__file__).parent
@@ -141,8 +142,8 @@ def service_cards(root, slugs=None):
 
 # Extra homepage tiles for jobs that have no service page yet: (name, icon, link, photo or None)
 HOME_EXTRA_TILES = [
-    ("Faucets & Toilets", "s-drop", "request-estimate.html?service=faucets-and-toilets", None),
-    ("Garage Doors", "s-garage", "request-estimate.html?service=garage-doors", None),
+    ("Faucets & Toilets", "s-drop", "services/faucet-toilet-repair.html", None),
+    ("Garage Doors", "s-garage", "services/garage-door-repair.html", None),
     ("Something Else", "i-plus", "request-estimate.html?service=other", None),
 ]
 
@@ -285,13 +286,10 @@ def aside_card(root):
 # ---------- before / after gallery ----------
 
 WORK = [
-    ("slat-wall-sconces", 1283, 753, "Wall panels", "Slat accent wall, TV and sconces", "Before: bare wall with slat panels going up. After: full slat accent wall with a mounted TV and two sconces."),
     ("slat-wall-tv", 1283, 753, "TV mounting", "Framed TV on a slat wall", "Before: slat wall with TV brackets and loose cables. After: TV mounted in a wood frame, cables tucked away."),
     ("tv-over-fireplace", 1284, 749, "TV mounting", "TV over the fireplace", "Before: empty wall above a fireplace mantel. After: TV mounted above the fireplace."),
     ("floating-shelves", 1280, 753, "Shelves", "Floating shelves", "Before: three hidden shelf brackets on a wall. After: three wood floating shelves installed."),
-    ("porch-handrail", 1280, 753, "General repairs", "Front step handrail", "Before: front step with no railing. After: black metal handrail installed by the front door."),
     ("bedroom-tv", 1284, 749, "TV mounting", "Bedroom TV mount", "Before: blank bedroom wall above a dresser. After: TV mounted above the dresser."),
-    ("living-room-tv", 1281, 753, "TV mounting", "Living room TV mount", "Before: empty living room wall. After: large TV mounted on the wall."),
 ]
 
 
@@ -311,11 +309,11 @@ def gallery_items(root, tags=None):
 # Real install photos (single "after" shots): file in images/installs/, w, h, caption, alt
 INSTALL_PHOTOS = [
     ("gas-fireplace-tv", 900, 1200, "TV above a gas fireplace", "Flat-screen TV mounted on a green wall above a white fireplace mantel"),
-    ("mantel-built-ins-tv", 900, 1200, "TV over a mantel between built-ins", "TV mounted above a white mantel between built-in bookshelves"),
     ("large-living-room-tv", 1200, 900, "Large living room TV", "Large TV mounted on a yellow living room wall"),
     ("wood-panel-wall-tv", 900, 1200, "TV on a wood-paneled wall", "TV mounted on a wood-paneled basement wall"),
     ("small-living-room-tv", 900, 1200, "TV in a small living room", "TV mounted on a beige wall in a small living room"),
-    ("apartment-bedroom-tv", 900, 1200, "Apartment TV mount", "TV mounted on a white apartment wall next to a door"),
+    ("slat-wall-tv-hero", 640, 575, "Framed TV on a slat wall", "TV in a wood frame mounted on a slat panel wall"),
+    ("bedroom-tv-above-dresser", 638, 749, "Bedroom TV above a dresser", "TV mounted on a bedroom wall above a dark dresser"),
 ]
 
 
@@ -368,7 +366,7 @@ def work_gallery(root):
 COMPARE = [
     ("floating-shelves", "Floating shelves", "Wall with three hidden shelf brackets installed", "Three wood floating shelves on the wall"),
     ("tv-over-fireplace", "TV over the fireplace", "Empty wall above a fireplace mantel", "TV mounted above the fireplace"),
-    ("porch-handrail", "Front step handrail", "Front step with no railing", "Black metal handrail by the front step"),
+    ("bedroom-tv", "Bedroom TV mount", "Blank bedroom wall above a dresser", "TV mounted above the dresser"),
 ]
 
 
@@ -544,7 +542,7 @@ def area_checker(root):
           <li>{icon("i-tag")}Free, no obligation</li>
           <li>{icon("s-door")}Local to Lexington</li>
         </ul>
-        <p class="area-towns">Lexington · Nicholasville · Georgetown · Versailles · Winchester · Richmond · Paris · <a href="{root}service-areas.html">See all areas</a></p>
+        <p class="area-towns">{" · ".join(f'<a href="{root}service-areas/{t["slug"]}.html">{esc(t["name"])}</a>' for t in TOWNS[:7])} · <a href="{root}service-areas.html">See all areas</a></p>
       </div>
       <div class="area-visual">
         {map_svg(root)}
@@ -581,13 +579,19 @@ def breadcrumb_schema(path, main):
     return '<script type="application/ld+json">' + json.dumps(data, separators=(",", ":")) + "</script>\n"
 
 
-def service_schema(name, description, path, area=None):
+TV_FROM = 99  # owner-confirmed starting price for TV mounting
+
+
+def service_schema(name, description, path, area=None, price_from=None):
     """Service JSON-LD linked to the business entity on the homepage."""
     towns = [area] if area else [f"{t['name']}, KY" for t in TOWNS]
     data = {"@context": "https://schema.org", "@type": "Service", "name": name, "description": description,
             "serviceType": name, "url": page_url(path),
             "provider": {"@type": "HomeAndConstructionBusiness", "@id": f"https://{DOMAIN}/#business", "name": "Busy Beaver Handyman", "telephone": "+1-859-800-5955"},
             "areaServed": [{"@type": "City", "name": t} for t in towns]}
+    if price_from:
+        data["offers"] = {"@type": "Offer", "priceCurrency": "USD",
+                          "priceSpecification": {"@type": "PriceSpecification", "minPrice": price_from, "priceCurrency": "USD"}}
     return '<script type="application/ld+json">' + json.dumps(data, separators=(",", ":")) + "</script>\n"
 
 
@@ -932,9 +936,11 @@ def build_service(s):
   </section>
 """}
 {quote_block(root, f"Get a {s['name']} quote", s["name"], query=f"?service={s['slug']}")}"""
-    render(f"services/{s['slug']}.html", f"{s['title']} | Busy Beaver Handyman",
-           f"{s['intro']} Serving Lexington, Nicholasville, Georgetown and nearby towns. Free estimates from photos.",
-           main, root, cta_query=f"?service={s['slug']}")
+    path = f"services/{s['slug']}.html"
+    desc = f"{s['intro']} Serving Lexington, Nicholasville, Georgetown and nearby towns. Free estimates from photos."
+    schema = service_schema(s["name"], (SEO_META.get(path) or (None, None))[1] or desc, path,
+                            price_from=TV_FROM if s["slug"] == "tv-mounting" else None)
+    render(path, f"{s['title']} | Busy Beaver Handyman", desc, main, root, schema=schema, cta_query=f"?service={s['slug']}")
 
 
 def build_subservice(x):
@@ -945,6 +951,8 @@ def build_subservice(x):
     check = lambda items: "\n".join(f'          <li>{icon("i-check")}{esc(i)}</li>' for i in items)
     price = f'<p class="sub-price">{esc(x["price"])}</p>' if x.get("price") else ""
     if x.get("sections"):
+        if "$99" in x.get("price", ""):
+            x = dict(x, price_from=TV_FROM)
         return build_subservice_custom(x, root, parent, q, check, price)
     blocks = [f"""      <section class="sub-block" aria-labelledby="inc-title">
         <h2 id="inc-title">{esc(x["included_title"])}</h2>
@@ -1024,7 +1032,10 @@ def build_subservice(x):
   </div>
 
 {quote_block(root, f"Get a free estimate for {x['name']}", x["name"], query=q)}"""
-    render(f"services/{x['slug']}.html", f"{x['title']} | Busy Beaver Handyman", x["lede"], main, root, cta_query=q)
+    path = f"services/{x['slug']}.html"
+    schema = service_schema(x["name"], (SEO_META.get(path) or (None, None))[1] or x["lede"], path,
+                            price_from=TV_FROM if "$99" in x.get("price", "") else None)
+    render(path, f"{x['title']} | Busy Beaver Handyman", x["lede"], main, root, schema=schema, cta_query=q)
 
 
 def sub_related(root, x, parent):
@@ -1102,7 +1113,7 @@ def build_subservice_custom(x, root, parent, q, check, price, crumb=None, relate
 
 {cta_band(root, band_title, band_text, q)}"""
     desc = x.get("meta") or x["lede"]
-    schema = service_schema(x.get("service_name", x["name"]), desc, path, area)
+    schema = service_schema(x.get("service_name", x["name"]), desc, path, area, price_from=x.get("price_from"))
     render(path, x.get("seo_title") or f"{x['title']} | Busy Beaver Handyman", desc, main, root, schema=schema, cta_query=q, footer_cta=False)
 
 
@@ -1339,7 +1350,7 @@ def build_property_managers():
         ("Submit a work order", "Use the form below or call. Include the address, what needs doing, photos if you have them, and how we get in."),
         ("Receive an estimate", "We send a clear price for the list before any work starts."),
         ("Schedule the repairs", "Once you approve, we set a time that works for you and your tenants."),
-        ("Get a completion update", "We let you know when the work is done. Anything extra we find, we check with you first."),
+        ("Get an update and an invoice", "We let you know when the work is done and invoice your company. Anything extra we find, we check with you first."),
     ]
     step_html = "\n".join(f'        <li><span class="pm-step-num">{n}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></li>'
                           for n, (t, d) in enumerate(steps, 1))
@@ -1464,14 +1475,14 @@ ABOUT_PROJECTS = [
      "Three wood floating shelves mounted on a wall"),
     ("images/pages/about-tv-over-fireplace.webp", "images/work/compare/tv-over-fireplace-after.webp", "TV Mounting", "TV above a fireplace",
      "TV mounted above a fireplace"),
-    ("images/pages/about-porch-handrail.webp", "images/work/compare/porch-handrail-after.webp", "Outdoor Repairs", "Front step handrail",
-     "Black metal handrail installed by a front step"),
-    ("images/installs/mantel-built-ins-tv.webp", "images/installs/mantel-built-ins-tv.webp", "TV Mounting", "TV between built-ins",
-     "TV mounted above a white mantel between built-in bookshelves"),
-    ("images/pages/about-slat-wall-sconces.webp", "images/pages/about-slat-wall-sconces.webp", "Accent Wall & Lighting", "Slat wall with sconces",
-     "Wood slat accent wall with a mounted TV and two wall sconces"),
+    ("images/installs/gas-fireplace-tv.webp", "images/installs/gas-fireplace-tv.webp", "TV Mounting", "TV above a gas fireplace",
+     "Flat-screen TV mounted on a green wall above a white fireplace mantel"),
+    ("images/installs/slat-wall-tv-hero.webp", "images/installs/slat-wall-tv-hero.webp", "Accent Wall & TV", "Framed TV on a slat wall",
+     "TV in a wood frame mounted on a slat panel wall"),
     ("images/installs/large-living-room-tv.webp", "images/installs/large-living-room-tv.webp", "TV Mounting", "Large living room TV",
      "Large TV mounted on a yellow living room wall"),
+    ("images/installs/wood-panel-wall-tv.webp", "images/installs/wood-panel-wall-tv.webp", "TV Mounting", "TV on a wood-paneled wall",
+     "TV mounted on a wood-paneled basement wall"),
 ]
 
 ABOUT_STEPS = [
@@ -1816,7 +1827,7 @@ def build_our_work():
   </section>"""
     main = page_hero(root, [("Our Work", "")], "Real Work. Real Results.",
                      "Before and after photos from real jobs in homes across Lexington and Central Kentucky.",
-                     eyebrow="Our Work", bg="images/work/slat-wall-sconces.webp", pos="85% 40%", overlay=.58) + video_html + f"""
+                     eyebrow="Our Work", bg="images/work/slat-wall-tv.webp", pos="80% 40%", overlay=.58) + video_html + f"""
 
   <section class="alt" aria-labelledby="installs-title">
     <div class="wrap">
@@ -1992,7 +2003,7 @@ def build_town(t):
   </section>
 
 {quote_block(root, f"Get a quote in {t['name']}", t["name"], town=t["name"])}"""
-    title = f"{t['title']} | Busy Beaver" if louisville else f"{t['title']} | Home Repairs | Busy Beaver"
+    title = f"{t['title']} | Home Repairs | Busy Beaver"
     render(f"service-areas/{t['slug']}.html", title, town_meta(t), main, root)
 
 
@@ -2011,12 +2022,20 @@ def photo_strip(root, photos):
 
 def build_extra_service(x):
     root = "../"
-    parent = SERVICE_BY_SLUG[x["parent"]]
-    q = f"?service={x.get('estimate', x['parent'])}"
+    extra = {e["slug"]: e for e in EXTRA_SERVICES}
+    # The parent can be a main service or another detail page (e.g. flooring hub -> vinyl plank)
+    parent = SERVICE_BY_SLUG.get(x["parent"]) or extra[x["parent"]]
+    top = parent
+    while top["slug"] not in SERVICE_BY_SLUG:
+        top = SERVICE_BY_SLUG.get(top["parent"]) or extra[top["parent"]]
+    q = f"?service={x.get('estimate', top['slug'])}"
     check = lambda items: "\n".join(f'          <li>{icon("i-check")}{esc(i)}</li>' for i in items)
+    pname = parent["name"][:1].upper() + parent["name"][1:]
     crumb = (f'<a href="{root}services.html">Services</a> <span aria-hidden="true">/</span> '
-             f'<a href="{root}services/{parent["slug"]}.html">{esc(parent["name"])}</a> <span aria-hidden="true">/</span> ')
-    build_subservice_custom(x, root, parent, q, check, "", crumb=crumb, related=rel_cards(root, x["related"]), path=f"services/{x['slug']}.html")
+             f'<a href="{root}services/{parent["slug"]}.html">{esc(pname)}</a> <span aria-hidden="true">/</span> ')
+    children = [f"services/{e['slug']}.html" for e in EXTRA_SERVICES if e["parent"] == x["slug"]]
+    paths = list(dict.fromkeys(children + x["related"]))
+    build_subservice_custom(x, root, parent, q, check, "", crumb=crumb, related=rel_cards(root, paths), path=f"services/{x['slug']}.html")
 
 
 def build_city_service(x):
@@ -2028,7 +2047,11 @@ def build_city_service(x):
              f'<a href="{root}service-areas/{t["slug"]}.html">{esc(t["name"])}, KY</a> <span aria-hidden="true">/</span> ')
     x = dict(x, cta_band=x.get("cta_band", (f"Get a free estimate in {t['name']}", "Send a few photos and the address, and we'll get back to you with a clear price.")))
     related = rel_cards(root, x["related"] + [f"service-areas/{t['slug']}.html"])
-    build_subservice_custom(x, root, None, q, check, "", crumb=crumb, related=related,
+    price = ""
+    if x["slug"] == "tv-mounting":
+        x = dict(x, price_from=TV_FROM)
+        price = f'<p class="sub-price">TV mounting starts at ${TV_FROM}. You get the full price before any work begins.</p>'
+    build_subservice_custom(x, root, None, q, check, price, crumb=crumb, related=related,
                             path=f"service-areas/{t['slug']}/{x['slug']}.html", area=f"{t['name']}, KY")
 
 
