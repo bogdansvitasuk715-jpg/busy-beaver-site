@@ -26,6 +26,12 @@ from src.guides import GUIDES
 from src.seo_meta import SEO_META, FAQ_GROUPS
 from src.seo_more import MORE_SERVICES, MORE_PM, MORE_CITY
 from src.seo_final import FINAL_SERVICES, FINAL_CITY
+from src.service_rich import RICH
+
+# Every main service page gets the full layout (job types, why us, steps, reading); TV Mounting keeps its own data
+for _s in SERVICES:
+    for _k, _v in RICH.get(_s["slug"], {}).items():
+        _s.setdefault(_k, _v)
 
 # Towns: the original seven plus the newer ones; extra local copy and FAQs per town
 TOWNS = TOWNS + NEW_TOWNS
@@ -264,6 +270,8 @@ def hero(root, h1, line, crumbs=None, trail=None, photo=None, alt="", pos="50% 5
     any longer intro text from the old header moves into a short paragraph below."""
     first, rest = short_line(line)
     first = first or HERO_FALLBACK
+    if rest and first != HERO_FALLBACK and len(rest) < 70 and len(first) + len(rest) < 180:
+        first, rest = f"{first} {rest}", ""   # a short leftover sentence stays with the line
     has_photo = bool(photo) and (ROOT / photo).exists()
     media = ""
     if has_photo:
@@ -815,7 +823,8 @@ def service_types(root, s):
         items = [(x["icon"], x["name"], x["card"], f"{root}services/{x['slug']}.html") for x in subs]
     elif s.get("types"):
         est = f"{root}{ESTIMATE_PAGE}?service={s['slug']}"
-        items = [(ic, t, d, est) for ic, t, d in s["types"]]
+        items = [(ic, t, d, f"{root}services/{x[3]}.html" if len(x) > 3 and x[3] else est)
+                 for x in s["types"] for ic, t, d in [x[:3]]]
     else:
         return ""
     cards = "\n".join(
@@ -826,8 +835,8 @@ def service_types(root, s):
 
   <section class="alt" aria-labelledby="types-title">
     <div class="wrap">
-      <div class="section-head center"><p class="eyebrow">{icon(s["icon"])}{esc(s["name"])}</p><h2 id="types-title">{esc(s["name"])} for every space.</h2>
-        <p>From a bedroom TV to a full office setup, every install gets the same clean, level, secure work.</p></div>
+      <div class="section-head center"><p class="eyebrow">{icon(s["icon"])}{esc(s["name"])}</p><h2 id="types-title">{esc(s.get("types_title") or s["name"] + " for every space.")}</h2>
+        <p>{esc(s.get("types_sub") or "From a bedroom TV to a full office setup, every install gets the same clean, level, secure work.")}</p></div>
       <ul class="type-grid">
 {cards}
       </ul>
@@ -848,7 +857,40 @@ def service_video(root, s):
   </section>"""
 
 
+def work_folder_photos(slug):
+    """Real job photos dropped into images/work/<service slug>/ show up on that service page automatically."""
+    folder = ROOT / "images" / "work" / slug
+    if not folder.is_dir():
+        return []
+    out = []
+    for f in sorted(folder.iterdir()):
+        if f.suffix.lower() in (".webp", ".jpg", ".jpeg", ".png"):
+            w, h = _img_size(f"images/work/{slug}/{f.name}")
+            title = re.sub(r"^\d+[-_ ]*", "", f.stem).replace("-", " ").replace("_", " ").strip().capitalize()
+            out.append((f"work/{slug}/{f.stem}", w, h, title, title, f.suffix))
+    return out
+
+
 def service_work(root, s):
+    folder = work_folder_photos(s["slug"])
+    if folder:
+        items = "\n".join(
+            f"""        <li><button class="shot photo-shot" type="button" data-full="{root}images/{f}{ext}" data-title="{esc(t)}">
+          <img src="{root}images/{f}{ext}" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}">
+          <span class="shot-caption"><span>{esc(t)}</span><span class="shot-zoom">{icon("i-zoom")}</span></span>
+        </button></li>""" for f, w, h, t, alt, ext in folder)
+        return f"""
+
+  <section class="work" aria-labelledby="svc-work-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="svc-work-title">Recent {esc(s["name"].lower())} jobs.</h2>
+        <p>Real jobs from homes around Lexington. Tap a photo to see it full size.</p></div>
+      <ul class="photo-grid">
+{items}
+      </ul>
+      <div class="work-foot"><a class="btn btn-outline-dark" href="{root}our-work.html">See all our work</a></div>
+    </div>
+  </section>"""
     if s.get("install_photos"):
         grid = install_grid(root)
         sub = "Real TV installs from homes and apartments we've worked in. Tap a photo to see it full size."
@@ -876,7 +918,7 @@ def service_process(s):
     steps = "\n".join(f"        <li><h3>{esc(t)}</h3><p>{esc(d)}</p></li>" for t, d in s["process"])
     return f"""  <section aria-labelledby="how-title">
     <div class="wrap">
-      <div class="section-head center"><h2 id="how-title">How the installation goes</h2><p>No surprises, from the first hole to the last cable.</p></div>
+      <div class="section-head center"><h2 id="how-title">{"How the installation goes" if s["slug"] == "tv-mounting" else "How it goes"}</h2><p>{"No surprises, from the first hole to the last cable." if s["slug"] == "tv-mounting" else "No surprises, from your first photo to the final cleanup."}</p></div>
       <ol class="steps steps-4">
 {steps}
       </ol>
@@ -963,6 +1005,20 @@ def build_service(s):
 {cards}
       </ul>
     </div>
+  </section>
+
+  <section class="alt" aria-labelledby="included-title">
+    <div class="wrap content-grid">
+      <div class="prose">
+        <h2 id="included-title">What's included</h2>
+        <ul class="checklist">
+{checklist}
+        </ul>
+        <h2>How we do it</h2>
+{body}{extra}
+      </div>
+{aside_card(root)}
+    </div>
   </section>"""
     else:
         middle = f"""
@@ -988,8 +1044,7 @@ def build_service(s):
   </section>
 """
     process = "\n\n" + service_process(s)
-    if s.get("why"):  # redesigned page: no dark process cards, reviews near the end, town pills
-        process = ""
+    if s.get("why"):  # full layout: light process steps, reviews near the end, town pills
         pills = "\n".join(f'        <li><a href="{root}service-areas/{t["slug"]}.html">{icon("i-pin")}{esc(t["name"])}</a></li>' for t in TOWNS)
         near = f"""{reviews_section(root)}
 
@@ -1005,7 +1060,7 @@ def build_service(s):
 """
     main = hero + service_types(root, s) + middle + f"""{service_work(root, s)}{process}
 
-{faq_block(faqs, f"{s['name']}: common questions")}{service_video(root, s)}{service_related(root, s)}{link_cards(root, [f"services/{x['slug']}.html" for x in EXTRA_SERVICES if x["parent"] == s["slug"]], f"More {s['name'].lower()} services", "spec-title", "Pages for specific jobs within this service.")}{link_cards(root, [f"service-areas/{x['town']}/{x['slug']}.html" for x in CITY_SERVICES if x["service"] == s["slug"]], f"{s['name']} by town", "local-svc-title", alt=True)}
+{faq_block(faqs, f"{s['name']}: common questions")}{service_video(root, s)}{service_related(root, s)}{link_cards(root, [f"services/{x['slug']}.html" for x in EXTRA_SERVICES if x["parent"] == s["slug"]], f"More {s['name']} services", "spec-title", "Pages for specific jobs within this service.")}{link_cards(root, [f"service-areas/{x['town']}/{x['slug']}.html" for x in CITY_SERVICES if x["service"] == s["slug"]], f"{s['name']} by town", "local-svc-title", alt=True)}
 
 {near}
 {"" if any(x["parent"] == s["slug"] for x in SUBSERVICES) else f"""  <section class="alt" aria-labelledby="more-title">
