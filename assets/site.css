@@ -1314,6 +1314,6 @@
   .icon-btn:hover { background: var(--white); color: var(--choc); border-color: var(--white); }
   .cmp-panel { background: var(--choc); }
   .hero + section { padding-top: clamp(24px, 4vw, 56px); }
-  .hero.has-media .hero-media { aspect-ratio: 1 / 1; max-height: 560px; }
+  .hero.has-media .hero-media { aspect-ratio: 4 / 3; max-height: 560px; }
   @media (max-width: 860px) { .hero.has-media .hero-media { aspect-ratio: 16 / 10; } }
   @media (max-width: 900px) { .featured-work .cmp { aspect-ratio: 4 / 3; } }

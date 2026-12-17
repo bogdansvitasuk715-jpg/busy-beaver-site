@@ -135,7 +135,7 @@ def service_cards(root, slugs=None):
     items = []
     for s in (SERVICE_BY_SLUG[x] for x in slugs) if slugs else SERVICES:
         has_img = (ROOT / "images" / "services" / f"{s['slug']}.webp").exists()
-        photo = (f'<img class="card-photo" src="{root}images/services/{s["slug"]}.webp" width="1536" height="1024" loading="lazy" alt="">' if has_img
+        photo = (f'<img class="card-photo" src="{root}images/services/{s["slug"]}.webp" width="1320" height="812" loading="lazy" alt="">' if has_img
                  else f'<span class="card-photo card-photo-empty">{icon(s["icon"])}</span>')
         items.append(
             f'        <li><a class="service-card has-photo" href="{root}services/{s["slug"]}.html">{photo}'
@@ -165,7 +165,7 @@ def service_tiles(root):
         rows.append((n, ic, f"{root}{href}", ph or (auto if (ROOT / auto).exists() else None)))
     items = []
     for name, ic, href, ph in rows:
-        photo = (f'<img class="svc-tile-photo" src="{root}{ph}" width="1536" height="1024" loading="lazy" decoding="async" alt="">' if ph
+        photo = (f'<img class="svc-tile-photo" src="{root}{ph}" width="1320" height="812" loading="lazy" decoding="async" alt="">' if ph
                  else f'<span class="svc-tile-photo svc-tile-empty">{icon(ic)}</span>')
         items.append(f'        <li><a class="svc-tile" href="{href}">{photo}'
                      f'<span class="svc-tile-bar"><span class="svc-tile-icon">{icon(ic)}</span>'
@@ -246,7 +246,7 @@ ESTIMATE = ("Get a Free Estimate", "#quote")
 HERO_FALLBACK = "Free estimates across Lexington and Central Kentucky."
 
 
-def short_line(text, limit=120):
+def short_line(text, limit=150):
     """Hero line: the whole lede when it is short, else its first sentence. Returns (line or None, rest)."""
     text = " ".join(text.split())
     if len(text) <= limit:
@@ -762,8 +762,8 @@ def build_home():
     main = "\n\n".join([
         hero(root, "Reliable Handyman Services in Central Kentucky",
              "Repairs, installs and upkeep for homes and businesses, with a clear price first.",
-             photo="images/pages/services.webp", pos="60% 40%",
-             alt="Busy Beaver handyman mounting a TV in a bright living room"),
+             photo="images/services/tv-mounting.webp", pos="50% 50%",
+             alt="Wall-mounted TV above a floating wood console"),
         featured_projects(root),
         f"""  <section id="services" aria-labelledby="services-title">
     <div class="wrap">
@@ -799,7 +799,7 @@ def build_services_hub():
       </div>""" for name, sub, slugs in SERVICE_GROUPS)
     main = page_hero(root, [("Services", "")], "Expert Help for Your Home.",
                      "From small repairs to professional installations, Busy Beaver makes home maintenance simple.",
-                     eyebrow="Professional Handyman Services", bg="images/pages/services.webp", pos="50% 30%") + f"""
+                     eyebrow="Professional Handyman Services", bg="images/services/general-repairs.webp", pos="50% 50%") + f"""
 
   <section aria-label="Our services">
     <div class="wrap svc-groups">
@@ -1615,7 +1615,7 @@ def build_about():
     team = "images/services/general-repairs.webp"   # stand-in photo (no mascot or van branding)
     # "Our story" photo: the owner's photo goes in images/pages/about-who.webp; until then the team photo stands in.
     who = "images/pages/about-who.webp" if (ROOT / "images/pages/about-who.webp").exists() else team
-    who_alt = "Handyman fastening a stair handrail bracket"
+    who_alt = "Adjusting a cabinet door hinge with a screwdriver"
     ww, wh = _img_size(who, (1536, 1024))
 
     cards = "\n".join(f"""        <li><button class="type-card about-card" type="button" data-modal="approach-{i}" aria-haspopup="dialog">
