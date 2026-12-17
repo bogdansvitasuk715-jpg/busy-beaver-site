@@ -65,6 +65,8 @@ def esc(text):
 
 
 def icon(sym, cls=""):
+    if not cls and sym.startswith("i-check"):
+        cls = "ic-check"   # check marks are green everywhere
     c = f' class="{cls}"' if cls else ""
     return f'<svg{c} aria-hidden="true"><use href="#{sym}"/></svg>'
 
@@ -767,6 +769,7 @@ def home_hero(root):
     <img class="home-hero-bg" src="{root}images/pages/home-hero.webp" srcset="{root}images/pages/home-hero-900.webp 900w, {root}images/pages/home-hero.webp 1672w" sizes="100vw" width="1672" height="941" fetchpriority="high" alt="">
     <div class="wrap home-hero-grid">
       <div class="home-hero-copy">
+        <p class="home-hero-badge"><span class="home-hero-dot"></span>Serving Lexington &amp; Central Kentucky</p>
         <h1>Reliable <span class="accent">Handyman Services</span> in Central Kentucky</h1>
         <p class="home-hero-line">Repairs, installs and upkeep for homes and businesses across Lexington, with a clear price before we start.</p>
         <div class="home-hero-actions">

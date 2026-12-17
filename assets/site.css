@@ -5,8 +5,10 @@
     --brown: #A84F10;       /* deep orange: icons, links, accents on light */
     --yellow: #F08C3C;      /* bright orange: accents on navy, stars */
     --yellow-hi: #F5A363;
-    --sage-deep: #CF6620;   /* orange primary buttons */
-    --sage-deeper: #B4561A;
+    --sage-deep: #DB7426;   /* orange primary buttons */
+    --sage-deeper: #C2611A;
+    --green: #5CC77A;       /* check marks on dark */
+    --green-ink: #2E9A55;   /* check marks on light */
     --sage-tint: #FCEFE3;
     --cream: #F8F8F6;       /* soft white page background */
     --cream-2: #F1F2F4;     /* alternate band */
@@ -1333,7 +1335,7 @@
   .btn-ghost svg { color: var(--yellow); }
   .home-hero-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; color: rgba(255,255,255,.88); font-size: .93rem; font-weight: 600; }
   .home-hero-facts li { display: inline-flex; align-items: center; gap: 7px; }
-  .home-hero-facts svg { width: 16px; height: 16px; color: var(--yellow); flex: none; }
+  .home-hero-facts svg { width: 16px; height: 16px; flex: none; }
   .home-hero-card { background: var(--white); color: var(--ink); border-radius: 18px; padding: clamp(24px, 3vw, 34px); box-shadow: 0 24px 60px rgba(10,16,28,.35); }
   .home-hero-card h2 { font-size: clamp(1.4rem, 2vw, 1.7rem); margin-bottom: 8px; }
   .home-hero-card-sub { color: var(--ink-2); margin: 0 0 22px; line-height: 1.55; }
@@ -1351,3 +1353,13 @@
     .home-hero-actions .btn { width: 100%; }
     .home-hero-facts { flex-direction: column; gap: 8px; }
   }
+
+  /* Green check marks (on light and on dark) */
+  svg.ic-check, .side-card li svg.ic-check { color: var(--green-ink); }
+  .home-hero svg.ic-check, .site-footer svg.ic-check, .cta-band svg.ic-check, .mobile-bar svg.ic-check { color: var(--green); }
+  /* Homepage hero badge */
+  .home-hero-badge { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 26px; padding: 8px 16px; border-radius: 999px;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.28); color: var(--white);
+    font-family: var(--font-head); font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(4px); }
+  .home-hero-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(92,199,122,.25); flex: none; }
+  @media (max-width: 520px) { .home-hero-badge { font-size: .72rem; margin-bottom: 20px; } }
