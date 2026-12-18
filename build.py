@@ -1038,7 +1038,7 @@ def service_photo(slug):
     return "images/pages/home-hero.webp"
 
 
-def svc_hero(root, h1, line, trail, kicker, photo, variant="", credit=""):
+def svc_hero(root, h1, line, trail, kicker, photo, variant="", credit="", h1_html=None):
     """Service page top: full-width photo with a blue tint, breadcrumbs, kicker, headline, two buttons."""
     first, rest = short_line(line, limit=240)
     first = first or HERO_FALLBACK
@@ -1054,7 +1054,7 @@ def svc_hero(root, h1, line, trail, kicker, photo, variant="", credit=""):
     <div class="wrap svc-hero-inner">
       <nav class="breadcrumb svc-crumbs" aria-label="Breadcrumb">{trail}</nav>
       <p class="svc-kicker">{esc(kicker)}</p>
-      <h1>{esc(h1)}</h1>
+      <h1>{h1_html or esc(h1)}</h1>
       <p class="svc-hero-line">{esc(first)}</p>
       <div class="home-hero-actions">
         <a class="btn btn-primary btn-lg" href="#quote">Get a Free Estimate</a>
@@ -1727,6 +1727,12 @@ ABOUT_PROJECTS = [
      "TV mounted on a wood-paneled basement wall"),
 ]
 
+# Short promises under the value cards. Only things that are true for every job.
+ABOUT_CHECKS = [
+    "Free estimates from photos", "Clear price before we start", "We usually reply the same day",
+    "Homes, rentals and businesses", "We clean up before we leave", "Locally owned in Lexington, KY",
+]
+
 ABOUT_STEPS = [
     ("Tell Us About Your Project", "Send us a description of what you need, along with a few photos if available."),
     ("Get a Clear Estimate", "We'll review your project, discuss the details, and provide an upfront estimate."),
@@ -1783,10 +1789,26 @@ def build_about():
                .replace('Reviews</p>', 'Customer reviews</p>', 1)
                .replace('What Our Customers Say.</h2>', 'What Our Customers Say</h2>', 1))
 
-    main = page_hero(root, [("About", "")], "Local People. Quality Work. Honest Service.",
-                     "We're a locally owned handyman team serving Lexington and Central Kentucky.",
-                     bg="images/services/lights-and-fixtures.webp", pos="50% 40%",
-                     h1_html='Local People. <span class="accent">Quality Work.</span> Honest Service.') + f"""
+    hero_bg = "images/pages/about-hero.webp" if (ROOT / "images/pages/about-hero.webp").exists() else "images/pages/blog.webp"
+    checks = "\n".join(f"          <li>{icon('i-check')}{esc(t)}</li>" for t in ABOUT_CHECKS)
+    main = svc_hero(root, "Local People. Quality Work. Honest Service.",
+                    "We're a locally owned handyman team in Lexington, fixing, installing and maintaining homes and rental properties across Central Kentucky.",
+                    crumb_trail(root, [("About", "")]), "About Busy Beaver", hero_bg,
+                    h1_html='Local People. <span class="accent">Quality Work.</span> Honest Service.') + f"""
+
+  <section class="about-quick-sec" aria-label="Busy Beaver in short">
+    <div class="wrap">
+      <div class="about-quick rv">
+        <p class="about-quick-label">In short</p>
+        <p>Busy Beaver Handyman is a locally owned handyman team based in Lexington, Kentucky. We take care of repairs, installations and upkeep for homeowners, renters, landlords, property managers and small businesses across Central Kentucky. Send us your list with a few photos and we'll reply with a clear price, usually the same day.</p>
+        <div class="about-quick-actions">
+          <a class="btn btn-primary" data-tel href="#">{icon("i-phone")}Call <span data-phone></span></a>
+          <a class="btn btn-outline-dark" href="sms:{PHONE_TEL}">{icon("i-chat")}Text us</a>
+          <a class="btn btn-outline-dark" href="#quote">Get a Free Estimate</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="about-sec about-who" aria-labelledby="about-title">
     <div class="wrap about-who-grid">
@@ -1809,6 +1831,9 @@ def build_about():
       <div class="section-head center rv"><p class="eyebrow">Our values</p><h2 id="approach-title">What You Can Expect From Us</h2></div>
       <ul class="type-grid type-grid-4 about-cards">
 {cards}
+      </ul>
+      <ul class="about-checks rv">
+{checks}
       </ul>
     </div>
 {modals}
