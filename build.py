@@ -625,6 +625,9 @@ def service_schema(name, description, path, area=None, price_from=None):
     return '<script type="application/ld+json">' + json.dumps(data, separators=(",", ":")) + "</script>\n"
 
 
+CSS_VER = __import__("hashlib").md5((ROOT / "assets/site.css").read_bytes()).hexdigest()[:8]   # cache-buster for site.css
+
+
 def render(path, title, description, main, root, schema="", noindex=False, cta_query="", minimal=False, footer_cta=True, head_first=""):
     if path in SEO_META:
         title, description = SEO_META[path][0], SEO_META[path][1] or description
@@ -649,7 +652,7 @@ def render(path, title, description, main, root, schema="", noindex=False, cta_q
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="stylesheet" href="{root}assets/site.css?v={CSS_VER}">
 {schema}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

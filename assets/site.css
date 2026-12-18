@@ -3,10 +3,10 @@
     --choc: #1C2638;        /* deep navy: header, footer, headings */
     --choc-2: #263248;      /* raised surfaces on navy */
     --brown: #A84F10;       /* deep orange: icons, links, accents on light */
-    --yellow: #F08C3C;      /* bright orange: accents on navy, stars */
-    --yellow-hi: #F5A363;
-    --sage-deep: #E5832D;   /* bright orange primary buttons */
-    --sage-deeper: #D7741F;
+    --yellow: #FF8A2A;      /* bright orange: accents on navy, stars */
+    --yellow-hi: #FF9B45;
+    --sage-deep: #F27A1A;   /* vivid orange primary buttons */
+    --sage-deeper: #DE6A0E;
     --green: #86D68B;       /* check marks on dark */
     --green-ink: #2E9A55;   /* check marks on light */
     --sage-tint: #FCEFE3;
@@ -1368,8 +1368,8 @@
   .btn { transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .2s, border-color .2s, color .2s; }
   .btn:hover { transform: translateY(-2px); }
   .btn:active { transform: translateY(0); }
-  .btn-primary, .btn-yellow, .site-header .btn-primary, .mobile-bar .btn-primary, .site-footer .btn-primary { box-shadow: 0 6px 16px rgba(229,131,45,.28); }
-  .btn-primary:hover, .btn-yellow:hover, .site-header .btn-primary:hover, .site-footer .btn-primary:hover { box-shadow: 0 12px 26px rgba(229,131,45,.4); }
+  .btn-primary, .btn-yellow, .site-header .btn-primary, .mobile-bar .btn-primary, .site-footer .btn-primary { box-shadow: 0 6px 16px rgba(242,122,26,.35); }
+  .btn-primary:hover, .btn-yellow:hover, .site-header .btn-primary:hover, .site-footer .btn-primary:hover { box-shadow: 0 12px 26px rgba(242,122,26,.48); }
   .btn-ghost:hover, .btn-outline-dark:hover, .btn-outline:hover { box-shadow: 0 10px 22px rgba(10,16,40,.22); }
   .mobile-bar .btn:hover { transform: none; }
   @media (prefers-reduced-motion: reduce) { .btn, .btn:hover { transition: none; transform: none; } }
