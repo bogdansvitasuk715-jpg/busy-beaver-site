@@ -5,9 +5,8 @@
     --brown: #A84F10;       /* deep orange: icons, links, accents on light */
     --yellow: #F08C3C;      /* bright orange: accents on navy, stars */
     --yellow-hi: #F5A363;
-    --sage-deep: #8BC953;   /* salad green primary buttons */
-    --btn-ink: #1C2638;     /* text on primary buttons */
-    --sage-deeper: #7AB944;
+    --sage-deep: #DB7426;   /* orange primary buttons */
+    --sage-deeper: #C2611A;
     --green: #5CC77A;       /* check marks on dark */
     --green-ink: #2E9A55;   /* check marks on light */
     --sage-tint: #FCEFE3;
@@ -1110,16 +1109,16 @@
   .btn { min-height: 52px; padding: 0 26px; border-radius: 12px; border-width: 1.5px; font-family: var(--font-head); font-weight: 700; letter-spacing: -0.005em; box-shadow: none; }
   .btn-lg { min-height: 58px; padding: 0 32px; font-size: 1.05rem; }
   .btn-sm { min-height: 44px; padding: 0 18px; font-size: .94rem; }
-  .btn-primary, .btn-yellow, .btn-dark { background: var(--sage-deep); color: var(--btn-ink); border-color: var(--sage-deep); box-shadow: none; }
-  .btn-primary:hover, .btn-yellow:hover, .btn-dark:hover { background: var(--sage-deeper); border-color: var(--sage-deeper); color: var(--btn-ink); }
+  .btn-primary, .btn-yellow, .btn-dark { background: var(--sage-deep); color: var(--white); border-color: var(--sage-deep); box-shadow: none; }
+  .btn-primary:hover, .btn-yellow:hover, .btn-dark:hover { background: var(--sage-deeper); border-color: var(--sage-deeper); color: var(--white); }
   .btn-yellow:active, .btn-primary:active { transform: translateY(1px); box-shadow: none; }
   .btn-outline-dark { border-color: rgba(28,38,56,.35); color: var(--choc); background: transparent; }
   .btn-outline-dark:hover { border-color: var(--choc); background: var(--choc); color: var(--white); }
   .btn-outline { border-color: rgba(255,255,255,.45); color: var(--white); }
   .btn svg { width: 18px; height: 18px; }
   /* On the charcoal header, mobile bar and footer the action uses the lighter sage */
-  .site-header .btn-primary, .mobile-bar .btn-primary, .site-footer .btn-primary { background: var(--sage-deep); border-color: var(--sage-deep); color: var(--btn-ink); }
-  .site-header .btn-primary:hover, .mobile-bar .btn-primary:hover, .site-footer .btn-primary:hover { background: var(--sage-deeper); border-color: var(--sage-deeper); color: var(--btn-ink); }
+  .site-header .btn-primary, .mobile-bar .btn-primary, .site-footer .btn-primary { background: var(--sage-deep); border-color: var(--sage-deep); color: var(--white); }
+  .site-header .btn-primary:hover, .mobile-bar .btn-primary:hover, .site-footer .btn-primary:hover { background: var(--sage-deeper); border-color: var(--sage-deeper); color: var(--white); }
 
   /* Header */
   .site-header { background: var(--choc); }
@@ -1250,7 +1249,7 @@
   @media (max-width: 520px) { .cta-actions, .cta-actions .btn { width: 100%; } }
   .estimate-cta .btn-yellow, .estimate-cta .btn-outline-dark { border-radius: 12px; }
   .sub-cta { background: var(--choc); }
-  .sub-cta .btn-yellow { background: var(--sage-deep); border-color: var(--sage-deep); color: var(--btn-ink); }
+  .sub-cta .btn-yellow { background: var(--yellow); border-color: var(--yellow); color: var(--choc); }
 
   /* Footer */
   .site-footer { background: var(--choc); color: var(--on-choc-2); }
@@ -1286,7 +1285,7 @@
   .est-bar li.on { background: var(--brown); }
   .est-tile:has(input:checked) { background: var(--sage-tint); border-color: var(--brown); }
   .est-tile-check { color: var(--white); }
-  .est-next, .est-submit { background: var(--sage-deep); color: var(--btn-ink); }
+  .est-next, .est-submit { background: var(--sage-deep); color: var(--white); }
   .est-next:hover, .est-submit:hover { background: var(--sage-deeper); }
   .est input:focus, .est select:focus, .est textarea:focus, .field input:focus, .field textarea:focus, .field select:focus { box-shadow: 0 0 0 3px rgba(207,102,32,.25); border-color: var(--brown); }
 
