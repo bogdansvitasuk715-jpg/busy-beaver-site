@@ -26,6 +26,7 @@ from src.guides import GUIDES
 from src.seo_meta import SEO_META, FAQ_GROUPS
 from src.seo_more import MORE_SERVICES, MORE_PM, MORE_CITY
 from src.seo_final import FINAL_SERVICES, FINAL_CITY
+from src.seo_city_more import CITY_MORE
 from src.service_rich import RICH
 from src.town_photos import TOWN_PHOTOS
 
@@ -42,7 +43,7 @@ for _t in TOWNS:
     _t["faqs"] = list(_t.get("faqs", [])) + _x.get("faqs", [])
 POSTS = POSTS + GUIDES
 EXTRA_SERVICES = EXTRA_SERVICES + MORE_SERVICES + FINAL_SERVICES
-CITY_SERVICES = CITY_SERVICES + MORE_CITY + FINAL_CITY
+CITY_SERVICES = CITY_SERVICES + MORE_CITY + FINAL_CITY + CITY_MORE
 PM_SERVICES = PM_SERVICES + MORE_PM
 
 ROOT = Path(__file__).parent
