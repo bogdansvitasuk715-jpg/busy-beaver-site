@@ -20,4 +20,5 @@ TOWN_PHOTOS = {
     'berea-ky': {"title": "BooneTavernBerea", "author": "Parkerdr", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0", "source_url": "https://commons.wikimedia.org/wiki/File:BooneTavernBerea.jpg", "site": "Wikimedia Commons"},
     'mount-sterling-ky': {"title": "Downtown Mount Sterling, Kentucky", "author": "Publichall", "license": "Public domain", "license_url": "", "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Mount_Sterling,_Kentucky.JPG", "site": "Wikimedia Commons"},
     'louisville-ky': {"title": "Downtown Louisville at Dusk", "author": "Scott Oves", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0", "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Louisville_at_Dusk.jpg", "site": "Wikimedia Commons"},
+    'harrodsburg-ky': {"title": "Main Street — Harrodsburg, Kentucky", "author": "Christopher L. Riley", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "source_url": "https://commons.wikimedia.org/wiki/File:Main_Street_%E2%80%94_Harrodsburg,_Kentucky.jpg", "site": "Wikimedia Commons"},
 }
