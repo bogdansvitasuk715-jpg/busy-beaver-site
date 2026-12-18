@@ -1675,3 +1675,15 @@
     .wwd-tiles .svc-tile-name { font-size: .88rem; }
     .wwd-tiles .svc-tile-icon { display: none; }
     .wwd-tiles .svc-tile-go { width: 26px; height: 26px; } }
+
+  /* Text logo: "Busy Beaver" over "— HANDYMAN —" */
+  .logo-text { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; text-decoration: none; color: var(--white); margin-right: auto; }
+  .logo-text .logo-name { font-family: var(--font-head); font-weight: 800; font-size: 31px; letter-spacing: -0.01em; color: var(--white); white-space: nowrap; }
+  .logo-text .logo-sub { display: flex; align-items: center; gap: 9px; margin-top: 5px; font-family: var(--font-head); font-weight: 700; font-size: 10.5px; letter-spacing: .42em; text-transform: uppercase; color: rgba(255,255,255,.88); padding-left: .42em; }
+  .logo-text .logo-sub::before, .logo-text .logo-sub::after { content: ""; width: 24px; height: 2px; border-radius: 2px; background: var(--sage-deep); }
+  .logo-text:hover .logo-name { color: var(--white); }
+  .logo-text-lg { margin: 0 0 18px; align-items: flex-start; }
+  .logo-text-lg .logo-name { font-size: 38px; }
+  .logo-text-lg .logo-sub { font-size: 12px; }
+  @media (max-width: 980px) { .logo-text .logo-name { font-size: 27px; } .logo-text .logo-sub { font-size: 9.5px; gap: 7px; } .logo-text .logo-sub::before, .logo-text .logo-sub::after { width: 20px; } }
+  .est-header .logo-text .logo-name { font-size: 25px; }
