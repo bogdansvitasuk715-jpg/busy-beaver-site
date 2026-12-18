@@ -1697,3 +1697,4 @@
   .logo-text-lg .logo-sub::before, .logo-text-lg .logo-sub::after { width: 26px; }
   @media (max-width: 980px) { .logo-text .logo-name { font-size: 36px; } .logo-text .logo-sub { font-size: 9.5px; gap: 7px; } .logo-text .logo-sub::before, .logo-text .logo-sub::after { width: 17px; } }
   .est-header .logo-text .logo-name { font-size: 32px; }
+  @font-face { font-family: "Bebas Neue"; font-style: normal; font-weight: 400; font-display: block; src: url("fonts/bebas-neue-400.woff2") format("woff2"); }
