@@ -87,14 +87,15 @@
     const lbCap = document.getElementById("lightbox-caption");
     const lbCount = document.getElementById("lb-count");
     let current = 0;
+    let pool = shots;   // only the photos the gallery filter is showing
     const unzoom = () => { lbImg.classList.remove("zoomed"); lbImg.style.transformOrigin = "50% 50%"; };
     const show = i => {
-      current = (i + shots.length) % shots.length;
-      const s = shots[current];
+      current = (i + pool.length) % pool.length;
+      const s = pool[current];
       unzoom(); lbImg.style.animation = "none"; void lbImg.offsetWidth; lbImg.style.animation = "";
       lbImg.src = s.dataset.full; lbImg.alt = s.querySelector("img").alt;
       lbCap.textContent = s.dataset.title;
-      lbCount.textContent = `${current + 1} of ${shots.length} · Tap the photo to zoom`;
+      lbCount.textContent = `${current + 1} of ${pool.length} · Tap the photo to zoom`;
     };
     const setOrigin = e => {
       const r = lbImg.getBoundingClientRect();
@@ -102,14 +103,31 @@
     };
     lbImg.addEventListener("click", e => { e.stopPropagation(); if (lbImg.classList.contains("zoomed")) { unzoom(); return; } setOrigin(e); lbImg.classList.add("zoomed"); });
     lbImg.addEventListener("pointermove", e => { if (lbImg.classList.contains("zoomed") && e.pointerType === "mouse") setOrigin(e); });
-    shots.forEach((s, i) => s.addEventListener("click", () => { show(i); lb.showModal(); }));
+    shots.forEach(s => s.addEventListener("click", () => {
+      pool = shots.filter(x => !x.closest("[hidden]"));
+      show(pool.indexOf(s)); lb.showModal();
+    }));
     lb.addEventListener("click", e => {
       const a = e.target.closest("[data-lb]")?.dataset.lb;
       if (a === "prev") show(current - 1); else if (a === "next") show(current + 1);
       else if (a === "close" || e.target === lb || e.target.classList.contains("lb-stage")) lb.close();
     });
     lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(current - 1); if (e.key === "ArrowRight") show(current + 1); });
-    lb.addEventListener("close", () => { unzoom(); shots[current].focus(); });
+    lb.addEventListener("close", () => { unzoom(); pool[current].focus(); });
+  }
+
+  // Our Work: filter chips above the photo gallery
+  const wfChips = [...document.querySelectorAll(".wf-chip")];
+  if (wfChips.length) {
+    const items = [...document.querySelectorAll(".wg-item")];
+    const count = document.querySelector("[data-wf-count]"), label = document.querySelector("[data-wf-label]");
+    wfChips.forEach(chip => chip.addEventListener("click", () => {
+      const f = chip.dataset.filter;
+      wfChips.forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+      let n = 0;
+      items.forEach(it => { const on = f === "all" || it.dataset.tags.split(" ").includes(f); it.hidden = !on; if (on) n++; });
+      count.textContent = n; label.textContent = chip.textContent;
+    }));
   }
 
   // ZIP check: tells visitors if we serve them, then opens the quote form with the town filled in

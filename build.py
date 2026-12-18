@@ -27,6 +27,7 @@ from src.seo_meta import SEO_META, FAQ_GROUPS
 from src.seo_more import MORE_SERVICES, MORE_PM, MORE_CITY
 from src.seo_final import FINAL_SERVICES, FINAL_CITY
 from src.service_rich import RICH
+from src.town_photos import TOWN_PHOTOS
 
 # Every main service page gets the full layout (job types, why us, steps, reading); TV Mounting keeps its own data
 for _s in SERVICES:
@@ -93,37 +94,29 @@ def main_nav(root):
         f'          <div class="drop-col"><p class="drop-head">{esc(name)}</p>\n'
         + "\n".join(f'            <a class="drop-plain" href="{root}services/{x}.html">{esc(SERVICE_BY_SLUG[x]["name"])}</a>' for x in slugs)
         + "\n          </div>" for name, _sub, slugs in SERVICE_GROUPS)
-    services = (f'          <div class="drop-cols">\n{cols}\n          </div>\n'
+    biz = (f'          <div class="drop-col"><p class="drop-head">For businesses</p>\n'
+           f'            <a class="drop-plain" href="{root}property-managers.html">Property Managers</a>\n'
+           f'            <a class="drop-plain" href="{root}property-managers.html#pm-services">What we handle</a>\n'
+           f'            <a class="drop-plain" href="{root}request-estimate.html">Send a work order</a>\n          </div>')
+    services = (f'          <div class="drop-cols drop-cols-4">\n{cols}\n{biz}\n          </div>\n'
                 f'          <a class="drop-all" href="{root}services.html">See all services</a>')
-    towns = "\n".join(f'            <a class="drop-plain" href="{root}service-areas/{t["slug"]}.html">{esc(t["name"])}</a>' for t in TOWNS)
-    areas = f'          <div class="drop-grid2">\n{towns}\n          </div>\n          <a class="drop-all" href="{root}service-areas.html">Map and all service areas</a>'
-    posts = sorted(POSTS, key=lambda p: p["date"], reverse=True)[:4]
-    blog = nav_links(root, [(f'blog/{x["slug"]}.html', x["title"], "") for x in posts]) + f'\n          <a class="drop-all" href="{root}blog.html">All articles</a>'
+    plain = lambda items: "\n".join(f'          <a class="drop-plain" href="{root}{h}">{esc(t)}</a>' for h, t in items)
+    def link(href, label, cls="nav-top"):
+        return f'      <div class="nav-item nav-item-plain"><a class="{cls}" href="{root}{href}">{label}</a></div>'
     return "\n".join([
         '<nav class="nav" aria-label="Main">',
         item("services.html", "Services", services, wide=True),
-        item("our-work.html", "Our Work", nav_links(root, [
-            ("our-work.html#videos-title", "Videos", "Watch a full install, sped up"),
-            ("our-work.html#installs-title", "TV installs", "Photos of recent TV mounting jobs"),
-            ("our-work.html#ba-title", "Before & after", "Repairs, painting and more"),
+        link("our-work.html", "Our Work"),
+        link("service-areas.html", "Service Areas"),
+        item("about.html", "About", plain([
+            ("about.html", "About us"),
+            ("about.html#approach-title", "Our approach"),
+            ("index.html#reviews", "Reviews"),
+            ("faq.html", "FAQ"),
+            ("contact.html", "Contact"),
         ])),
-        item("property-managers.html", "Property Managers", nav_links(root, [
-            ("property-managers.html#pm-services", "What we handle", "Turnovers, repairs and make-ready work"),
-            ("property-managers.html#pm-how", "How work orders work", "From your request to the finished job"),
-            ("request-estimate.html", "Send a work order", "Takes about 2 minutes"),
-        ])),
-        item("service-areas.html", "Service Areas", areas),
-        item("about.html", "About", nav_links(root, [
-            ("about.html#about-title", "Who we are", "Locally owned, based in Lexington"),
-            ("about.html#approach-title", "Our approach", "How we work in your home"),
-            ("index.html#reviews", "Reviews", "What our customers say"),
-            ("faq.html", "FAQ", "Answers to common questions"),
-        ])),
-        item("blog.html", "Blog", blog),
-        item("contact.html", "Contact", nav_links(root, [
-            ("request-estimate.html", "Get a free estimate", "Tell us the job and add photos"),
-            ("contact.html#message", "Send a message", "Questions about anything else"),
-        ])),
+        link("blog.html", "Blog"),
+        '      <div class="nav-item nav-item-plain"><a class="nav-top nav-estimate" href="#quote">Get a Free Estimate</a></div>',
         "    </nav>",
     ])
 
@@ -626,6 +619,7 @@ def service_schema(name, description, path, area=None, price_from=None):
 
 
 CSS_VER = __import__("hashlib").md5((ROOT / "assets/site.css").read_bytes()).hexdigest()[:8]   # cache-buster for site.css
+JS_VER = __import__("hashlib").md5((ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
 
 
 def render(path, title, description, main, root, schema="", noindex=False, cta_query="", minimal=False, footer_cta=True, head_first=""):
@@ -669,7 +663,7 @@ def render(path, title, description, main, root, schema="", noindex=False, cta_q
         script = "site.js"
     doc = (head + part("sprite.html") + "\n" + header + "\n<main id=\"main\">\n"
            + main + "\n</main>\n\n" + footer
-           + f'\n<script src="{root}assets/{script}"></script>\n</body>\n</html>\n')
+           + f'\n<script src="{root}assets/{script}{"?v=" + JS_VER if script == "site.js" else ""}"></script>\n</body>\n</html>\n')
     doc = doc.replace("{{root}}", root)
     # Clean look: no small labels above headings
     doc = re.sub(r'\n[ \t]*<p class="(?:eyebrow|split-pill|cmp-eyebrow|ph-eyebrow)\b[^"]*"[^>]*>.*?</p>', "", doc)
@@ -1036,14 +1030,16 @@ def service_photo(slug):
     return "images/pages/home-hero.webp"
 
 
-def svc_hero(root, h1, line, trail, kicker, photo):
+def svc_hero(root, h1, line, trail, kicker, photo, variant="", credit=""):
     """Service page top: full-width photo with a blue tint, breadcrumbs, kicker, headline, two buttons."""
     first, rest = short_line(line, limit=240)
     first = first or HERO_FALLBACK
     w, hgt = _img_size(photo, (1320, 812))
     intro = f'\n  <div class="hero-intro"><div class="wrap"><p>{esc(rest)}</p></div></div>' if rest else ""
-    return f"""  <div class="svc-hero">
-    <img class="svc-hero-bg" src="{root}{photo}" width="{w}" height="{hgt}" fetchpriority="high" alt="">
+    cls = f"svc-hero svc-hero--{variant}" if variant else "svc-hero"
+    credit_html = f'\n    <p class="photo-credit">{credit}</p>' if credit else ""
+    return f"""  <div class="{cls}">
+    <img class="svc-hero-bg" src="{root}{photo}" width="{w}" height="{hgt}" fetchpriority="high" alt="">{credit_html}
     <div class="wrap svc-hero-inner">
       <nav class="breadcrumb svc-crumbs" aria-label="Breadcrumb">{trail}</nav>
       <p class="svc-kicker">{esc(kicker)}</p>
@@ -1371,7 +1367,7 @@ def build_areas_hub():
     map_html = f'<figure class="map" style="margin:0">{map_svg(root)}<figcaption>Simplified map. Tap a town to see its page.</figcaption></figure>'
     main = svc_hero(root, "Your Local Handyman, Wherever You Call Home.",
                     "Professional handyman services in Lexington and surrounding Central Kentucky communities.",
-                    crumb_trail(root, [("Service Areas", "")]), "Proudly serving Central Kentucky", "images/pages/service-areas.webp") + f"""
+                    crumb_trail(root, [("Service Areas", "")]), "Proudly serving Central Kentucky", "images/pages/service-areas.webp", variant="green") + f"""
 
   <section aria-labelledby="towns-title">
     <div class="wrap area-grid">
@@ -2053,6 +2049,54 @@ VIDEOS = [
 ]
 
 
+# Our Work gallery: one card per real job. (thumbnail, full-size image, w, h, filter tags, title, alt)
+# Before & after jobs show the finished photo as the thumbnail and open the side-by-side image.
+WORK_GALLERY = [
+    ("installs/gas-fireplace-tv", "installs/gas-fireplace-tv", 900, 1200, ["tv"], "TV above a gas fireplace",
+     "Flat-screen TV mounted on a green wall above a white fireplace mantel"),
+    ("work/compare/tv-over-fireplace-after", "work/tv-over-fireplace", 638, 749, ["tv", "ba"], "TV over the mantel",
+     "TV mounted above a white fireplace mantel between two windows"),
+    ("installs/slat-wall-tv-hero", "work/slat-wall-tv", 640, 575, ["tv", "ba"], "Framed TV on a slat wall",
+     "TV in a wood frame mounted on a slat panel wall"),
+    ("installs/large-living-room-tv", "installs/large-living-room-tv", 1200, 900, ["tv"], "Large living room TV",
+     "Large TV mounted on a yellow living room wall"),
+    ("work/compare/floating-shelves-after", "work/floating-shelves", 636, 753, ["shelves", "ba"], "Three floating shelves",
+     "Three wood floating shelves installed on a wall next to a window"),
+    ("installs/slat-wall-green-hero", "installs/slat-wall-green-hero", 640, 481, ["tv"], "TV on a wood slat accent wall",
+     "TV mounted on a wood slat accent wall next to a dark green wall"),
+    ("work/compare/bedroom-tv-after", "work/bedroom-tv", 638, 749, ["tv", "ba"], "Bedroom TV above a dresser",
+     "TV mounted on a bedroom wall above a dark dresser"),
+    ("installs/wood-panel-wall-tv", "installs/wood-panel-wall-tv", 900, 1200, ["tv"], "TV on a wood-paneled wall",
+     "TV mounted on a wood-paneled basement wall"),
+    ("installs/small-living-room-tv", "installs/small-living-room-tv", 900, 1200, ["tv"], "TV in a small living room",
+     "TV mounted on a beige wall in a small living room"),
+]
+WORK_FILTERS = [("all", "All work"), ("tv", "TV mounting"), ("shelves", "Shelves"), ("ba", "Before & after")]
+WORK_TAG_LABEL = {"tv": "TV mounting", "shelves": "Shelves"}
+
+
+def work_filter_gallery(root):
+    chips = "\n".join(
+        f'        <button class="wf-chip" type="button" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{esc(t)}</button>'
+        for k, t in WORK_FILTERS)
+    cards = []
+    for thumb, full, w, h, tags, title, alt in WORK_GALLERY:
+        ba = "ba" in tags
+        label = "Before &amp; after" if ba else esc(WORK_TAG_LABEL[tags[0]])
+        cards.append(f"""        <li class="wg-item" data-tags="{' '.join(tags)}"><button class="shot wg-card" type="button" data-full="{root}images/{full}.webp" data-title="{esc(title + (': before and after' if ba else ''))}">
+          <span class="wg-photo"><img src="{root}images/{thumb}.webp" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}">
+            <span class="wg-tag">{label}</span><span class="wg-zoom" aria-hidden="true">{icon("i-zoom")}</span></span>
+          <span class="wg-title">{esc(title)}</span>
+        </button></li>""")
+    return f"""      <div class="wf-bar" role="group" aria-label="Filter photos">
+{chips}
+      </div>
+      <p class="wf-count" aria-live="polite"><span data-wf-count>{len(WORK_GALLERY)}</span> photos · <span data-wf-label>All work</span></p>
+      <ul class="wg-grid">
+{chr(10).join(cards)}
+      </ul>"""
+
+
 def build_our_work():
     root = ""
     vids = [v for v in VIDEOS if (ROOT / "images" / "videos" / v[0]).exists()]
@@ -2080,38 +2124,43 @@ def build_our_work():
       </ul>
     </div>
   </section>"""
-    main = page_hero(root, [("Our Work", "")], "Real Work. Real Results.",
-                     "Before and after photos from real jobs in homes across Lexington and Central Kentucky.",
-                     eyebrow="Our Work", bg="images/work/slat-wall-tv.webp", pos="80% 40%", overlay=.58) + video_html + f"""
+    main = svc_hero(root, "Real Work. Real Results.",
+                    "Photos from real jobs in homes around Lexington and Central Kentucky. TV mounts, shelves and the finished result, before and after.",
+                    crumb_trail(root, [("Our Work", "")]), "Our work", "images/pages/home-hero.webp") + f"""
 
-  <section class="alt" aria-labelledby="installs-title">
+  <section class="wg-section" aria-labelledby="gallery-title">
     <div class="wrap">
-      <div class="section-head"><p class="eyebrow">{icon("s-tv")}TV mounting</p><h2 id="installs-title">Recent TV installs.</h2><p>Real jobs in homes and apartments around Lexington. Tap a photo to see it full size.</p></div>
-{install_grid(root)}
+      <div class="section-head"><h2 id="gallery-title">Recent jobs around Lexington.</h2>
+        <p>Pick a type of job, then tap any photo to see it full size.</p></div>
+{work_filter_gallery(root)}
+    </div>
+  </section>""" + video_html + f"""
+
+  <section class="alt" aria-labelledby="proj-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="proj-title">Project stories.</h2><p>What we did on each job, step by step, with the before and after photos.</p></div>
+{project_cards(root, PROJECTS).replace('class="proj-cards"', 'class="proj-cards proj-cards-4"', 1)}
     </div>
   </section>
 
-  <section aria-labelledby="proj-title">
+  <section class="work-cta" id="quote" aria-labelledby="quote-title">
     <div class="wrap">
-      <div class="section-head"><p class="eyebrow">{icon("i-camera")}Project pages</p><h2 id="proj-title">Read about each project.</h2><p>What we did on each job, with before and after photos.</p></div>
-{project_cards(root, PROJECTS)}
+      <div class="work-cta-box">
+        <div>
+          <h2 id="quote-title">Let&rsquo;s look at your project.</h2>
+          <p>Tell us what you need and send a few photos. We&rsquo;ll get back to you with a clear price, usually the same day. The estimate is free, with no obligation.</p>
+        </div>
+        <div class="work-cta-side">
+          <a class="btn btn-yellow" href="{root}{ESTIMATE_PAGE}">Get a Free Estimate{icon("i-arrow")}</a>
+          <a class="work-cta-phone" data-tel href="#">{icon("i-phone")}<span data-phone></span></a>
+          <p class="work-cta-note">Call or text · Free estimates from photos</p>
+        </div>
+      </div>
     </div>
-  </section>
-
-  <section class="work alt" aria-labelledby="ba-title">
-    <div class="wrap">
-      <div class="section-head"><p class="eyebrow">{icon("i-camera")}Before &amp; after</p><h2 id="ba-title">Recent projects.</h2><p>Tap a photo to open it, then tap again to zoom in on the details.</p></div>
-      <ul class="gallery">
-{chr(10).join(gallery_items(root))}
-      </ul>
-      <div class="work-foot"><a class="btn btn-yellow" href="{root}services.html">Explore Our Services</a></div>
-    </div>
-  </section>
-
-{quote_block(root, "Want results like these?", "Our Work")}"""
+  </section>"""
     render("our-work.html", "Our Work: Before & After Photos | Busy Beaver Handyman, Lexington KY",
            "Before and after photos of real handyman jobs by Busy Beaver Handyman in Lexington and Central Kentucky: TV mounting, wall panels, shelves, handrails and more.",
-           main, root)
+           main, root, footer_cta=False)
 
 
 def build_404():
@@ -2209,6 +2258,15 @@ def town_photo(slug):
     return own if (ROOT / own).exists() else "images/pages/service-areas.webp"
 
 
+def town_credit(slug):
+    """Author and license line for a town photo (required for CC BY / CC BY-SA photos)."""
+    c = TOWN_PHOTOS.get(slug)
+    if not c or not (ROOT / f"images/towns/{slug}.webp").exists():
+        return ""
+    lic = f'<a href="{esc(c["license_url"])}" rel="noopener" target="_blank">{esc(c["license"])}</a>' if c.get("license_url") else esc(c["license"])
+    return f'Photo: <a href="{esc(c["source_url"])}" rel="noopener" target="_blank">{esc(c["title"])}</a> by {esc(c["author"])}, {lic}, via {esc(c["site"])}'
+
+
 def build_town(t):
     root = "../"
     local = "\n".join(f"        <p>{esc(p)}</p>" for p in t["local"])
@@ -2221,7 +2279,7 @@ def build_town(t):
     more = ["services/" + x["slug"] + ".html" for x in EXTRA_SERVICES][:9]
     louisville = t["slug"] == "louisville-ky"
     main = svc_hero(root, t["title"], t["intro"], crumb_trail(root, [("Service Areas", f"{root}service-areas.html"), (f"{t['name']}, KY", "")]),
-                    f"{t['county']} · {t['distance']}", town_photo(t["slug"])) + f"""
+                    f"{t['county']} · {t['distance']}", town_photo(t["slug"]), variant="green", credit=town_credit(t["slug"])) + f"""
 
   <section aria-labelledby="local-title">
     <div class="wrap content-grid">
