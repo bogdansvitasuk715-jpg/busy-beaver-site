@@ -1369,10 +1369,9 @@ def build_areas_hub():
         f'        <li><a class="area-card" href="service-areas/{t["slug"]}.html"><strong>{icon("i-pin")}{esc(t["name"])}, KY</strong>'
         f'<span>{esc(t["county"])} · {esc(t["distance"])}</span></a></li>' for t in TOWNS)
     map_html = f'<figure class="map" style="margin:0">{map_svg(root)}<figcaption>Simplified map. Tap a town to see its page.</figcaption></figure>'
-    main = page_hero(root, [("Service Areas", "")], "Your Local Handyman, Wherever You Call Home.",
-                     "Professional handyman services in Lexington and surrounding Central Kentucky communities.",
-                     eyebrow="Proudly Serving Central Kentucky", bg="images/pages/service-areas.webp", pos="50% 55%", overlay=.5,
-                     actions=(ESTIMATE, CALL_NOW)) + f"""
+    main = svc_hero(root, "Your Local Handyman, Wherever You Call Home.",
+                    "Professional handyman services in Lexington and surrounding Central Kentucky communities.",
+                    crumb_trail(root, [("Service Areas", "")]), "Proudly serving Central Kentucky", "images/pages/service-areas.webp") + f"""
 
   <section aria-labelledby="towns-title">
     <div class="wrap area-grid">
@@ -2204,6 +2203,12 @@ def town_meta(t):
     return d if len(d) <= 160 else d[:157].rsplit(" ", 1)[0] + "…"
 
 
+def town_photo(slug):
+    """A town's own photo goes in images/towns/<slug>.webp; until then the shared aerial photo stands in."""
+    own = f"images/towns/{slug}.webp"
+    return own if (ROOT / own).exists() else "images/pages/service-areas.webp"
+
+
 def build_town(t):
     root = "../"
     local = "\n".join(f"        <p>{esc(p)}</p>" for p in t["local"])
@@ -2215,8 +2220,8 @@ def build_town(t):
     local_pages = [f"service-areas/{t['slug']}/{x['slug']}.html" for x in CITY_SERVICES if x["town"] == t["slug"]]
     more = ["services/" + x["slug"] + ".html" for x in EXTRA_SERVICES][:9]
     louisville = t["slug"] == "louisville-ky"
-    main = page_hero(root, [("Service Areas", f"{root}service-areas.html"), (f"{t['name']}, KY", "")], t["title"], t["intro"],
-                     eyebrow=f"{t['county']} · {t['distance']}", bg="images/pages/service-areas.webp", pos="50% 55%", overlay=.5) + f"""
+    main = svc_hero(root, t["title"], t["intro"], crumb_trail(root, [("Service Areas", f"{root}service-areas.html"), (f"{t['name']}, KY", "")]),
+                    f"{t['county']} · {t['distance']}", town_photo(t["slug"])) + f"""
 
   <section aria-labelledby="local-title">
     <div class="wrap content-grid">
