@@ -1637,6 +1637,29 @@ def build_pm_service(x):
                             kicker="For property managers", photo="images/pages/property-managers-team.webp")
 
 
+def build_photo_credits():
+    """Author and license for the town photos. CC BY / CC BY-SA photos require a credit somewhere on the site."""
+    root = ""
+    items = "\n".join(
+        f'          <li><strong>{esc(t["name"])}, KY</strong>: {town_credit(t["slug"])}</li>'
+        for t in TOWNS if town_credit(t["slug"]))
+    main = page_hero(root, [("Photo Credits", "")], "Photo Credits",
+                     "Where the town photos on this site come from.", eyebrow="Busy Beaver Handyman",
+                     size="sm", actions=()) + f"""
+
+  <section aria-label="Photo credits">
+    <div class="wrap">
+      <article class="prose legal">
+        <p>The photos on our town pages come from Wikimedia Commons and are used under the licenses listed below.</p>
+        <ul>
+{items}
+        </ul>
+      </article>
+    </div>
+  </section>"""
+    render("photo-credits.html", "Photo Credits | Busy Beaver Handyman", "Authors and licenses of the town photos used on the Busy Beaver Handyman website.", main, root, noindex=True)
+
+
 def build_privacy():
     root = ""
     def sec(title, *paras):
@@ -2295,8 +2318,10 @@ def build_town(t):
     local_pages = [f"service-areas/{t['slug']}/{x['slug']}.html" for x in CITY_SERVICES if x["town"] == t["slug"]]
     more = ["services/" + x["slug"] + ".html" for x in EXTRA_SERVICES][:9]
     louisville = t["slug"] == "louisville-ky"
-    main = svc_hero(root, t["title"], t["intro"], crumb_trail(root, [("Service Areas", f"{root}service-areas.html"), (f"{t['name']}, KY", "")]),
-                    t["county"], town_photo(t["slug"]), variant="green", credit=town_credit(t["slug"])) + f"""
+    line = (f"Repairs, installs and upkeep for homes and rentals in {t['name']}. "
+            "Send a few photos and get a clear price, usually the same day.")
+    main = svc_hero(root, t["title"], line, crumb_trail(root, [("Service Areas", f"{root}service-areas.html"), (f"{t['name']}, KY", "")]),
+                    "Free estimates · Same-day replies", town_photo(t["slug"]), variant="green") + f"""
 
   <section aria-labelledby="local-title">
     <div class="wrap content-grid">
@@ -2496,6 +2521,7 @@ def main():
     build_about()
     build_our_work()
     build_privacy()
+    build_photo_credits()
     build_thank_you()
     build_request_estimate()
     build_404()
@@ -2509,7 +2535,7 @@ def main():
         build_project(p)
     build_faq()
     pages = sorted(str(p.relative_to(DIST)) for p in DIST.rglob("*.html"))
-    seo_pages = [p for p in pages if p not in ("thank-you.html", "404.html", "request-estimate.html")]
+    seo_pages = [p for p in pages if p not in ("thank-you.html", "404.html", "request-estimate.html", "photo-credits.html")]
     build_sitemap(seo_pages)
     print(f"Built {len(pages)} pages into dist/")
 
