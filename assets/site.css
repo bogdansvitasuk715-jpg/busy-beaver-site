@@ -1664,3 +1664,14 @@
   .est-header .logo img { height: 38px; }
   @media (max-width: 980px) { .logo img { height: 40px; } }
   .footer-brand img { height: 70px; }
+
+  /* Homepage What we do: 16 photo tiles */
+  .wwd-tiles { margin-top: 8px; }
+  .wwd-tiles .svc-tile-go { background: var(--sage-deep); color: var(--white); }
+  .wwd-tiles .svc-tile-icon { color: var(--sage-deep); }
+  @media (max-width: 980px) { .wwd-tiles { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 680px) { .wwd-tiles { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .wwd-tiles .svc-tile-bar { padding: 10px 10px 10px 12px; gap: 8px; }
+    .wwd-tiles .svc-tile-name { font-size: .88rem; }
+    .wwd-tiles .svc-tile-icon { display: none; }
+    .wwd-tiles .svc-tile-go { width: 26px; height: 26px; } }

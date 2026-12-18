@@ -810,30 +810,47 @@ WHAT_WE_DO = [
 ]
 
 
+# Homepage "What we do" tiles: (name, icon, link, photo)
+WWD_TILES = [
+    ("General Home Repairs", "s-wrench", "services/general-repairs.html", "images/services/general-repairs.webp"),
+    ("Drywall Repair", "s-drywall", "services/drywall-repair.html", "images/services/drywall-repair.webp"),
+    ("Interior Painting", "s-paint", "services/painting.html", "images/services/painting.webp"),
+    ("Carpentry & Trim", "i-level", "services/finish-carpentry.html", "images/services/sub/finish-carpentry-960.webp"),
+    ("TV Mounting", "s-tv", "services/tv-mounting.html", "images/services/tv-mounting.webp"),
+    ("Furniture Assembly", "s-box", "services/furniture-assembly.html", "images/services/furniture-assembly.webp"),
+    ("Doors & Locks", "s-door", "services/doors-and-locks.html", "images/services/doors-and-locks.webp"),
+    ("Lights & Fixtures", "s-bulb", "services/lights-and-fixtures.html", "images/services/lights-and-fixtures.webp"),
+    ("Faucets & Toilets", "s-drop", "services/faucet-toilet-repair.html", "images/services/faucets-toilets.webp"),
+    ("Caulking & Sealing", "s-drop", "services/caulking-weatherproofing.html", "images/services/sub/caulking-weatherproofing-960.webp"),
+    ("Cabinet Repair", "i-shelf", "services/cabinet-repair.html", "images/services/sub/cabinet-repair-960.webp"),
+    ("Ceiling & Water Damage", "s-drywall", "services/ceiling-water-damage-repair.html", "images/services/sub/ceiling-water-damage-repair-960.webp"),
+    ("Garage Doors", "s-garage", "services/garage-door-repair.html", "images/services/garage-doors.webp"),
+    ("Gutter Cleaning", "s-gutter", "services/gutter-cleaning.html", "images/services/gutter-cleaning.webp"),
+    ("Home Maintenance", "i-cycle", "services/home-maintenance.html", "images/services/sub/home-maintenance-960.webp"),
+    ("Something Else", "i-plus", "request-estimate.html?service=other", "images/services/something-else.webp"),
+]
+
+
 def what_we_do(root):
-    """Homepage 'What we do': one card per service group with a photo, a short line and links to each service."""
-    cards = []
-    for title, photo, line, more, items in WHAT_WE_DO:
-        lis = "".join(f'<li><a href="{root}services/{slug}.html">{esc(n)}</a></li>' for n, slug in items)
-        cards.append(f"""        <li class="wwd-card">
-          <div class="wwd-photo"><img src="{root}{photo}" width="1320" height="812" loading="lazy" decoding="async" alt=""><h3>{esc(title)}</h3></div>
-          <div class="wwd-body">
-            <p>{esc(line)}</p>
-            <ul class="wwd-list">{lis}</ul>
-            <a class="wwd-more" href="{root}services.html">{esc(more)}{icon("i-arrow")}</a>
-          </div>
-        </li>""")
+    """Homepage 'What we do': a grid of photo tiles, one per popular service."""
+    items = []
+    for name, ic, href, ph in WWD_TILES:
+        photo = (f'<img class="svc-tile-photo" src="{root}{ph}" width="1320" height="812" loading="lazy" decoding="async" alt="">' if (ROOT / ph).exists()
+                 else f'<span class="svc-tile-photo svc-tile-empty">{icon(ic)}</span>')
+        items.append(f'        <li><a class="svc-tile" href="{root}{href}">{photo}'
+                     f'<span class="svc-tile-bar"><span class="svc-tile-icon">{icon(ic)}</span>'
+                     f'<span class="svc-tile-name">{esc(name)}</span><span class="svc-tile-go">{icon("i-arrow")}</span></span></a></li>')
     return f"""  <section id="services" class="wwd" aria-labelledby="services-title">
     <div class="wrap">
       <div class="section-head center">
         <p class="wwd-kicker">What we do</p>
         <h2 id="services-title">Repairs, installs and upkeep. One local team.</h2>
-        <p>From a sticking door to a full honey-do list, we handle the jobs around your home so you don't have to call three different people.</p>
+        <p>Pick a service to see how we do it, or send us the whole list. From a sticking door to a full honey-do list, one call covers it.</p>
       </div>
-      <ul class="wwd-grid">
-{chr(10).join(cards)}
+      <ul class="svc-tiles wwd-tiles">
+{chr(10).join(items)}
       </ul>
-      <div class="section-foot center"><a class="btn btn-outline-dark" href="{root}services.html">See all services</a></div>
+      <div class="section-foot center"><a class="btn btn-primary" href="{root}services.html">Browse all handyman services</a></div>
     </div>
   </section>"""
 
