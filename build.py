@@ -2021,7 +2021,7 @@ ESTIMATE_SERVICES = ["Not sure yet / several jobs", "General Home Repairs", "TV 
 
 
 def build_request_estimate():
-    """One short form: name, phone, city or ZIP, optional job details and email, service list."""
+    """One short form: name, phone, address, optional job details and email, service list."""
     root = ""
     options = "".join(f'<option>{esc(o)}</option>' for o in ESTIMATE_SERVICES)
     main = f"""  <div class="est-wrap">
@@ -2050,9 +2050,9 @@ def build_request_estimate():
         <p class="est-error" id="e-phone" aria-live="polite"></p>
       </div>
       <div class="est-field">
-        <label for="f-location">City or ZIP code <span class="est-req" aria-hidden="true">*</span></label>
-        <input id="f-location" name="location" type="text" autocomplete="address-level2" required placeholder="Where is the job?" aria-describedby="e-location">
-        <p class="est-error" id="e-location" aria-live="polite"></p>
+        <label for="f-address">Address <span class="est-req" aria-hidden="true">*</span></label>
+        <input id="f-address" name="address" type="text" autocomplete="street-address" required placeholder="Street, city, ZIP" aria-describedby="e-address">
+        <p class="est-error" id="e-address" aria-live="polite"></p>
       </div>
       <div class="est-field">
         <label for="f-details">What needs to be done? <span class="est-opt">(optional)</span></label>
@@ -2077,7 +2077,7 @@ def build_request_estimate():
     </form>
   </div>"""
     render("request-estimate.html", "Request a Free Estimate | Busy Beaver Handyman",
-           "Request a free handyman estimate from Busy Beaver Handyman in Lexington and Central Kentucky. Leave your name, phone and city and we'll get back to you.",
+           "Request a free handyman estimate from Busy Beaver Handyman in Lexington and Central Kentucky. Leave your name, phone and address and we'll get back to you.",
            main, root, noindex=True, minimal=True)
 
 

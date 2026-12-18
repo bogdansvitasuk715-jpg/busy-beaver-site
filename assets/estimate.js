@@ -17,7 +17,7 @@
     set(v) { try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch {} },
     clear() { try { sessionStorage.removeItem(KEY); } catch {} }
   };
-  const textFields = ["name", "phone", "location", "details", "email", "services"];
+  const textFields = ["name", "phone", "address", "details", "email", "services"];
   const save = () => {
     const v = { offer: $("f-offer").value };
     textFields.forEach(n => v[n] = form.elements[n].value);
@@ -49,10 +49,10 @@
   select.addEventListener("change", save);
   form.elements.details.addEventListener("input", save);
 
-  // Town or ZIP from the ZIP checker fill the location
+  // Town or ZIP from the ZIP checker start the address
   const city = (params.get("city") || "").replace(/[^A-Za-z .'-]/g, "").slice(0, 40);
   const zip = (params.get("zip") || "").replace(/\D/g, "").slice(0, 5);
-  if (!form.elements.location.value && (city || zip)) form.elements.location.value = [city, zip].filter(Boolean).join(" ");
+  if (!form.elements.address.value && (city || zip)) form.elements.address.value = [city && city + ", KY", zip].filter(Boolean).join(" ");
 
   // New-customer offer claimed in the site popup
   const offerBox = $("est-offer");
@@ -66,7 +66,7 @@
   const rules = {
     name: v => v.trim().length >= 2 ? "" : "Enter your name.",
     phone: v => phoneDigits(v).length === 10 ? "" : "Enter a 10-digit phone number.",
-    location: v => /^\d{5}$/.test(v.trim()) || /[A-Za-z]{2,}/.test(v) ? "" : "Enter your city or 5-digit ZIP code.",
+    address: v => v.trim().length >= 5 && /[A-Za-z]/.test(v) ? "" : "Enter the address where you need the work done.",
     email: v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? "" : "Check the email address, or leave it blank."
   };
   const check = el => {
