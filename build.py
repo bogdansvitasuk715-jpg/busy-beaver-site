@@ -1365,7 +1365,7 @@ def build_areas_hub():
     root = ""
     cards = "\n".join(
         f'        <li><a class="area-card" href="service-areas/{t["slug"]}.html"><strong>{icon("i-pin")}{esc(t["name"])}, KY</strong>'
-        f'<span>{esc(t["county"])} · {esc(t["distance"])}</span></a></li>' for t in TOWNS)
+        f'<span>{esc(t["county"])}</span></a></li>' for t in TOWNS)
     map_html = f"""<figure class="real-map">
         <iframe src="https://www.google.com/maps?q=Lexington,+KY&amp;z=9&amp;output=embed" title="Map of Lexington, Kentucky and the surrounding towns we serve" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         <figcaption><span>{icon("i-pin")}Based in Lexington, working across Central Kentucky.</span>
@@ -2218,7 +2218,7 @@ def page_index():
     for x in PM_SERVICES:
         idx[f"property-managers/{x['slug']}.html"] = (x["name"], x["card"])
     for t in TOWNS:
-        idx[f"service-areas/{t['slug']}.html"] = (f"Handyman in {t['name']}", f"{t['county']} · {t['distance']}")
+        idx[f"service-areas/{t['slug']}.html"] = (f"Handyman in {t['name']}", t["county"])
     for x in CITY_SERVICES:
         idx[f"service-areas/{x['town']}/{x['slug']}.html"] = (x["title"].replace(", KY", ""), x["lede"][:110].rsplit(" ", 1)[0] + "…")
     for p in PROJECTS:
@@ -2296,7 +2296,7 @@ def build_town(t):
     more = ["services/" + x["slug"] + ".html" for x in EXTRA_SERVICES][:9]
     louisville = t["slug"] == "louisville-ky"
     main = svc_hero(root, t["title"], t["intro"], crumb_trail(root, [("Service Areas", f"{root}service-areas.html"), (f"{t['name']}, KY", "")]),
-                    f"{t['county']} · {t['distance']}", town_photo(t["slug"]), variant="green", credit=town_credit(t["slug"])) + f"""
+                    t["county"], town_photo(t["slug"]), variant="green", credit=town_credit(t["slug"])) + f"""
 
   <section aria-labelledby="local-title">
     <div class="wrap content-grid">
