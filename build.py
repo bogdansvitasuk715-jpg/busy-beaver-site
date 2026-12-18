@@ -813,7 +813,7 @@ WHAT_WE_DO = [
 
 # Homepage "What we do" tiles: (name, icon, link, photo)
 WWD_TILES = [
-    ("General Home Repairs", "s-wrench", "services/general-repairs.html", "images/services/general-repairs.webp"),
+    ("General Home Repairs", "s-wrench", "services/general-repairs.html", "images/services/sub/general-repairs-tile.webp"),
     ("Drywall Repair", "s-drywall", "services/drywall-repair.html", "images/services/drywall-repair.webp"),
     ("Interior Painting", "s-paint", "services/painting.html", "images/services/painting.webp"),
     ("Carpentry & Trim", "i-level", "services/finish-carpentry.html", "images/services/sub/finish-carpentry-960.webp"),
