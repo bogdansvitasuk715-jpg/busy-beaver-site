@@ -2367,6 +2367,19 @@ def build_town(t):
     louisville = t["slug"] == "louisville-ky"
     line = (f"Repairs, installs and upkeep for homes and rentals in {t['name']}. "
             "Send a few photos and get a clear price, usually the same day.")
+    line = t.get("hero_line") or line
+    # Optional town-specific blocks (sections, areas we cover, job photos)
+    extra = ""
+    for h2, paras, items in t.get("sections", []):
+        ps = "\n".join(f"        <p>{esc(x)}</p>" for x in paras)
+        lis = ("\n        <ul class=\"checklist checklist-1\">\n" + "\n".join(f'          <li>{icon("i-check")}{esc(i)}</li>' for i in items) + "\n        </ul>") if items else ""
+        extra += f"\n        <h2>{esc(h2)}</h2>\n{ps}{lis}"
+    if t.get("areas"):
+        extra += f"\n        <h2>Where we work in and around {esc(t['name'])}</h2>\n        <ul class=\"checklist checklist-1\">\n" + "\n".join(f'          <li>{icon("i-pin")}{esc(a)}</li>' for a in t["areas"]) + "\n        </ul>"
+    if t.get("photos"):
+        shots = photo_strip(root, t["photos"])
+        shots = shots[shots.index("<ul"):shots.rindex("</ul>") + 5]
+        extra += f"\n        <h2>Photos from our jobs</h2>\n        <p>A few recent installs and repairs. More on our <a href=\"{root}our-work.html\">Our Work</a> page.</p>\n      {shots}"
     main = svc_hero(root, t["title"], line, crumb_trail(root, [("Service Areas", f"{root}service-areas.html"), (f"{t['name']}, KY", "")]),
                     "Free estimates · Same-day replies", town_photo(t["slug"]), variant="green") + f"""
 
@@ -2374,7 +2387,7 @@ def build_town(t):
     <div class="wrap content-grid">
       <div class="prose">
         <h2 id="local-title">{"Local handyman" if louisville else "Handyman help"} in {esc(t['name'])}</h2>
-{local}
+{local}{extra}
       </div>
 {aside_card(root)}
     </div>
@@ -2405,7 +2418,7 @@ def build_town(t):
   </section>
 
 {quote_block(root, f"Get a quote in {t['name']}", t["name"], town=t["name"])}"""
-    title = f"{t['title']} | Home Repairs | Busy Beaver"
+    title = t.get("seo_title") or f"{t['title']} | Home Repairs | Busy Beaver"
     render(f"service-areas/{t['slug']}.html", title, town_meta(t), main, root)
 
 

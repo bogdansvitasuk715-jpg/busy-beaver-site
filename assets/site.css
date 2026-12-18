@@ -1713,3 +1713,6 @@
   .est-talk { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-2); }
   .est-talk svg { width: 18px; height: 18px; color: var(--sage-deep); }
   .est-talk a { font-family: var(--font-head); font-weight: 800; font-size: 1.1rem; color: var(--choc); text-decoration: none; }
+
+  /* Job photos inside a text column (town pages) */
+  .prose .photo-grid { padding-left: 0; margin-left: 0; margin-top: 14px; }
