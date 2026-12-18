@@ -648,7 +648,7 @@ def render(path, title, description, main, root, schema="", noindex=False, cta_q
 <meta property="og:image" content="https://{DOMAIN}/images/brand/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/site.css">
 {schema}</head>
 <body>
@@ -768,8 +768,8 @@ def home_hero(root):
     <div class="wrap home-hero-grid">
       <div class="home-hero-copy">
         <p class="home-hero-badge"><span class="home-hero-dot"></span>Serving Lexington &amp; Central Kentucky</p>
-        <h1>Reliable <span class="accent">Handyman Services</span> in Central Kentucky</h1>
-        <p class="home-hero-line">Repairs, installs and upkeep for homes and businesses across Lexington, with a clear price before we start.</p>
+        <h1><span class="h1-line">Home repairs, done right.</span> Your go-to <span class="accent">local handyman</span> in Central Kentucky.</h1>
+        <p class="home-hero-line">Drywall, painting, TV mounting, furniture assembly, doors, lights and gutters, plus the small fixes on your list. Free estimates and a clear price before we start.</p>
         <div class="home-hero-actions">
           <a class="btn btn-primary btn-lg" href="#quote">Get a Free Estimate</a>
           <a class="btn btn-ghost btn-lg" href="tel:{PHONE_TEL}">{icon("i-phone")}{PHONE_DISPLAY}</a>
@@ -778,7 +778,8 @@ def home_hero(root):
       </div>
       <div class="home-hero-card">
         <h2>Request a free estimate</h2>
-        <p class="home-hero-card-sub">Tell us what you need and add a few photos. We usually reply the same day.</p>
+        <p class="home-hero-card-sub">Tell us what you need. We usually reply the same day.</p>
+        <p class="home-hero-card-text">Describe the job and add a few photos if you can. We'll send back a clear price, with no obligation.</p>
         <a class="btn btn-primary btn-lg" href="#quote">Start My Request{icon("i-arrow")}</a>
         <p class="home-hero-card-alt">Or call or text <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>.</p>
       </div>

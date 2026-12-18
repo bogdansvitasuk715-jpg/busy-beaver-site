@@ -19,8 +19,8 @@
     --line-dark: #34405A;
     --on-choc-2: #C3CAD6;
 
-    --font-head: "Manrope", "Inter", system-ui, sans-serif;
-    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-head: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --r-lg: 20px; --r-md: 14px;
     --wrap: 1200px;
     --header-h: 80px;
@@ -1373,3 +1373,15 @@
   .btn-ghost:hover, .btn-outline-dark:hover, .btn-outline:hover { box-shadow: 0 10px 22px rgba(10,16,40,.22); }
   .mobile-bar .btn:hover { transform: none; }
   @media (prefers-reduced-motion: reduce) { .btn, .btn:hover { transition: none; transform: none; } }
+
+  /* Barlow type: slightly tighter headings, bolder weights */
+  h1, h2, h3 { letter-spacing: -0.01em; }
+  h1, h2 { font-weight: 700; }
+  body { font-size: 17.5px; }
+  .btn { font-weight: 700; letter-spacing: 0; }
+  .home-hero h1 { font-size: clamp(2.2rem, 3.5vw, 3.15rem); line-height: 1.14; max-width: none; font-weight: 700; }
+  .home-hero h1 .h1-line { display: block; }
+  .home-hero-line { font-size: clamp(1.08rem, 1.35vw, 1.2rem); max-width: 50ch; }
+  .home-hero-card h2 { font-weight: 700; margin-bottom: 4px; }
+  .home-hero-card-sub { margin-bottom: 12px; color: var(--ink); }
+  .home-hero-card-text { color: var(--ink-2); margin: 0 0 22px; line-height: 1.6; font-size: .98rem; }
