@@ -1592,3 +1592,15 @@
     .home-hero-facts { flex-direction: row; flex-wrap: wrap; gap: 10px 22px; }
     .svc-hero h1 { font-size: clamp(1.75rem, 7.6vw, 2.15rem); }
   }
+
+  /* Cooler, bluer heroes: mute the warm sunset in the photo, steel-blue tint like the reference */
+  .home-hero-bg, .svc-hero:not(.svc-hero--green) .svc-hero-bg { filter: saturate(.35) brightness(.95) contrast(1.05); }
+  .home-hero::before, .svc-hero:not(.svc-hero--green)::before {
+    background: linear-gradient(90deg, rgba(22,40,84,.92) 0%, rgba(30,56,110,.8) 45%, rgba(46,82,140,.55) 100%); }
+  @media (max-width: 900px) {
+    .home-hero::before, .svc-hero:not(.svc-hero--green)::before { background: linear-gradient(180deg, rgba(22,40,84,.86) 0%, rgba(34,62,118,.74) 60%, rgba(44,78,136,.66) 100%); }
+  }
+  /* Bolder, tighter headline like the reference */
+  .home-hero h1, .svc-hero h1 { font-weight: 800; letter-spacing: -0.02em; }
+  .mobile-bar .mb-call { background: #0E2A63; }
+  .mobile-bar a { font-weight: 800; }
