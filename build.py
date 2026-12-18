@@ -1046,8 +1046,11 @@ def svc_hero(root, h1, line, trail, kicker, photo, variant="", credit=""):
     intro = f'\n  <div class="hero-intro"><div class="wrap"><p>{esc(rest)}</p></div></div>' if rest else ""
     cls = f"svc-hero svc-hero--{variant}" if variant else "svc-hero"
     credit_html = f'\n    <p class="photo-credit">{credit}</p>' if credit else ""
+    small = photo.replace(".webp", "-960.webp")
+    srcset = (f' srcset="{root}{small} 960w, {root}{photo} {w}w" sizes="100vw"'
+              if photo.endswith(".webp") and (ROOT / small).exists() else "")
     return f"""  <div class="{cls}">
-    <img class="svc-hero-bg" src="{root}{photo}" width="{w}" height="{hgt}" fetchpriority="high" alt="">{credit_html}
+    <img class="svc-hero-bg" src="{root}{photo}"{srcset} width="{w}" height="{hgt}" fetchpriority="high" alt="">{credit_html}
     <div class="wrap svc-hero-inner">
       <nav class="breadcrumb svc-crumbs" aria-label="Breadcrumb">{trail}</nav>
       <p class="svc-kicker">{esc(kicker)}</p>
