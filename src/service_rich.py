@@ -13,7 +13,7 @@ STEPS = [
 ]
 
 
-PRICE_FAQ = ("How do I get a price?", "Send a few photos and a short description. We reply with a clear price, usually within 1 business day.")
+PRICE_FAQ = ("How do I get a price?", "Send a few photos and a short description. We reply with a clear price, usually the same day.")
 LIST_FAQ = ("Can you do other jobs in the same visit?", "Yes. Send the whole list and we'll plan one visit around it.")
 
 
@@ -42,7 +42,7 @@ RICH = {
             PRICE_CARD,
             ("i-check-circle", "Fixed properly", "Repaired to last, so you can cross it off for good."),
             HOME_CARD,
-            ("i-chat", "Clear communication", "We reply within 1 business day and keep you posted."),
+            ("i-chat", "Clear communication", "We usually reply the same day and keep you posted."),
             ("i-shield", "Honest about scope", "If a job needs a licensed specialist, we tell you upfront."),
         ],
         "process": steps(),

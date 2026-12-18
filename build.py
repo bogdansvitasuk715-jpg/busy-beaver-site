@@ -761,9 +761,7 @@ def home_contact(root):
 
 def home_hero(root):
     """Homepage top: full-width photo with a dark overlay, headline, two buttons, short facts and an estimate card."""
-    facts = ["Free estimates", "Reply within 1 business day",
-             f"{RATING['score']} from {RATING['count']} reviews on {RATING['source']}",
-             f"Lexington and {len(TOWNS) - 1} nearby towns"]
+    facts = ["Free estimates", "Same-day reply"]
     facts_html = "".join(f"<li>{icon('i-check')}{esc(f)}</li>" for f in facts)
     return f"""  <div class="home-hero">
     <img class="home-hero-bg" src="{root}images/pages/home-hero.webp" srcset="{root}images/pages/home-hero-900.webp 900w, {root}images/pages/home-hero.webp 1672w" sizes="100vw" width="1672" height="941" fetchpriority="high" alt="">
@@ -780,7 +778,7 @@ def home_hero(root):
       </div>
       <div class="home-hero-card">
         <h2>Request a free estimate</h2>
-        <p class="home-hero-card-sub">Tell us what you need and add a few photos. We reply within 1 business day.</p>
+        <p class="home-hero-card-sub">Tell us what you need and add a few photos. We usually reply the same day.</p>
         <a class="btn btn-primary btn-lg" href="#quote">Start My Request{icon("i-arrow")}</a>
         <p class="home-hero-card-alt">Or call or text <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>.</p>
       </div>
@@ -1319,7 +1317,7 @@ def build_contact():
     </div>
   </section>"""
     render("contact.html", "Contact | Busy Beaver Handyman, Lexington KY",
-           "Contact Busy Beaver Handyman in Lexington, KY. Call, text, send photos or request a free estimate. Reply within 1 business day.",
+           "Contact Busy Beaver Handyman in Lexington, KY. Call, text, send photos or request a free estimate. We usually reply the same day.",
            main, root)
 
 
@@ -1518,7 +1516,7 @@ def build_property_managers():
 
 {quote_block(root, "Send us a work order", "Property Managers", query="?service=property-maintenance")}"""
     render("property-managers.html", "Handyman for Property Managers & Landlords in Lexington, KY | Busy Beaver",
-           "Make-ready repairs, turnovers and work orders for rental properties in Lexington and nearby Kentucky towns. Clear prices within 1 business day.",
+           "Make-ready repairs, turnovers and work orders for rental properties in Lexington and nearby Kentucky towns. Clear prices, usually the same day.",
            main, root, cta_query="?service=property-maintenance")
 
 
@@ -1761,14 +1759,14 @@ def build_thank_you():
     # Absolute paths: Netlify serves this from the site root
     root = "/"
     picks = POSTS_SORTED[:3]
-    main = hero(root, "Thanks! Your request is in.", "We'll review your job and reply within 1 business day.",
+    main = hero(root, "Thanks! Your request is in.", "We'll review your job and usually reply the same day.",
                 button=("Back to Home", f"{root}index.html")) + f"""
 
   <section aria-labelledby="ty-next">
     <div class="wrap">
       <div class="section-head"><h2 id="ty-next">What happens next</h2></div>
       <ol class="ty-steps">
-        <li><strong>We review your photos and details</strong><span>Today or the next business day.</span></li>
+        <li><strong>We review your photos and details</strong><span>Usually the same day.</span></li>
         <li><strong>You get a clear price</strong><span>By text, call or email, whichever you gave us.</span></li>
         <li><strong>You pick a time</strong><span>We show up, get it done and clean up.</span></li>
       </ol>
@@ -2106,7 +2104,7 @@ def build_town(t):
     local = "\n".join(f"        <p>{esc(p)}</p>" for p in t["local"])
     nearby = town_links(root, t["nearby"])
     faqs = list(t.get("faqs", [])) + [
-        (f"How soon can you get to {t['name']}?", "We reply as soon as we can, usually within a business day, then offer you the next open time that fits your schedule."),
+        (f"How soon can you get to {t['name']}?", "We usually reply the same day, then offer you the next open time that fits your schedule."),
         (f"What jobs do you do in {t['name']}?", "Repairs, drywall, painting, TV mounting, furniture assembly, doors and locks, light fixtures, gutter cleaning, junk removal and the smaller installs listed on our services page. If you're not sure, send a photo and ask."),
     ]
     local_pages = [f"service-areas/{t['slug']}/{x['slug']}.html" for x in CITY_SERVICES if x["town"] == t["slug"]]

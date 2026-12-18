@@ -67,7 +67,7 @@ FAQ_GROUPS = [
         ("Is it cheaper to do several jobs in one visit?", "Usually. Grouping small jobs means one trip and one setup, so the visit goes further. Send us your whole list."),
     ]),
     ("Booking and scheduling", [
-        ("How quickly do you reply?", "We reply within 1 business day, often sooner."),
+        ("How quickly do you reply?", "We usually reply the same day."),
         ("Do you offer same-day service?", "Sometimes. Same-day scheduling is often available for smaller jobs in and near Lexington. We'll offer the next open time when we reply."),
         ("Do I need to be home?", "For most jobs, yes, so you can approve placement and check the finished work. For rentals, we can coordinate access with the property manager or tenant."),
         ("What should I have ready?", "Clear a little space around the work area, have any parts or products you bought on hand, and keep pets in another room while we work."),

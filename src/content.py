@@ -319,7 +319,7 @@ TOWNS = [
         "intro": "Lexington is home for Busy Beaver Handyman. We work all over town, from older houses near downtown to newer neighborhoods on the edges of the city.",
         "local": [
             "Lexington's housing runs the range. Older homes in neighborhoods like Chevy Chase have plaster walls, original trim and doors that have settled over the years. Newer areas like Hamburg and Masterson Station tend to need TV mounting, shelving and the small fixes that come after a move.",
-            "Because Lexington is our home base, it's where we can usually schedule soonest. Send your list with a few photos and we'll reply within 1 business day.",
+            "Because Lexington is our home base, it's where we can usually schedule soonest. Send your list with a few photos and we'll usually reply the same day.",
         ],
         "popular": ["tv-mounting", "drywall-repair", "doors-and-locks", "general-repairs"],
         "nearby": ["nicholasville-ky", "georgetown-ky", "versailles-ky", "winchester-ky"],

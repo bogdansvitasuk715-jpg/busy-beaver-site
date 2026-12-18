@@ -59,7 +59,7 @@ POSTS = [
                 "Your preferred days and times",
             ]),
             ("tip", "Got several jobs? Put them all in one request. Grouping work into one visit is usually the best value."),
-            ("p", "When you're ready, send everything through our [[#quote|estimate form]]. We reply within 1 business day with a price or a couple of quick questions."),
+            ("p", "When you're ready, send everything through our [[#quote|estimate form]]. We usually reply the same day with a price or a couple of quick questions."),
         ],
     },
     {
