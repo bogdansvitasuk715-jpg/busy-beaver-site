@@ -9,8 +9,8 @@
       enabled: true,
       tag: "New customer special",
       amount: "$50 OFF",
-      line: "On your first handyman job",
-      terms: "For new customers in our service area. Good on repairs, installs and upkeep. We add it to your estimate automatically.",
+      line: "Any Handyman Service",
+      terms: "For new customers. Valid on repairs, installations and home improvement services.",
       summary: "$50 off first job (new customer)",
       delaySeconds: 6
     }
