@@ -34,5 +34,5 @@ confirm the right to use each photo before these pages go live.
 ## Real job photos (images/work/jobs/)
 
 Owner-supplied photos from Busy Beaver's own jobs (ceiling fans, mailboxes, holiday lights,
-locks, door closer, assembly, shelves, accent walls, art hanging, garbage disposal).
-The customer's name sign in `reclaimed-wood-accent-wall` is blurred for privacy.
+locks, door closer, assembly, shelves, art hanging, garbage disposal, decks,
+crawl space door, handrail, wall sconces).
