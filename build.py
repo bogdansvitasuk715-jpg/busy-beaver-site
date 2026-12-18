@@ -686,7 +686,7 @@ def render(path, title, description, main, root, schema="", noindex=False, cta_q
 <meta property="og:image" content="https://{DOMAIN}/images/brand/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/site.css?v={CSS_VER}">
 {schema}</head>
 <body>
