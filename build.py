@@ -1020,6 +1020,60 @@ def service_related(root, s):
   </section>"""
 
 
+GROUP_KICKER = {slug: kick for kick, slugs in [
+    ("Repair services", ["general-repairs", "drywall-repair", "doors-and-locks"]),
+    ("Installation services", ["tv-mounting", "lights-and-fixtures", "furniture-assembly"]),
+    ("Painting & upkeep", ["painting", "gutter-cleaning", "junk-removal"])] for slug in slugs}
+
+
+def service_photo(slug):
+    """Background photo for a main service (and the pages under it)."""
+    s = SERVICE_BY_SLUG.get(slug)
+    h = (s or {}).get("hero") or {}
+    for cand in (h.get("src"), f'images/installs/{h["photo"]}.webp' if h.get("photo") else None, f"images/services/{slug}.webp"):
+        if cand and (ROOT / cand).exists():
+            return cand
+    return "images/pages/home-hero.webp"
+
+
+def svc_hero(root, h1, line, trail, kicker, photo):
+    """Service page top: full-width photo with a blue tint, breadcrumbs, kicker, headline, two buttons."""
+    first, rest = short_line(line, limit=240)
+    first = first or HERO_FALLBACK
+    w, hgt = _img_size(photo, (1320, 812))
+    intro = f'\n  <div class="hero-intro"><div class="wrap"><p>{esc(rest)}</p></div></div>' if rest else ""
+    return f"""  <div class="svc-hero">
+    <img class="svc-hero-bg" src="{root}{photo}" width="{w}" height="{hgt}" fetchpriority="high" alt="">
+    <div class="wrap svc-hero-inner">
+      <nav class="breadcrumb svc-crumbs" aria-label="Breadcrumb">{trail}</nav>
+      <p class="svc-kicker">{esc(kicker)}</p>
+      <h1>{esc(h1)}</h1>
+      <p class="svc-hero-line">{esc(first)}</p>
+      <div class="home-hero-actions">
+        <a class="btn btn-primary btn-lg" href="#quote">Get a Free Estimate</a>
+        <a class="btn btn-ghost btn-lg" href="tel:{PHONE_TEL}">{icon("i-phone")}{PHONE_DISPLAY}</a>
+      </div>
+    </div>
+  </div>{intro}"""
+
+
+def svc_wwd(items):
+    """'What we do' checklist right under the service hero."""
+    if not items:
+        return ""
+    lis = "\n".join(f'          <li>{icon("i-check", "ic-check-o")}{esc(i)}</li>' for i in items)
+    return f"""
+
+  <section class="svc-wwd" aria-labelledby="wwd-title">
+    <div class="wrap">
+      <h2 id="wwd-title">What we do</h2>
+      <ul class="wwd-checks">
+{lis}
+      </ul>
+    </div>
+  </section>"""
+
+
 def service_split_hero(root, s):
     """Service page header: the shared hero with a real job photo."""
     h = s["hero"]
@@ -1068,9 +1122,10 @@ def build_service(s):
         </ul>
         <p class="walls-note">{esc(s.get("walls_note", ""))}</p>"""
     faqs = s["faq"] + s.get("more_faq", [])
-    hero = service_split_hero(root, s) if s.get("hero") else page_hero(
-        root, [("Services", f"{root}services.html"), (s["name"], "")], s["title"], s["intro"],
-        eyebrow=s["name"], bg=f"images/services/{s['slug']}.webp", pos="60% 40%")
+    h = s.get("hero") or {}
+    trail = crumb_trail(root, [("Services", f"{root}services.html"), (s["name"], "")])
+    hero = svc_hero(root, f'{h["h1"]} {h["accent"]}' if h else s["title"], h.get("lede") or s["intro"], trail,
+                    GROUP_KICKER.get(s["slug"], "Our services"), service_photo(s["slug"])) + svc_wwd(s["includes"])
     if s.get("why"):
         cards = "\n".join(f'        <li class="why-card"><span class="why-icon">{icon(ic)}</span><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>' for ic, t, d in s["why"])
         middle = f"""
@@ -1087,11 +1142,7 @@ def build_service(s):
   <section class="alt" aria-labelledby="included-title">
     <div class="wrap content-grid">
       <div class="prose">
-        <h2 id="included-title">What's included</h2>
-        <ul class="checklist">
-{checklist}
-        </ul>
-        <h2>How we do it</h2>
+        <h2 id="included-title">How we do it</h2>
 {body}{extra}
       </div>
 {aside_card(root)}
@@ -1103,11 +1154,7 @@ def build_service(s):
   <section aria-labelledby="included-title">
     <div class="wrap content-grid">
       <div class="prose">
-        <h2 id="included-title">What's included</h2>
-        <ul class="checklist">
-{checklist}
-        </ul>
-        <h2>How we do it</h2>
+        <h2 id="included-title">How we do it</h2>
 {body}{extra}
       </div>
 {aside_card(root)}
@@ -1166,13 +1213,7 @@ def build_subservice(x):
         if "$99" in x.get("price", ""):
             x = dict(x, price_from=TV_FROM)
         return build_subservice_custom(x, root, parent, q, check, price)
-    blocks = [f"""      <section class="sub-block" aria-labelledby="inc-title">
-        <h2 id="inc-title">{esc(x["included_title"])}</h2>
-        <p>{esc(x["included_intro"])}</p>
-        <ul class="checklist checklist-1">
-{check(x["included"])}
-        </ul>
-      </section>"""]
+    blocks = []
     if x.get("mount"):
         blocks.append('      <section class="sub-block" aria-labelledby="mount-title">\n        <h2 id="mount-title">Do you need to buy your own mount?</h2>\n'
                       + "\n".join(f"        <p>{esc(p)}</p>" for p in MOUNT_TEXT) + "\n      </section>")
@@ -1213,7 +1254,8 @@ def build_subservice(x):
     rel_html += f'\n        <li><a class="related-card" href="{root}services/{parent["slug"]}.html"><strong>All {esc(parent["name"])}</strong><span>Every kind of TV install we do, with photos and a video.</span></a></li>'
     trail = (f'<a href="{root}index.html">Home</a> <span aria-hidden="true">/</span> <a href="{root}services.html">Services</a> <span aria-hidden="true">/</span> '
              f'<a href="{root}services/{parent["slug"]}.html">{esc(parent["name"])}</a> <span aria-hidden="true">/</span> <span aria-current="page">{esc(x["name"])}</span>')
-    main = hero(root, x["title"], x["lede"], trail=trail) + f"""
+    main = svc_hero(root, x["title"], x["lede"], trail, GROUP_KICKER.get(parent["slug"], "Our services"),
+                    service_photo(parent["slug"])) + svc_wwd(x["included"]) + f"""
 
   <div class="sub-body">
     <div class="wrap">
@@ -1261,10 +1303,19 @@ def cta_band(root, title, text, query):
   </section>"""
 
 
-def build_subservice_custom(x, root, parent, q, check, price, crumb=None, related=None, path=None, area=None):
+def build_subservice_custom(x, root, parent, q, check, price, crumb=None, related=None, path=None, area=None, top=None, kicker=None, photo=None):
     """Detail page with its own sections, written for that one job type."""
     blocks = []
-    for i, sec in enumerate(x["sections"], 1):
+    # The first list on the page moves up into "What we do"; a section that was only that list is dropped.
+    wwd_items, sections = [], []
+    for sec in x["sections"]:
+        if not wwd_items and sec.get("list"):
+            wwd_items = sec["list"]
+            sec = {k: v for k, v in sec.items() if k != "list"}
+            if not (sec.get("intro") or sec.get("paras") or sec.get("after")):
+                continue
+        sections.append(sec)
+    for i, sec in enumerate(sections, 1):
         body = []
         if sec.get("intro"):
             body.append(f"        <p>{esc(sec['intro'])}</p>")
@@ -1282,7 +1333,9 @@ def build_subservice_custom(x, root, parent, q, check, price, crumb=None, relate
         related = sub_related(root, x, parent)
     path = path or f"services/{x['slug']}.html"
     trail = f'<a href="{root}index.html">Home</a> <span aria-hidden="true">/</span> {crumb}<span aria-current="page">{esc(x["name"])}</span>'
-    main = hero(root, x["title"], x["lede"], trail=trail) + f"""
+    top = top or (parent["slug"] if parent else None)
+    kicker = kicker or GROUP_KICKER.get(top, "Our services")
+    main = svc_hero(root, x["title"], x["lede"], trail, kicker, photo or (service_photo(top) if top else "images/pages/home-hero.webp")) + svc_wwd(wwd_items) + f"""
 
   <div class="sub-body">
     <div class="wrap">
@@ -1579,7 +1632,8 @@ def build_pm_service(x):
     others = [y for y in PM_SERVICES if y["slug"] != x["slug"]][:3]
     related = "\n".join(f'        <li><a class="related-card" href="{root}property-managers/{y["slug"]}.html"><strong>{esc(y["name"])}</strong><span>{esc(y["card"])}</span></a></li>' for y in others)
     related += f'\n        <li><a class="related-card" href="{root}property-managers.html"><strong>All property services</strong><span>Everything we handle for landlords and property managers.</span></a></li>'
-    build_subservice_custom(x, root, None, q, check, "", crumb=crumb, related=related, path=f"property-managers/{x['slug']}.html")
+    build_subservice_custom(x, root, None, q, check, "", crumb=crumb, related=related, path=f"property-managers/{x['slug']}.html",
+                            kicker="For property managers", photo="images/pages/property-managers-team.webp")
 
 
 def build_privacy():
@@ -2231,7 +2285,7 @@ def build_extra_service(x):
              f'<a href="{root}services/{parent["slug"]}.html">{esc(pname)}</a> <span aria-hidden="true">/</span> ')
     children = [f"services/{e['slug']}.html" for e in EXTRA_SERVICES if e["parent"] == x["slug"]]
     paths = list(dict.fromkeys(children + x["related"]))
-    build_subservice_custom(x, root, parent, q, check, "", crumb=crumb, related=rel_cards(root, paths), path=f"services/{x['slug']}.html")
+    build_subservice_custom(x, root, parent, q, check, "", crumb=crumb, related=rel_cards(root, paths), path=f"services/{x['slug']}.html", top=top["slug"])
 
 
 def build_city_service(x):
@@ -2248,7 +2302,8 @@ def build_city_service(x):
         x = dict(x, price_from=TV_FROM)
         price = f'<p class="sub-price">TV mounting starts at ${TV_FROM}. You get the full price before any work begins.</p>'
     build_subservice_custom(x, root, None, q, check, price, crumb=crumb, related=related,
-                            path=f"service-areas/{t['slug']}/{x['slug']}.html", area=f"{t['name']}, KY")
+                            path=f"service-areas/{t['slug']}/{x['slug']}.html", area=f"{t['name']}, KY",
+                            top=x["service"] if x["service"] in SERVICE_BY_SLUG else None, kicker=f"{t['name']}, KY")
 
 
 def build_project(p):

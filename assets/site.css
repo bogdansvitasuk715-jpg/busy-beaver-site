@@ -1429,3 +1429,28 @@
   .wwd-more:hover svg { transform: translateX(3px); }
   .section-foot.center { text-align: center; }
   @media (max-width: 980px) { .wwd-grid { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; } }
+  /* Service page hero: full-width photo with a blue tint (same feel as the homepage) */
+  .svc-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--choc); color: var(--white); padding-block: clamp(36px, 5vw, 64px) clamp(56px, 7vw, 96px); }
+  .svc-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; z-index: -2; }
+  .svc-hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, rgba(16,24,56,.9) 0%, rgba(24,34,78,.8) 50%, rgba(30,44,96,.62) 100%); }
+  .svc-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 clamp(28px, 4vw, 44px); font-size: .92rem; color: rgba(255,255,255,.72); }
+  .svc-crumbs a { color: rgba(255,255,255,.78); text-decoration: none; }
+  .svc-crumbs a:hover { color: var(--white); text-decoration: underline; }
+  .svc-crumbs [aria-current] { color: var(--white); font-weight: 700; }
+  .svc-crumbs [aria-hidden] { opacity: .55; }
+  .svc-kicker { margin: 0 0 12px; font-family: var(--font-head); font-size: .84rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow-hi); }
+  .svc-hero h1 { color: var(--white); font-size: clamp(2.1rem, 4vw, 3.3rem); line-height: 1.1; font-weight: 700; max-width: 24ch; margin: 0 0 16px; }
+  .svc-hero-line { color: rgba(255,255,255,.88); font-size: clamp(1.06rem, 1.35vw, 1.2rem); line-height: 1.6; max-width: 62ch; margin: 0 0 30px; }
+  .svc-hero .home-hero-actions { margin-bottom: 0; }
+  .svc-hero + .hero-intro { padding-top: clamp(28px, 3.5vw, 40px); }
+  @media (max-width: 520px) { .svc-hero .home-hero-actions .btn { width: 100%; } }
+  /* "What we do" checklist under the service hero */
+  .svc-wwd { padding-block: clamp(48px, 6vw, 72px) clamp(24px, 3vw, 36px); }
+  .svc-wwd h2 { margin-bottom: 22px; }
+  .wwd-checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; max-width: 900px; }
+  .wwd-checks li { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; color: var(--choc); line-height: 1.45; }
+  .wwd-checks svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+  svg.ic-check-o { color: var(--sage-deep); }
+  .svc-wwd + section, .svc-wwd + .sub-body { padding-top: clamp(36px, 5vw, 64px); }
+  @media (max-width: 640px) { .wwd-checks { grid-template-columns: 1fr; } }
