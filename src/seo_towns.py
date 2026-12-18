@@ -129,11 +129,7 @@ TOWN_EXTRA = {
         "faqs": [("Do you work near the University of Kentucky?", "Yes. We work in rentals and homes all around campus, and we handle turnover lists for landlords between tenants."),
                  ("Can you do small jobs, or only big projects?", "Small jobs are most of what we do. A loose railing, a hole in the drywall or a TV to hang is a perfectly good reason to call. Bundle a few and the visit goes further.")],
     },
-    "nicholasville-ky": {
-        "more": ["Brannon Crossing, the neighborhoods off Main Street and the newer subdivisions toward Keene and Wilmore all keep us busy. Newer homes usually mean TV mounting, shelving and furniture assembly; established ones mean drywall, doors and general repairs."],
-        "faqs": [("Do you work in Wilmore?", "Yes, we take jobs in Wilmore and around Jessamine County. Include your address and we'll confirm."),
-                 ("Can you finish a move-in list in a new Nicholasville home?", "Yes. TV mounting, curtain rods, shelves, mirrors and furniture assembly can usually be done in one visit.")],
-    },
+    # nicholasville-ky: full copy now lives in content.py (TOWNS)
     "georgetown-ky": {
         "more": ["Georgetown's newer neighborhoods off Cherry Blossom Way and along the bypass are mostly move-in and upgrade work. Homes near Georgetown College and downtown lean toward repairs on older doors, trim and walls."],
         "faqs": [("Do you install TVs in new Georgetown homes?", "Yes, that's one of our most common Georgetown jobs. Send the TV size and a photo of the wall for a quick price."),

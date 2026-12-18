@@ -1,0 +1,507 @@
+"""More town + service pages: Nicholasville, Versailles, Richmond and Paris.
+Each page is written for its own town so it isn't a copy of the others."""
+
+_J = "images/work/jobs/"
+
+CITY_MORE = [
+    # ---------------- Nicholasville ----------------
+    {
+        "town": "nicholasville-ky", "slug": "furniture-assembly", "service": "furniture-assembly", "icon": "s-box",
+        "name": "Furniture assembly in Nicholasville",
+        "title": "Furniture Assembly in Nicholasville, KY",
+        "seo_title": "Furniture Assembly in Nicholasville, KY | Busy Beaver Handyman",
+        "meta": "Furniture assembly in Nicholasville and Jessamine County: beds, dressers, desks, cribs, shelving and patio sets, built square and anchored. Free estimates.",
+        "lede": "Flat-pack furniture built for you in Nicholasville, Wilmore and around Jessamine County: bedrooms, home offices, nurseries and patios.",
+        "summary": "Moving into a new house in Nicholasville usually means a stack of boxes from the same few stores. We build it, set it where you want it and anchor anything tall to the wall, so you can spend the weekend unpacking instead of reading instructions.",
+        "photos": [(_J + "bed-and-desk-assembly.webp", "Bed frame and matching desk assembled in a bedroom"),
+                   (_J + "vanity-dresser-assembly.webp", "Black gloss vanity dresser with a lighted mirror, assembled"),
+                   (_J + "patio-furniture-assembly.webp", "Glass patio table and six chairs assembled on a balcony")],
+        "sections": [
+            {"title": "What we put together", "list": [
+                "Bed frames, headboards, bunk beds and dressers",
+                "Desks, office chairs and L-shaped workstations for working from home",
+                "Cribs, changing tables and nursery shelving",
+                "Bookcases, TV stands and storage cabinets",
+                "Patio sets, grills and outdoor storage boxes",
+            ]},
+            {"title": "Anchored, not just assembled", "paras": [
+                "Dressers, bookcases and tall cabinets can tip when a child climbs or pulls on a drawer. We anchor them to the wall with the included kit or a better one, into a stud where we can.",
+            ]},
+            {"title": "One visit for the whole move-in list", "paras": [
+                "If you also need a TV mounted, curtain rods hung or shelves put up, add them to the same request. Doing it together is faster and usually costs less than separate visits.",
+            ]},
+        ],
+        "faq": [
+            ("Do I need to be home while you assemble?", "Someone needs to let us in and show us where things go. After that you can carry on with your day."),
+            ("Can you take the boxes away?", "We break down the packaging and leave it neatly. If you need it hauled away, mention it in your request."),
+            ("Do you assemble in Wilmore and Keene?", "Yes, anywhere in Jessamine County. Put your address in the request and we'll confirm."),
+        ],
+        "related": ["services/furniture-assembly.html", "services/ikea-furniture-assembly.html", "services/office-furniture-assembly.html", "services/outdoor-furniture-assembly.html"],
+    },
+    {
+        "town": "nicholasville-ky", "slug": "door-repair", "service": "doors-and-locks", "icon": "s-door",
+        "name": "Door repair in Nicholasville",
+        "title": "Door Repair & Lock Installation in Nicholasville, KY",
+        "seo_title": "Door Repair in Nicholasville, KY | Busy Beaver Handyman",
+        "meta": "Door repair in Nicholasville, KY: sticking and sagging doors, latches, hinges, handles, deadbolts and smart locks. Wilmore and Jessamine County too.",
+        "lede": "Sticking, sagging and rattling doors fixed in Nicholasville and around Jessamine County. New handles, deadbolts and smart locks installed.",
+        "summary": "In newer Nicholasville homes, doors often start rubbing or stop latching once the house settles in its first few years. In older homes near downtown, solid wood doors swell in summer and frames shift over time. Either way we find the cause and fix it properly.",
+        "photos": [(_J + "smart-lock-fingerprint.webp", "Fingerprint smart lock installed on a black front door"),
+                   (_J + "smart-lock-inside.webp", "Inside unit of a smart deadbolt on a white door"),
+                   (_J + "crawl-space-door.webp", "New crawl space door with hinges, handle and latch")],
+        "sections": [
+            {"title": "Door problems we fix", "list": [
+                "Doors that rub at the top or side after the house settles",
+                "Latches that won't catch and strike plates that need moving",
+                "Loose or sagging hinges and squeaks",
+                "Closet and bypass doors that jump the track",
+                "Worn weatherstripping and sweeps on exterior doors",
+            ]},
+            {"title": "Locks and hardware", "paras": [
+                "Just bought a house? We can replace the lock sets and deadbolts so old keys stop working, keyed alike if you want. We also install keypad and fingerprint smart locks and new handles and levers throughout the house.",
+            ]},
+        ],
+        "faq": [
+            ("Can you change all the locks after we move in?", "Yes. Tell us how many exterior doors and whether you want one key for all of them, and we'll price it before we start."),
+            ("Do you install smart locks?", "Yes, most keypad and fingerprint deadbolts that fit a standard door. Have the lock on hand, or ask us what will fit your door."),
+            ("My new-build door suddenly sticks. Why?", "New houses settle during the first few years and frames move slightly. Usually tightening the hinges or adjusting the strike fixes it without planing the door."),
+        ],
+        "related": ["services/doors-and-locks.html", "services/smart-home-installation.html", "services/crawl-space-door-repair.html", "services/general-repairs.html"],
+    },
+    {
+        "town": "nicholasville-ky", "slug": "junk-removal", "service": "junk-removal", "icon": "s-truck",
+        "name": "Junk removal in Nicholasville",
+        "title": "Junk Removal in Nicholasville, KY",
+        "seo_title": "Junk Removal in Nicholasville, KY | Busy Beaver Handyman",
+        "meta": "Junk removal in Nicholasville and Jessamine County: old furniture, garage and basement clean-outs, move-out leftovers and project debris hauled away.",
+        "lede": "Old furniture, garage clutter and move-out leftovers loaded up and hauled away in Nicholasville, Wilmore and around Jessamine County.",
+        "summary": "Most junk removal jobs start with a garage you can't park in, a basement full of old furniture, or what the last tenant left behind. Send a few photos of the pile and we'll give you a price to load it up and take it away.",
+        "sections": [
+            {"title": "What we haul", "list": [
+                "Old couches, mattresses, tables and dressers",
+                "Garage, basement and shed clean-outs",
+                "Leftovers after a move-out or estate clean-out",
+                "Debris from small projects: old fixtures, trim, boxes and packaging",
+                "Yard items like broken patio furniture and old grills",
+            ]},
+            {"title": "Pair it with repairs", "paras": [
+                "Clearing out a rental between tenants or getting a house ready to list? We can haul the junk and take care of the patching, painting and small fixes in the same visit.",
+            ]},
+        ],
+        "faq": [
+            ("How do you price junk removal?", "By how much there is and how hard it is to get out. Photos of the whole pile and where it sits (garage, basement, upstairs) let us give you a price up front."),
+            ("Is there anything you won't take?", "We don't take hazardous materials like paint cans with paint in them, chemicals, fuel or tires. Ask if you're not sure."),
+            ("Do I need to carry everything outside first?", "No. We load it from wherever it is."),
+        ],
+        "related": ["services/junk-removal.html", "services/move-in-move-out-repairs.html", "services/pre-sale-home-repairs.html", "services/general-repairs.html"],
+    },
+    {
+        "town": "nicholasville-ky", "slug": "gutter-cleaning", "service": "gutter-cleaning", "icon": "s-gutter",
+        "name": "Gutter cleaning in Nicholasville",
+        "title": "Gutter Cleaning in Nicholasville, KY",
+        "seo_title": "Gutter Cleaning in Nicholasville, KY | Busy Beaver Handyman",
+        "meta": "Gutter cleaning in Nicholasville and Jessamine County: gutters cleared, downspouts flushed and loose sections pointed out. Free estimates.",
+        "lede": "Gutters cleared and downspouts flushed in Nicholasville, Wilmore and around Jessamine County, with a note on anything that looks loose.",
+        "summary": "Clogged gutters spill over, soak the siding and send water toward the foundation. Late fall after the leaves drop and again in spring are the usual times. We clear the gutters, flush the downspouts and tell you about anything we notice up there.",
+        "sections": [
+            {"title": "What's included", "list": [
+                "Leaves and debris cleared from the gutters by hand",
+                "Downspouts flushed so water actually drains",
+                "A look at loose hangers, sagging sections and leaking seams",
+                "Debris bagged and taken away, not left in your flower beds",
+            ]},
+            {"title": "Small fixes while we're there", "paras": [
+                "Loose gutter hangers and downspouts that came apart can often be refastened on the same visit. If a section needs replacing, we'll tell you and give you a price first.",
+            ]},
+        ],
+        "faq": [
+            ("How often should gutters be cleaned?", "Most homes need it at least once a year, usually late fall. Houses under big trees may need spring and fall."),
+            ("Do you clean two-story gutters?", "Send a photo of the house and we'll tell you if it's a job for us."),
+            ("Do you install gutter guards?", "Ask us. It depends on your gutters and the guard you have in mind."),
+        ],
+        "related": ["services/gutter-cleaning.html", "services/soffit-repair.html", "services/home-maintenance.html", "services/general-repairs.html"],
+    },
+    {
+        "town": "nicholasville-ky", "slug": "light-fixtures-ceiling-fans", "service": "lights-and-fixtures", "icon": "s-bulb",
+        "name": "Light fixtures and ceiling fans in Nicholasville",
+        "title": "Light Fixture and Ceiling Fan Installation in Nicholasville, KY",
+        "seo_title": "Ceiling Fan & Light Fixture Installation in Nicholasville, KY | Busy Beaver",
+        "meta": "Ceiling fan and light fixture installation in Nicholasville, KY: swap builder-grade fixtures, hang fans, sconces and pendants on existing wiring.",
+        "lede": "Builder-grade lights swapped, ceiling fans hung and sconces installed in Nicholasville and around Jessamine County, on the wiring you already have.",
+        "summary": "A lot of newer Nicholasville homes come with basic fixtures that owners want to replace once they've moved in. Swapping a light or putting a fan where a light already is counts as everyday handyman work. New circuits and new wiring are a job for a licensed electrician, and we'll tell you if that's what you need.",
+        "photos": [(_J + "ceiling-fan-remote.webp", "Five-blade ceiling fan with a light and remote, installed on a green ceiling"),
+                   (_J + "three-blade-ceiling-fan.webp", "Black three-blade ceiling fan with a light kit in a bedroom"),
+                   (_J + "wall-sconces-mirror.webp", "Two black wall sconces installed on each side of an arched mirror")],
+        "sections": [
+            {"title": "What we install", "list": [
+                "Ceiling fans where a light or fan already is, with a fan-rated box",
+                "Pendants, chandeliers and flush-mount lights",
+                "Bathroom vanity lights and wall sconces on existing wiring",
+                "Outdoor porch and garage lights",
+                "Smart switches and dimmers in an existing box",
+            ]},
+            {"title": "When you need an electrician instead", "paras": [
+                "If there's no box where you want the light, the breaker keeps tripping, or the wiring is old or damaged, that's electrician work. We'll say so up front rather than guess.",
+            ]},
+        ],
+        "faq": [
+            ("Can you hang a fan where my light is now?", "Usually, yes. We check that the ceiling box is rated for a fan and replace it with a fan-rated one if it isn't."),
+            ("Should I buy the fixture first?", "Yes, pick the fixture or fan you like and have it on hand. Send a photo of it and the ceiling, and we'll give you a price."),
+            ("Can you do several rooms at once?", "Yes. Swapping all the builder-grade fixtures in one visit is a common request."),
+        ],
+        "related": ["services/lights-and-fixtures.html", "services/ceiling-fan-installation.html", "services/smart-home-installation.html", "services/permanent-outdoor-lighting.html"],
+    },
+    {
+        "town": "nicholasville-ky", "slug": "interior-painting", "service": "painting", "icon": "s-paint",
+        "name": "Interior painting in Nicholasville",
+        "title": "Interior Painting in Nicholasville, KY",
+        "seo_title": "Interior Painting in Nicholasville, KY | Busy Beaver Handyman",
+        "meta": "Interior painting in Nicholasville, KY: single rooms, accent walls, trim, doors and touch-ups after repairs. Clean lines, tidy work. Free estimates.",
+        "lede": "Rooms, accent walls, trim and doors painted in Nicholasville and around Jessamine County, with patching done first so the finish looks right.",
+        "summary": "Most of the painting we're asked to do is smaller than a whole house: one bedroom, a nursery, an accent wall, a hallway full of scuffs, or trim and doors that need fresh paint. We patch and prep first, because paint only looks as good as the wall underneath.",
+        "sections": [
+            {"title": "Painting jobs we take", "list": [
+                "Single rooms, nurseries and accent walls",
+                "Walls after drywall repairs, so the patch disappears",
+                "Baseboards, trim and interior doors",
+                "Touch-ups before listing a house or after a tenant moves out",
+                "Ceilings with water stains, once the leak is fixed",
+            ]},
+            {"title": "Builder-flat walls", "paras": [
+                "Many newer homes have flat builder paint that marks easily. Repainting high-traffic areas in an eggshell or satin finish makes walls easier to wipe clean.",
+            ]},
+        ],
+        "faq": [
+            ("Do you supply the paint?", "Either way. You can pick the color and we'll buy it, or have your paint ready if you already have it."),
+            ("Do you move the furniture?", "We move and cover what's needed to reach the walls. Clear small items and breakables before we arrive."),
+            ("Can you paint over the dents and nail holes?", "We patch them first, sand and prime, then paint. That's the step that makes a room look finished."),
+        ],
+        "related": ["services/painting.html", "services/drywall-repair.html", "services/baseboard-trim-installation.html", "services/ceiling-water-damage-repair.html"],
+    },
+
+    # ---------------- Versailles ----------------
+    {
+        "town": "versailles-ky", "slug": "tv-mounting", "service": "tv-mounting", "icon": "s-tv",
+        "name": "TV mounting in Versailles",
+        "title": "TV Mounting in Versailles, KY",
+        "seo_title": "TV Mounting in Versailles, KY | Busy Beaver Handyman",
+        "meta": "TV mounting in Versailles and Woodford County: living rooms, fireplaces, plaster and brick walls. Level, secure, cables tidied. Starts at $99.",
+        "lede": "TV mounting in Versailles, Midway and around Woodford County, from plaster walls in older homes to newer living rooms and fireplace walls.",
+        "summary": "Versailles has a lot of older houses around downtown with plaster walls and brick fireplaces, along with newer homes on the edges of town. Each wall needs a different approach, and we bring the right anchors for plaster and masonry instead of guessing.",
+        "photos": [("images/installs/gas-fireplace-tv.webp", "Flat-screen TV mounted on a green wall above a white fireplace mantel"),
+                   ("images/installs/wood-panel-wall-tv.webp", "TV mounted on a wood-paneled wall")],
+        "sections": [
+            {"title": "Walls we mount on", "list": [
+                "Drywall over wood studs in newer homes",
+                "Plaster and lath in older houses near downtown",
+                "Brick and stone fireplaces",
+                "Wood paneling in dens and basements",
+            ]},
+            {"title": "Over the fireplace", "paras": [
+                "We check mantel depth, heat and viewing height before mounting above a fireplace, and we'll tell you honestly if a different wall would be better to watch from.",
+            ]},
+        ],
+        "faq": [
+            ("How much does TV mounting cost in Versailles?", "TV mounting starts at $99. The final price depends on the TV size, the wall and the mount, and you get it before any work begins."),
+            ("Can you mount on plaster walls?", "Yes. We find the framing behind the plaster and use anchors made for it, so the mount holds without cracking the wall."),
+            ("Do you go to Midway?", "Yes, Midway and the rest of Woodford County. Put your address in the request and we'll confirm."),
+        ],
+        "related": ["services/tv-mounting.html", "services/fireplace-tv-mounting.html", "services/brick-tv-mounting.html", "services/tv-wire-hiding.html"],
+    },
+    {
+        "town": "versailles-ky", "slug": "home-repairs", "service": "general-repairs", "icon": "s-wrench",
+        "name": "Home repairs in Versailles",
+        "title": "Handyman Home Repairs in Versailles, KY",
+        "seo_title": "Home Repairs in Versailles, KY | Busy Beaver Handyman",
+        "meta": "Handyman home repairs in Versailles and Woodford County: doors, drywall and plaster, trim, caulking, railings and small fixes. Free estimates.",
+        "lede": "The small repairs that pile up, taken care of in Versailles, Midway and around Woodford County. Send the list and a few photos.",
+        "summary": "Older Versailles homes need a gentler hand: plaster cracks, original trim and doors that have settled over decades. Newer homes need the usual after-the-warranty fixes. Either way, one visit can clear most of a to-do list.",
+        "photos": [(_J + "porch-handrail.webp", "Black metal handrail installed at a front step"),
+                   (_J + "deck-boards-replaced.webp", "Porch deck with new pressure-treated boards replaced"),
+                   (_J + "crawl-space-door.webp", "New crawl space door with hinges and a latch")],
+        "sections": [
+            {"title": "Repairs we take on", "list": [
+                "Plaster and drywall cracks, holes and nail pops",
+                "Sticking doors, loose hinges and worn hardware",
+                "Loose handrails, porch boards and steps",
+                "Caulking around tubs, sinks and windows",
+                "Trim, baseboards and small carpentry fixes",
+            ]},
+            {"title": "Farmhouses and outbuildings", "paras": [
+                "Out in the county we also take on small fixes around older farmhouses, porches and outbuildings: doors, railings, boards and hardware. Send photos and we'll tell you what we can do.",
+            ]},
+        ],
+        "faq": [
+            ("Can you fix cracked plaster?", "Yes. Small and medium plaster cracks can be repaired and painted so they blend. Large failing sections may need a different approach, and we'll say so."),
+            ("How do I get a price?", "Send the list with a photo of each item. We'll reply with a clear price, usually the same day."),
+            ("Do you work outside Versailles?", "Yes, Midway and the rest of Woodford County."),
+        ],
+        "related": ["services/general-repairs.html", "services/drywall-repair.html", "services/deck-porch-repair.html", "services/honey-do-list.html"],
+    },
+    {
+        "town": "versailles-ky", "slug": "furniture-assembly", "service": "furniture-assembly", "icon": "s-box",
+        "name": "Furniture assembly in Versailles",
+        "title": "Furniture Assembly in Versailles, KY",
+        "seo_title": "Furniture Assembly in Versailles, KY | Busy Beaver Handyman",
+        "meta": "Furniture assembly in Versailles and Woodford County: beds, dressers, desks, cribs, shelving and outdoor furniture, built square and anchored.",
+        "lede": "Beds, dressers, desks and patio sets put together in Versailles, Midway and around Woodford County, and anchored when they're tall.",
+        "summary": "Online orders arrive in heavy flat boxes with a bag of hardware. We build them, level them on your floor, and anchor dressers and bookcases to the wall so they can't tip.",
+        "photos": [(_J + "l-shaped-desk-assembly.webp", "Assembled L-shaped desk and mesh office chair"),
+                   (_J + "cat-tree-assembly.webp", "Tall cat tree with woven basket perches, assembled")],
+        "sections": [
+            {"title": "What we assemble", "list": [
+                "Bed frames, dressers and nightstands",
+                "Desks and office chairs",
+                "Cribs and nursery furniture",
+                "Bookcases, cabinets and TV stands",
+                "Patio sets, gazebos and outdoor storage",
+            ]},
+            {"title": "Older floors and walls", "paras": [
+                "Floors in older Versailles homes are rarely perfectly level. We shim furniture so drawers and doors close properly, and use the right anchors for plaster when we secure tall pieces.",
+            ]},
+        ],
+        "faq": [
+            ("How long does assembly take?", "A dresser or desk is usually under an hour or two. Send the list of items and we'll estimate the visit."),
+            ("Can you assemble outdoor furniture and gazebos?", "Yes. For large gazebos and pergolas, send the model so we can check the size and time needed."),
+            ("Do you also mount TVs and hang shelves?", "Yes. Add them to the same request and we'll do it in one visit."),
+        ],
+        "related": ["services/furniture-assembly.html", "services/outdoor-furniture-assembly.html", "services/pergola-assembly.html", "services/shelf-installation.html"],
+    },
+    {
+        "town": "versailles-ky", "slug": "door-repair", "service": "doors-and-locks", "icon": "s-door",
+        "name": "Door repair in Versailles",
+        "title": "Door Repair & Lock Installation in Versailles, KY",
+        "seo_title": "Door Repair in Versailles, KY | Busy Beaver Handyman",
+        "meta": "Door repair in Versailles, KY: sticking solid wood doors, latches, hinges, handles, deadbolts and smart locks. Midway and Woodford County too.",
+        "lede": "Sticking, sagging and drafty doors fixed in Versailles and around Woodford County. Handles, deadbolts and smart locks installed.",
+        "summary": "Solid wood doors in older Versailles homes swell in humid summers and shrink in winter, and frames shift as houses settle. We adjust, shim and plane where needed and keep the original door and trim whenever we can.",
+        "photos": [(_J + "smart-keypad-lock.webp", "Keypad smart lock installed on a blue front door"),
+                   (_J + "door-lock-cylinder.webp", "Lock cylinder removed from a patio door during a lock change")],
+        "sections": [
+            {"title": "What we fix", "list": [
+                "Doors that stick in summer or rattle in winter",
+                "Latches that don't catch and strikes that need moving",
+                "Sagging hinges and squeaks",
+                "Drafty exterior doors: weatherstripping and sweeps",
+                "Old hardware replaced with new handles, levers and deadbolts",
+            ]},
+            {"title": "Locks", "paras": [
+                "New lock sets and deadbolts so old keys stop working, keyed alike if you like, plus keypad and fingerprint smart locks on standard doors.",
+            ]},
+        ],
+        "faq": [
+            ("Can you keep my original door?", "In most cases, yes. Adjusting hinges, moving the strike or a light planing fixes most sticking doors without replacing them."),
+            ("Do you replace exterior doors?", "We handle many exterior door repairs and hardware. For a full replacement, send photos and measurements and we'll tell you if it's a fit for us."),
+            ("Can you rekey or change locks?", "We replace lock sets and deadbolts so old keys no longer work. Tell us how many doors."),
+        ],
+        "related": ["services/doors-and-locks.html", "services/smart-home-installation.html", "services/caulking-weatherproofing.html", "services/general-repairs.html"],
+    },
+
+    # ---------------- Richmond ----------------
+    {
+        "town": "richmond-ky", "slug": "home-repairs", "service": "general-repairs", "icon": "s-wrench",
+        "name": "Home repairs in Richmond",
+        "title": "Handyman Home Repairs in Richmond, KY",
+        "seo_title": "Home Repairs in Richmond, KY | Busy Beaver Handyman",
+        "meta": "Handyman home repairs in Richmond and Madison County: drywall, doors, fixtures, caulking, railings and rental fixes near EKU. Free estimates.",
+        "lede": "Home repairs and to-do lists in Richmond and around Madison County, for homeowners and for rentals near Eastern Kentucky University.",
+        "summary": "Richmond has a big mix of family homes and rental houses and apartments near EKU. Homeowners call about the usual small repairs; landlords need things fixed between tenants. We handle both, and we price the whole list before we start.",
+        "photos": [(_J + "porch-handrail.webp", "Black metal handrail installed at a front step"),
+                   (_J + "garbage-disposal.webp", "New garbage disposal installed under a kitchen sink"),
+                   (_J + "deck-boards-replaced.webp", "Porch deck with new boards replaced")],
+        "sections": [
+            {"title": "Repairs we take on", "list": [
+                "Holes and dents in drywall, patched and painted",
+                "Doors, latches, hinges and lock changes",
+                "Light fixtures, fans and faucets swapped on existing lines",
+                "Loose railings, steps and porch boards",
+                "Caulking, grout touch-ups and weatherstripping",
+            ]},
+            {"title": "Rentals near campus", "paras": [
+                "Between leases there's usually a list: wall patches, broken blinds, doors off track, missing outlet covers, a light that needs replacing. Send it with photos and we'll work through it so the unit is ready for the next tenant.",
+            ]},
+        ],
+        "faq": [
+            ("Do you work for landlords and property managers?", "Yes. Send the work order with photos and access details, and we'll confirm the price before we start."),
+            ("How far is Richmond for you?", "It's an easy drive down I-75 from Lexington. Put your address in the request and we'll offer the next open time."),
+            ("Do you go to Berea?", "Yes, Berea and the rest of Madison County."),
+        ],
+        "related": ["services/general-repairs.html", "services/move-in-move-out-repairs.html", "services/drywall-repair.html", "services/honey-do-list.html"],
+    },
+    {
+        "town": "richmond-ky", "slug": "furniture-assembly", "service": "furniture-assembly", "icon": "s-box",
+        "name": "Furniture assembly in Richmond",
+        "title": "Furniture Assembly in Richmond, KY",
+        "seo_title": "Furniture Assembly in Richmond, KY | Busy Beaver Handyman",
+        "meta": "Furniture assembly in Richmond and Madison County: beds, desks, dressers, bookcases and patio sets for homes, apartments and student move-ins.",
+        "lede": "Beds, desks and dressers put together in Richmond and around Madison County, for homes, apartments and move-ins near EKU.",
+        "summary": "Move-in season in Richmond means a lot of flat boxes: beds, desks, dressers and shelves for apartments and houses near campus. We build them quickly, set them where they go and anchor tall pieces to the wall.",
+        "photos": [(_J + "bed-and-desk-assembly.webp", "Bed frame and matching desk assembled in a bedroom"),
+                   (_J + "white-desk-assembly.webp", "Assembled white desk with chrome legs and a matching chair")],
+        "sections": [
+            {"title": "What we assemble", "list": [
+                "Bed frames, lofted and bunk beds",
+                "Desks, gaming desks and office chairs",
+                "Dressers, nightstands and wardrobes",
+                "Bookcases, shelving units and TV stands",
+                "Patio and balcony furniture",
+            ]},
+            {"title": "Parents helping with a move-in", "paras": [
+                "If you're moving a student into an apartment, you can book the assembly and someone at the apartment just needs to let us in. Send the list of items and the address.",
+            ]},
+        ],
+        "faq": [
+            ("Can you anchor furniture in an apartment?", "Yes, with small anchors that are easy to patch at move-out. Check your lease if you're unsure what's allowed."),
+            ("Do you assemble gaming desks and chairs?", "Yes, including desks with shelves, cable trays and monitor risers."),
+            ("Can you mount a TV in the same visit?", "Yes. Add it to the request with the TV size and a photo of the wall."),
+        ],
+        "related": ["services/furniture-assembly.html", "services/office-furniture-assembly.html", "services/ikea-furniture-assembly.html", "services/tv-mounting.html"],
+    },
+    {
+        "town": "richmond-ky", "slug": "door-repair", "service": "doors-and-locks", "icon": "s-door",
+        "name": "Door repair in Richmond",
+        "title": "Door Repair & Lock Changes in Richmond, KY",
+        "seo_title": "Door Repair in Richmond, KY | Busy Beaver Handyman",
+        "meta": "Door repair and lock changes in Richmond, KY: sticking doors, broken latches, closet doors, handles, deadbolts and smart locks. Free estimates.",
+        "lede": "Doors that stick, won't latch or came off the track, fixed in Richmond and around Madison County. Locks changed between tenants.",
+        "summary": "Doors take a beating, especially in rentals: latches wear out, closet doors come off the track and hinges sag. For landlords, changing locks between tenants is a regular request. We handle the repair and the hardware in one visit.",
+        "photos": [(_J + "smart-lock-fingerprint.webp", "Fingerprint smart lock installed on a front door"),
+                   (_J + "commercial-door-closer.webp", "Commercial door closer installed at the top of a door")],
+        "sections": [
+            {"title": "What we fix", "list": [
+                "Doors that stick, rub or swing on their own",
+                "Broken or loose latches and handles",
+                "Sliding and bifold closet doors off their track",
+                "Holes in hollow-core doors, or the door replaced",
+                "Door closers on apartment and office doors",
+            ]},
+            {"title": "Lock changes between tenants", "paras": [
+                "We replace lock sets and deadbolts so previous tenants' keys stop working, and can key several doors alike. Keypad smart locks are another option that saves handing out keys.",
+            ]},
+        ],
+        "faq": [
+            ("Can you replace a hollow door with a hole in it?", "Yes. Small holes can be patched; a badly damaged door is usually better replaced with a new slab hung on the existing hinges."),
+            ("Do you change locks for landlords?", "Yes. Tell us how many doors and whether you want them keyed alike."),
+            ("Do you work in Berea?", "Yes, and the rest of Madison County."),
+        ],
+        "related": ["services/doors-and-locks.html", "services/smart-home-installation.html", "services/move-in-move-out-repairs.html", "services/general-repairs.html"],
+    },
+
+    # ---------------- Paris ----------------
+    {
+        "town": "paris-ky", "slug": "tv-mounting", "service": "tv-mounting", "icon": "s-tv",
+        "name": "TV mounting in Paris",
+        "title": "TV Mounting in Paris, KY",
+        "seo_title": "TV Mounting in Paris, KY | Busy Beaver Handyman",
+        "meta": "TV mounting in Paris and Bourbon County, KY: plaster, brick and drywall walls, fireplaces and dens. Level, secure, cables tidied. Starts at $99.",
+        "lede": "TV mounting in Paris and around Bourbon County, from plaster walls and brick fireplaces in older homes to newer living rooms.",
+        "summary": "Many homes in and around Paris are older, with plaster walls, brick fireplaces and the occasional wall that isn't quite straight. We bring the right anchors for each wall and make sure the TV ends up level and at a comfortable height.",
+        "photos": [("images/installs/small-living-room-tv.webp", "TV mounted on a beige wall in a small living room"),
+                   ("images/installs/large-living-room-tv.webp", "Large TV mounted on a living room wall")],
+        "sections": [
+            {"title": "Walls we mount on", "list": [
+                "Plaster and lath in older homes",
+                "Brick and stone fireplaces",
+                "Drywall over wood studs",
+                "Paneling in dens and basements",
+            ]},
+            {"title": "Cables", "paras": [
+                "We tidy cables with paintable surface raceway so the wall stays intact. It's neat, and you can paint it to match the wall.",
+            ]},
+        ],
+        "faq": [
+            ("How much does TV mounting cost in Paris?", "TV mounting starts at $99. The final price depends on the TV size, the wall and the mount, and you'll have it before we start."),
+            ("Can you mount a TV on brick?", "Yes. We drill into the brick with masonry anchors rated for the TV and mount, not into the mortar joints alone."),
+            ("Do you go to Millersburg and the county?", "Yes, around Bourbon County. Put your address in the request and we'll confirm."),
+        ],
+        "related": ["services/tv-mounting.html", "services/brick-tv-mounting.html", "services/fireplace-tv-mounting.html", "services/tv-wire-hiding.html"],
+    },
+    {
+        "town": "paris-ky", "slug": "home-repairs", "service": "general-repairs", "icon": "s-wrench",
+        "name": "Home repairs in Paris",
+        "title": "Handyman Home Repairs in Paris, KY",
+        "seo_title": "Home Repairs in Paris, KY | Busy Beaver Handyman",
+        "meta": "Handyman home repairs in Paris and Bourbon County, KY: plaster and drywall, doors, trim, porches, railings and small carpentry. Free estimates.",
+        "lede": "Repairs for older homes and newer ones in Paris and around Bourbon County: walls, doors, porches, railings and the rest of the list.",
+        "summary": "Older homes around downtown Paris have character, and they also have plaster cracks, doors that have settled and porches that need attention. We fix what's there carefully and match the original look where we can.",
+        "photos": [(_J + "porch-handrail.webp", "Black metal handrail installed at a front step"),
+                   (_J + "deck-stair-framing.webp", "New deck with stairs and railing posts going up"),
+                   (_J + "rotted-deck-board.webp", "Rotted deck board broken through, before the repair")],
+        "sections": [
+            {"title": "Repairs we take on", "list": [
+                "Plaster and drywall cracks and holes",
+                "Sticking doors, worn hinges and old hardware",
+                "Porch boards, steps and railings",
+                "Trim, baseboards and small carpentry",
+                "Caulking and weatherstripping to cut drafts",
+            ]},
+            {"title": "Porches and steps", "paras": [
+                "Wood porches and steps take the weather. We replace soft boards, refasten loose railings and add a handrail where steps need one. If the framing underneath is the problem, we'll show you and price it before going further.",
+            ]},
+        ],
+        "faq": [
+            ("Can you match old trim?", "Often, yes. Many common profiles are still available, and small pieces can be patched rather than replaced. Send a photo and we'll tell you."),
+            ("How do I get a price?", "Send the list with a photo of each item. You'll get a clear price, usually the same day."),
+            ("Do you work outside Paris?", "Yes, around Bourbon County, including Millersburg."),
+        ],
+        "related": ["services/general-repairs.html", "services/deck-porch-repair.html", "services/finish-carpentry.html", "services/drywall-repair.html"],
+    },
+    {
+        "town": "paris-ky", "slug": "furniture-assembly", "service": "furniture-assembly", "icon": "s-box",
+        "name": "Furniture assembly in Paris",
+        "title": "Furniture Assembly in Paris, KY",
+        "seo_title": "Furniture Assembly in Paris, KY | Busy Beaver Handyman",
+        "meta": "Furniture assembly in Paris and Bourbon County, KY: beds, dressers, desks, shelving, patio sets and playsets, built square and anchored.",
+        "lede": "Flat-pack furniture and outdoor sets assembled in Paris and around Bourbon County, leveled and anchored to the wall when they're tall.",
+        "summary": "Whether it's a new bedroom set, a home office or a patio set for the porch, we put it together, set it where you want it and anchor anything that could tip.",
+        "photos": [(_J + "vanity-dresser-assembly.webp", "Black gloss vanity dresser with a lighted mirror, assembled"),
+                   (_J + "patio-furniture-assembly.webp", "Glass patio table and six chairs assembled")],
+        "sections": [
+            {"title": "What we assemble", "list": [
+                "Bed frames, dressers and nightstands",
+                "Desks and office chairs",
+                "Bookcases, cabinets and TV stands",
+                "Patio sets, porch swings and outdoor storage",
+                "Exercise equipment like bikes and benches",
+            ]},
+            {"title": "Uneven floors", "paras": [
+                "Older floors are rarely level. We shim furniture so it sits steady and drawers close properly.",
+            ]},
+        ],
+        "faq": [
+            ("Can you assemble exercise equipment?", "Yes, most bikes, rowers, benches and home gyms. Send the model so we can plan the time."),
+            ("Can you hang a porch swing?", "Yes, if the porch ceiling framing can carry it. We check before we hang it."),
+            ("Do you take away the boxes?", "We break them down and leave them neatly. Ask if you need them hauled away."),
+        ],
+        "related": ["services/furniture-assembly.html", "services/outdoor-furniture-assembly.html", "services/exercise-equipment-assembly.html", "services/shelf-installation.html"],
+    },
+    {
+        "town": "paris-ky", "slug": "door-repair", "service": "doors-and-locks", "icon": "s-door",
+        "name": "Door repair in Paris",
+        "title": "Door Repair & Lock Installation in Paris, KY",
+        "seo_title": "Door Repair in Paris, KY | Busy Beaver Handyman",
+        "meta": "Door repair in Paris, KY: sticking solid wood doors, latches, hinges, old hardware, deadbolts and smart locks. Bourbon County too.",
+        "lede": "Sticking and drafty doors fixed in Paris and around Bourbon County. Old hardware replaced, deadbolts and smart locks installed.",
+        "summary": "Original solid wood doors in older Paris homes swell and shrink with the seasons, and old mortise locks and hardware wear out. We fix the door you have where we can, and replace hardware with something that works smoothly.",
+        "photos": [(_J + "smart-lock-fingerprint.webp", "Fingerprint smart lock installed on a front door"),
+                   (_J + "smart-keypad-lock.webp", "Keypad smart lock installed on a blue front door")],
+        "sections": [
+            {"title": "What we fix", "list": [
+                "Doors that stick, rub or won't close",
+                "Latches and strikes that don't line up",
+                "Sagging hinges and squeaks",
+                "Drafts around exterior doors",
+                "Worn or mismatched handles and deadbolts",
+            ]},
+            {"title": "Old doors, new locks", "paras": [
+                "Older doors sometimes need a little work before a modern deadbolt or smart lock fits. We'll look at the door and tell you what's involved before we start.",
+            ]},
+        ],
+        "faq": [
+            ("Can you put a smart lock on an old door?", "Often, yes. Some doors need the bore adjusted first. Send a photo of the edge and face of the door."),
+            ("Do you fix drafty front doors?", "Yes. New weatherstripping and a door sweep usually make a big difference."),
+            ("Do you work outside Paris?", "Yes, around Bourbon County."),
+        ],
+        "related": ["services/doors-and-locks.html", "services/smart-home-installation.html", "services/caulking-weatherproofing.html", "services/general-repairs.html"],
+    },
+]
