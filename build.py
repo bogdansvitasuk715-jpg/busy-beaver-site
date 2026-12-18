@@ -180,23 +180,29 @@ def town_links(root, slugs=None, current=None):
 ESTIMATE_PAGE = "request-estimate.html"
 
 
-def quote_block(root, title="Ready to get your project done?", page_name="Home", town=None, query=""):
-    """Compact call to action that sends people to the dedicated estimate page."""
-    if town and not query:
-        query = f"?city={town}"
-    return f"""  <!-- f) Estimate call to action: the form itself lives on /request-estimate -->
-  <section class="alt estimate-cta" id="quote" aria-labelledby="quote-title">
-    <div class="wrap estimate-cta-inner">
-      <div>
-        <h2 id="quote-title">{esc(title)}</h2>
-        <p>Tell us what you need, add a few photos if you like, and get a free estimate. It takes about 2 minutes.</p>
-      </div>
-      <div class="estimate-cta-actions">
-        <a class="btn btn-yellow" href="{root}{ESTIMATE_PAGE}{esc(query)}">Get a Free Estimate{icon("i-arrow")}</a>
-        <a class="btn btn-outline-dark" data-tel href="#">{icon("i-phone")}<span data-phone></span></a>
+def band(root, title, text, href="#quote", section_id="quote"):
+    """Orange closing call to action, the same on every page: headline, short line, estimate + phone buttons."""
+    sid = f' id="{section_id}"' if section_id else ""
+    return f"""  <section class="cta-band"{sid} aria-labelledby="{section_id or 'cta'}-title">
+    <div class="wrap">
+      <h2 id="{section_id or 'cta'}-title">{esc(title)}</h2>
+      <p>{esc(text)}</p>
+      <div class="cta-actions">
+        <a class="btn btn-white btn-lg" href="{href}">Get a Free Estimate</a>
+        <a class="btn btn-band-ghost btn-lg" data-tel href="#">{icon("i-phone")}<span data-phone></span></a>
       </div>
     </div>
   </section>"""
+
+
+BAND_TEXT = "Free estimates across Lexington and Central Kentucky. Send a few photos and we'll reply with a clear price, usually the same day."
+
+
+def quote_block(root, title="Ready to get your project done?", page_name="Home", town=None, query=""):
+    """Closing call to action that sends people to the dedicated estimate page."""
+    if town and not query:
+        query = f"?city={town}"
+    return band(root, title, BAND_TEXT, f"{root}{ESTIMATE_PAGE}{esc(query)}")
 
 
 def contact_form(root):
@@ -658,7 +664,7 @@ def render(path, title, description, main, root, schema="", noindex=False, cta_q
         footer = (part("footer.html")
                   .replace("{{footer_services}}", footer_services(root))
                   .replace("{{footer_areas}}", footer_areas(root)))
-        if not footer_cta:  # the page ends with its own call to action
+        if not footer_cta or 'class="cta-band" id="quote"' in main:  # the page ends with its own call to action
             footer = re.sub(r'<!-- j\) CTA \+ footer -->\s*<section class="cta-band".*?</section>\s*', "", footer, count=1, flags=re.S)
         script = "site.js"
     doc = (head + part("sprite.html") + "\n" + header + "\n<main id=\"main\">\n"
@@ -852,7 +858,7 @@ def build_home():
     ])
     render("index.html", "Busy Beaver Handyman | Handyman in Lexington, KY",
            "Busy Beaver Handyman fixes, installs and maintains homes in Lexington, KY and nearby towns: Nicholasville, Georgetown, Versailles, Winchester, Richmond and Paris. Send photos for a free estimate.",
-           main, root, schema=part("schema.html"), footer_cta=False)
+           main, root, schema=part("schema.html"))
 
 
 SERVICE_GROUPS = [
@@ -1286,17 +1292,8 @@ def sub_related(root, x, parent):
 
 
 def cta_band(root, title, text, query):
-    """Dark closing call to action used on detail pages that have their own written content."""
-    return f"""  <section class="sub-cta" id="quote" aria-labelledby="quote-title">
-    <div class="wrap">
-      <h2 id="quote-title">{esc(title)}</h2>
-      <p>{esc(text)}</p>
-      <div class="sub-cta-actions">
-        <a class="btn btn-yellow" href="{root}{ESTIMATE_PAGE}{esc(query)}">Get a Free Estimate{icon("i-arrow")}</a>
-        <a class="btn btn-outline-light" data-tel href="#">{icon("i-phone")}Call <span data-phone></span></a>
-      </div>
-    </div>
-  </section>"""
+    """Closing call to action on detail pages, with that page's own headline and line."""
+    return band(root, title, text, f"{root}{ESTIMATE_PAGE}{esc(query)}")
 
 
 def build_subservice_custom(x, root, parent, q, check, price, crumb=None, related=None, path=None, area=None, top=None, kicker=None, photo=None):
@@ -2143,21 +2140,7 @@ def build_our_work():
     </div>
   </section>
 
-  <section class="work-cta" id="quote" aria-labelledby="quote-title">
-    <div class="wrap">
-      <div class="work-cta-box">
-        <div>
-          <h2 id="quote-title">Let&rsquo;s look at your project.</h2>
-          <p>Tell us what you need and send a few photos. We&rsquo;ll get back to you with a clear price, usually the same day. The estimate is free, with no obligation.</p>
-        </div>
-        <div class="work-cta-side">
-          <a class="btn btn-yellow" href="{root}{ESTIMATE_PAGE}">Get a Free Estimate{icon("i-arrow")}</a>
-          <a class="work-cta-phone" data-tel href="#">{icon("i-phone")}<span data-phone></span></a>
-          <p class="work-cta-note">Call or text · Free estimates from photos</p>
-        </div>
-      </div>
-    </div>
-  </section>"""
+{cta_band(root, "Let's look at your project.", "Tell us what you need and send a few photos. We'll reply with a clear price, usually the same day. Free, no obligation.", "")}"""
     render("our-work.html", "Our Work: Before & After Photos | Busy Beaver Handyman, Lexington KY",
            "Before and after photos of real handyman jobs by Busy Beaver Handyman in Lexington and Central Kentucky: TV mounting, wall panels, shelves, handrails and more.",
            main, root, footer_cta=False)
