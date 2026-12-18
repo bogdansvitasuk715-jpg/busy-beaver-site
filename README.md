@@ -16,7 +16,7 @@
 - Логотип і маскот вирізані з прозорим фоном: `images/brand/`.
 - Іконки сайту: `favicon-32.png`, `apple-touch-icon.png`.
 - Розмітка LocalBusiness (schema.org) у `<head>`.
-- Заявки: окрема сторінка `/request-estimate` (3 кроки: послуги, адреса й фото, контакти). Код: `build_request_estimate()` у `build.py` і `assets/estimate.js`. Надсилає у Netlify-форму `estimate`; фото йдуть у поля `photo1`–`photo5`, браузер стискає їх, щоб уся заявка вкладалася в ліміт Netlify 8 МБ. Після успішної відправки переходить на `/thank-you`. Усі кнопки «Get a Free Estimate» ведуть на цю сторінку; зі сторінок послуг додається `?service=...`, і послуга вибирається сама.
+- Заявки: окрема сторінка `/request-estimate`, одна коротка форма: ім'я, прізвище, телефон, адреса, email (необов'язково). Код: `build_request_estimate()` у `build.py` і `assets/estimate.js`. Надсилає у Netlify-форму `estimate` (поля `first_name`, `last_name`, `name`, `phone`, `address`, `email`, `services`, `page`, `offer`). Після успішної відправки переходить на `/thank-you`. Усі кнопки «Get a Free Estimate» ведуть на цю сторінку; зі сторінок послуг додається `?service=...`, і послуга записується в заявку сама.
 - Сторінка Contact має свою форму повідомлень (Netlify-форма `contact`).
 - Спливаюче вікно «$50 OFF your first job»: через 6 секунд, один раз на відвідувача. Кнопка веде до форми й додає знижку в заявку. Текст і вимкнення: `CONFIG.offer`.
 - Помічник «Ask Busy Beaver» у правому нижньому куті. Відповідає готовими відповідями за ключовими словами, без ШІ й без сервера.

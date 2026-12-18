@@ -1698,3 +1698,15 @@
   @media (max-width: 980px) { .logo-text .logo-name { font-size: 29px; } .logo-text .logo-sub { font-size: 9.5px; gap: 7px; } .logo-text .logo-sub::before, .logo-text .logo-sub::after { width: 17px; } }
   .est-header .logo-text .logo-name { font-size: 27px; }
   @font-face { font-family: "Anton"; font-style: normal; font-weight: 400; font-display: block; src: url("fonts/anton-400.woff2") format("woff2"); }
+
+  /* Simple one-step estimate form */
+  .est-simple h1 { font-size: clamp(1.8rem, 4.8vw, 2.4rem); line-height: 1.12; margin-bottom: 6px; outline: none; }
+  .est-simple .est-sub { margin-bottom: 18px; }
+  .est-for { display: inline-flex; align-items: center; gap: 8px; margin: -4px 0 18px; padding: 8px 14px; border-radius: 999px; background: #FFF1E5; color: var(--choc); font-size: .95rem; }
+  .est-for[hidden] { display: none; }
+  .est-for svg { width: 16px; height: 16px; color: var(--sage-deep); flex: none; }
+  .est-row.est-row-2 { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 420px) { .est-row.est-row-2 { grid-template-columns: 1fr; gap: 0; } }
+  .est-simple .est-actions { margin-top: 20px; }
+  .est-simple .est-note { text-align: center; margin-top: 10px; }
+  .est-simple .est-consent { margin-top: 14px; }

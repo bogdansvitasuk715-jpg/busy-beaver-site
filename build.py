@@ -661,6 +661,7 @@ def service_schema(name, description, path, area=None, price_from=None):
 
 CSS_VER = __import__("hashlib").md5((ROOT / "assets/site.css").read_bytes()).hexdigest()[:8]   # cache-buster for site.css
 JS_VER = __import__("hashlib").md5((ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
+EST_VER = __import__("hashlib").md5((ROOT / "assets/estimate.js").read_bytes()).hexdigest()[:8]   # cache-buster for estimate.js
 
 
 def render(path, title, description, main, root, schema="", noindex=False, cta_query="", minimal=False, footer_cta=True, head_first=""):
@@ -705,7 +706,7 @@ def render(path, title, description, main, root, schema="", noindex=False, cta_q
         script = "site.js"
     doc = (head + part("sprite.html") + "\n" + header + "\n<main id=\"main\">\n"
            + main + "\n</main>\n\n" + footer
-           + f'\n<script src="{root}assets/{script}{"?v=" + JS_VER if script == "site.js" else ""}"></script>\n</body>\n</html>\n')
+           + f'\n<script src="{root}assets/{script}?v={JS_VER if script == "site.js" else EST_VER}"></script>\n</body>\n</html>\n')
     doc = doc.replace("{{root}}", root)
     # Clean look: no small labels above headings
     doc = re.sub(r'\n[ \t]*<p class="(?:eyebrow|split-pill|cmp-eyebrow|ph-eyebrow)\b[^"]*"[^>]*>.*?</p>', "", doc)
@@ -2013,156 +2014,64 @@ def build_thank_you():
 
 # ---------- dedicated estimate page (/request-estimate) ----------
 
-# key, label, icon. Keys are what ?service= accepts; service-page slugs are mapped in estimate.js
-ESTIMATE_SERVICES = [
-    ("tv-mounting", "TV Mounting", "s-tv"),
-    ("furniture-assembly", "Furniture Assembly", "s-box"),
-    ("drywall-painting", "Drywall & Painting", "s-paint"),
-    ("door-repair", "Door Repair & Installation", "s-door"),
-    ("shelving", "Shelving & Wall Hanging", "i-shelf"),
-    ("general-repairs", "General Home Repairs", "s-wrench"),
-    ("property-maintenance", "Property Maintenance", "i-building"),
-    ("other", "Other / Multiple Jobs", "i-plus"),
-]
-
-US_STATES = ["AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME",
-             "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI",
-             "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY"]
-
-
 def build_request_estimate():
+    """One short form: first and last name, phone, address, optional email. The service comes from ?service= in the link."""
     root = ""
-    tiles = "\n".join(
-        f'          <label class="est-tile"><input type="checkbox" value="{esc(label)}" data-key="{key}">'
-        f'<span class="est-tile-icon">{icon(ic)}</span><span class="est-tile-name">{esc(label)}</span>'
-        f'<span class="est-tile-check">{icon("i-check")}</span></label>'
-        for key, label, ic in ESTIMATE_SERVICES)
-    states = "".join(f'<option{" selected" if st == "KY" else ""}>{st}</option>' for st in US_STATES)
-    photo_fields = "\n".join(f'        <input type="file" name="photo{i}" accept="image/*" tabindex="-1" aria-hidden="true">' for i in range(1, 6))
     main = f"""  <div class="est-wrap">
     <noscript><p class="est-noscript">This form needs JavaScript. You can also call or text us at <a data-tel href="#" data-phone></a>.</p></noscript>
-    <!-- Netlify Forms "estimate": every field below is declared here so Netlify stores it. Photos go in photo1..photo5. -->
-    <form class="est" id="est-form" name="estimate" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
+    <!-- Netlify Forms "estimate": every field below is declared here so Netlify stores it. -->
+    <form class="est est-simple" id="est-form" name="estimate" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="estimate">
+      <input type="hidden" name="name" id="f-name">
       <input type="hidden" name="services" id="f-services">
-      <input type="hidden" name="address" id="f-address">
       <input type="hidden" name="page" id="f-page" value="Request estimate page">
       <input type="hidden" name="offer" id="f-offer">
-      <div class="vh" aria-hidden="true">
-        <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label>
-{photo_fields}
-      </div>
+      <div class="vh" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></div>
 
-      <div class="est-progress" aria-live="polite">
-        <p class="est-progress-label"><span id="est-step-no">Step 1 of 3</span> · <span id="est-step-name">Your project</span></p>
-        <ol class="est-bar" aria-hidden="true"><li class="on"></li><li></li><li></li></ol>
-      </div>
+      <h1 id="h-est" tabindex="-1">Get a Free Estimate</h1>
+      <p class="est-sub">Leave your details and we'll get back to you, usually the same day.</p>
+      <p class="est-for" id="est-for" hidden>{icon("i-check")}<span>Service: <strong id="est-for-name"></strong></span></p>
 
       <div class="est-offer" id="est-offer" hidden><span>{icon("i-tag")}New customer offer applied: <strong>$50 off your first job</strong></span><button type="button" id="est-offer-remove">Remove</button></div>
 
-      <section class="est-step" data-step="1" data-name="Your project" aria-labelledby="h-step1">
-        <h1 id="h-step1" tabindex="-1">How can we help?</h1>
-        <p class="est-sub">Select the service you need.</p>
-        <fieldset class="est-tiles" aria-describedby="e-services">
-          <legend class="vh">Services</legend>
-{tiles}
-        </fieldset>
-        <p class="est-error" id="e-services" aria-live="polite"></p>
-      </section>
-
-      <section class="est-step" data-step="2" data-name="Project location" aria-labelledby="h-step2" hidden>
-        <h1 id="h-step2" tabindex="-1">Tell us about your project.</h1>
-        <p class="est-sub">Where do you need our help?</p>
-        <div class="est-address" data-address-group>
-          <div class="est-field">
-            <label for="f-street">Street address</label>
-            <input id="f-street" name="street" type="text" autocomplete="address-line1" required data-address="street" aria-describedby="e-street">
-            <p class="est-error" id="e-street" aria-live="polite"></p>
-          </div>
-          <button class="est-link" type="button" data-reveal="unit-field" aria-expanded="false">+ Add apartment or unit</button>
-          <div class="est-field" id="unit-field" hidden>
-            <label for="f-unit">Apartment / Unit <span class="est-opt">(optional)</span></label>
-            <input id="f-unit" name="unit" type="text" autocomplete="address-line2" data-address="unit">
-          </div>
-          <div class="est-row">
-            <div class="est-field est-city">
-              <label for="f-city">City</label>
-              <input id="f-city" name="city" type="text" autocomplete="address-level2" required data-address="city" aria-describedby="e-city">
-              <p class="est-error" id="e-city" aria-live="polite"></p>
-            </div>
-            <div class="est-field est-state">
-              <label for="f-state">State</label>
-              <select id="f-state" name="state" autocomplete="address-level1" data-address="state">{states}</select>
-            </div>
-            <div class="est-field est-zip">
-              <label for="f-zip">ZIP code</label>
-              <input id="f-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" required data-address="zip" aria-describedby="e-zip">
-              <p class="est-error" id="e-zip" aria-live="polite"></p>
-            </div>
-          </div>
-        </div>
-
+      <div class="est-row est-row-2">
         <div class="est-field">
-          <label for="f-details">What needs to be done? <span class="est-opt">(optional)</span></label>
-          <textarea id="f-details" name="details" rows="3" placeholder="For example: mount a 65&quot; TV above the fireplace and patch two small holes."></textarea>
-        </div>
-
-        <div class="est-photos" aria-labelledby="h-photos">
-          <div class="est-photos-head">
-            <span class="est-photos-icon">{icon("i-camera")}</span>
-            <div><h2 id="h-photos">Add project photos <span class="est-opt">(optional)</span></h2><p>Photos help us understand your project. Up to 5.</p></div>
-          </div>
-          <div class="est-photo-btns">
-            <label class="est-photo-btn">{icon("i-camera")}Take a photo<input id="f-camera" type="file" accept="image/*" capture="environment" class="vh"></label>
-            <label class="est-photo-btn">{icon("i-upload")}Upload photos<input id="f-upload" type="file" accept="image/*" multiple class="vh"></label>
-          </div>
-          <ul class="est-thumbs" id="est-thumbs" aria-label="Attached photos"></ul>
-          <p class="est-error" id="e-photos" aria-live="polite"></p>
-        </div>
-      </section>
-
-      <section class="est-step" data-step="3" data-name="Contact details" aria-labelledby="h-step3" hidden>
-        <h1 id="h-step3" tabindex="-1">Almost done!</h1>
-        <p class="est-sub">How can we reach you about your estimate?</p>
-        <div class="est-field">
-          <label for="f-name">Full name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
-          <p class="est-error" id="e-name" aria-live="polite"></p>
+          <label for="f-first">First name</label>
+          <input id="f-first" name="first_name" type="text" autocomplete="given-name" required aria-describedby="e-first_name">
+          <p class="est-error" id="e-first_name" aria-live="polite"></p>
         </div>
         <div class="est-field">
-          <label for="f-phone">Phone number</label>
-          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(859) 555-0123" aria-describedby="e-phone">
-          <p class="est-error" id="e-phone" aria-live="polite"></p>
+          <label for="f-last">Last name</label>
+          <input id="f-last" name="last_name" type="text" autocomplete="family-name" required aria-describedby="e-last_name">
+          <p class="est-error" id="e-last_name" aria-live="polite"></p>
         </div>
-        <button class="est-link" type="button" data-reveal="email-field" aria-expanded="false">+ Add email (optional)</button>
-        <div class="est-field" id="email-field" hidden>
-          <label for="f-email">Email <span class="est-opt">(optional)</span></label>
-          <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email">
-          <p class="est-error" id="e-email" aria-live="polite"></p>
-        </div>
-
-        <div class="est-summary" aria-labelledby="h-summary">
-          <h2 id="h-summary">Your request</h2>
-          <dl>
-            <div><dt>Services</dt><dd id="s-services"></dd><button class="est-edit" type="button" data-goto="1">Edit<span class="vh"> services</span></button></div>
-            <div><dt>Address</dt><dd id="s-address"></dd><button class="est-edit" type="button" data-goto="2">Edit<span class="vh"> address</span></button></div>
-            <div id="s-photos-row" hidden><dt>Photos</dt><dd id="s-photos"></dd><button class="est-edit" type="button" data-goto="2">Edit<span class="vh"> photos</span></button></div>
-          </dl>
-        </div>
-        <p class="est-consent">We'll use your contact information only to respond to this request. No promotional messages. <a href="{root}privacy.html">Privacy Policy</a></p>
-      </section>
-
-      <div class="est-actions" hidden>
-        <button class="est-back" type="button" id="est-back" hidden>{icon("i-arrow")}Back</button>
-        <button class="est-next" type="button" id="est-next">Continue</button>
-        <button class="est-submit" type="submit" id="est-submit" hidden>Request My Free Estimate</button>
       </div>
-      <p class="est-note" id="est-note" hidden>Free estimate. No obligation.</p>
+      <div class="est-field">
+        <label for="f-phone">Phone number</label>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(859) 555-0123" aria-describedby="e-phone">
+        <p class="est-error" id="e-phone" aria-live="polite"></p>
+      </div>
+      <div class="est-field">
+        <label for="f-address">Address</label>
+        <input id="f-address" name="address" type="text" autocomplete="street-address" required placeholder="Street, city, ZIP" aria-describedby="e-address">
+        <p class="est-error" id="e-address" aria-live="polite"></p>
+      </div>
+      <div class="est-field">
+        <label for="f-email">Email <span class="est-opt">(optional)</span></label>
+        <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email">
+        <p class="est-error" id="e-email" aria-live="polite"></p>
+      </div>
+
+      <div class="est-actions">
+        <button class="est-submit" type="submit" id="est-submit">Get My Free Estimate</button>
+      </div>
+      <p class="est-note">Free estimate. No obligation.</p>
       <p class="est-status" id="est-status" role="alert"></p>
+      <p class="est-consent">We'll use your contact information only to respond to this request. No promotional messages. <a href="{root}privacy.html">Privacy Policy</a></p>
     </form>
   </div>"""
     render("request-estimate.html", "Request a Free Estimate | Busy Beaver Handyman",
-           "Request a free handyman estimate from Busy Beaver Handyman in Lexington and Central Kentucky. Choose your services, add your address and photos.",
+           "Request a free handyman estimate from Busy Beaver Handyman in Lexington and Central Kentucky. Leave your name, phone and address and we'll get back to you.",
            main, root, noindex=True, minimal=True)
 
 
