@@ -323,7 +323,6 @@ CITY_MORE = [
         ],
         "faq": [
             ("Do you work for landlords and property managers?", "Yes. Send the work order with photos and access details, and we'll confirm the price before we start."),
-            ("How far is Richmond for you?", "It's an easy drive down I-75 from Lexington. Put your address in the request and we'll offer the next open time."),
             ("Do you go to Berea?", "Yes, Berea and the rest of Madison County."),
         ],
         "related": ["services/general-repairs.html", "services/move-in-move-out-repairs.html", "services/drywall-repair.html", "services/honey-do-list.html"],
