@@ -2014,64 +2014,70 @@ def build_thank_you():
 
 # ---------- dedicated estimate page (/request-estimate) ----------
 
+# Choices in the "Service needed" list. ?service=<slug> in the link picks one (see SERVICE_NAMES in estimate.js).
+ESTIMATE_SERVICES = ["Not sure yet / several jobs", "General Home Repairs", "TV Mounting", "Furniture Assembly", "Drywall Repair",
+                     "Painting", "Doors & Locks", "Lights & Fixtures", "Faucets & Toilets", "Shelving & Wall Hanging",
+                     "Garage Doors", "Gutter Cleaning", "Junk Removal", "Property Maintenance"]
+
+
 def build_request_estimate():
-    """One short form: first and last name, phone, address, optional email. The service comes from ?service= in the link."""
+    """One short form: name, phone, city or ZIP, optional job details and email, service list."""
     root = ""
+    options = "".join(f'<option>{esc(o)}</option>' for o in ESTIMATE_SERVICES)
     main = f"""  <div class="est-wrap">
     <noscript><p class="est-noscript">This form needs JavaScript. You can also call or text us at <a data-tel href="#" data-phone></a>.</p></noscript>
     <!-- Netlify Forms "estimate": every field below is declared here so Netlify stores it. -->
     <form class="est est-simple" id="est-form" name="estimate" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="estimate">
-      <input type="hidden" name="name" id="f-name">
-      <input type="hidden" name="services" id="f-services">
       <input type="hidden" name="page" id="f-page" value="Request estimate page">
       <input type="hidden" name="offer" id="f-offer">
       <div class="vh" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></div>
 
-      <h1 id="h-est" tabindex="-1">Get a Free Estimate</h1>
-      <p class="est-sub">Leave your details and we'll get back to you, usually the same day.</p>
-      <p class="est-for" id="est-for" hidden>{icon("i-check")}<span>Service: <strong id="est-for-name"></strong></span></p>
+      <p class="est-kicker">Free estimate</p>
+      <h1 id="h-est" tabindex="-1">Get your free estimate.</h1>
+      <p class="est-sub">Tell us what needs doing and where. We'll get back to you, usually the same day.</p>
 
       <div class="est-offer" id="est-offer" hidden><span>{icon("i-tag")}New customer offer applied: <strong>$50 off your first job</strong></span><button type="button" id="est-offer-remove">Remove</button></div>
 
-      <div class="est-row est-row-2">
-        <div class="est-field">
-          <label for="f-first">First name</label>
-          <input id="f-first" name="first_name" type="text" autocomplete="given-name" required aria-describedby="e-first_name">
-          <p class="est-error" id="e-first_name" aria-live="polite"></p>
-        </div>
-        <div class="est-field">
-          <label for="f-last">Last name</label>
-          <input id="f-last" name="last_name" type="text" autocomplete="family-name" required aria-describedby="e-last_name">
-          <p class="est-error" id="e-last_name" aria-live="polite"></p>
-        </div>
+      <div class="est-field">
+        <label for="f-name">Your name <span class="est-req" aria-hidden="true">*</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Full name" aria-describedby="e-name">
+        <p class="est-error" id="e-name" aria-live="polite"></p>
       </div>
       <div class="est-field">
-        <label for="f-phone">Phone number</label>
-        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(859) 555-0123" aria-describedby="e-phone">
+        <label for="f-phone">Phone number <span class="est-req" aria-hidden="true">*</span></label>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(859) 000-0000" aria-describedby="e-phone">
         <p class="est-error" id="e-phone" aria-live="polite"></p>
       </div>
       <div class="est-field">
-        <label for="f-address">Address</label>
-        <input id="f-address" name="address" type="text" autocomplete="street-address" required placeholder="Street, city, ZIP" aria-describedby="e-address">
-        <p class="est-error" id="e-address" aria-live="polite"></p>
+        <label for="f-location">City or ZIP code <span class="est-req" aria-hidden="true">*</span></label>
+        <input id="f-location" name="location" type="text" autocomplete="address-level2" required placeholder="Where is the job?" aria-describedby="e-location">
+        <p class="est-error" id="e-location" aria-live="polite"></p>
+      </div>
+      <div class="est-field">
+        <label for="f-details">What needs to be done? <span class="est-opt">(optional)</span></label>
+        <textarea id="f-details" name="details" rows="3" placeholder="For example: mount a TV, fix a door, patch a wall…"></textarea>
       </div>
       <div class="est-field">
         <label for="f-email">Email <span class="est-opt">(optional)</span></label>
         <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email">
         <p class="est-error" id="e-email" aria-live="polite"></p>
       </div>
+      <div class="est-field">
+        <label for="f-services">Service needed</label>
+        <select id="f-services" name="services">{options}</select>
+      </div>
 
       <div class="est-actions">
-        <button class="est-submit" type="submit" id="est-submit">Get My Free Estimate</button>
+        <button class="est-submit" type="submit" id="est-submit">Get my free estimate{icon("i-arrow")}</button>
       </div>
-      <p class="est-note">Free estimate. No obligation.</p>
       <p class="est-status" id="est-status" role="alert"></p>
-      <p class="est-consent">We'll use your contact information only to respond to this request. No promotional messages. <a href="{root}privacy.html">Privacy Policy</a></p>
+      <p class="est-consent">We use your details only to answer this request. No promotional messages. <a href="{root}privacy.html">Privacy Policy</a></p>
+      <p class="est-talk">{icon("i-phone")}Prefer to talk? <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></p>
     </form>
   </div>"""
     render("request-estimate.html", "Request a Free Estimate | Busy Beaver Handyman",
-           "Request a free handyman estimate from Busy Beaver Handyman in Lexington and Central Kentucky. Leave your name, phone and address and we'll get back to you.",
+           "Request a free handyman estimate from Busy Beaver Handyman in Lexington and Central Kentucky. Leave your name, phone and city and we'll get back to you.",
            main, root, noindex=True, minimal=True)
 
 

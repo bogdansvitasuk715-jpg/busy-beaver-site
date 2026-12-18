@@ -1702,11 +1702,14 @@
   /* Simple one-step estimate form */
   .est-simple h1 { font-size: clamp(1.8rem, 4.8vw, 2.4rem); line-height: 1.12; margin-bottom: 6px; outline: none; }
   .est-simple .est-sub { margin-bottom: 18px; }
-  .est-for { display: inline-flex; align-items: center; gap: 8px; margin: -4px 0 18px; padding: 8px 14px; border-radius: 999px; background: #FFF1E5; color: var(--choc); font-size: .95rem; }
-  .est-for[hidden] { display: none; }
-  .est-for svg { width: 16px; height: 16px; color: var(--sage-deep); flex: none; }
-  .est-row.est-row-2 { grid-template-columns: 1fr 1fr; }
-  @media (max-width: 420px) { .est-row.est-row-2 { grid-template-columns: 1fr; gap: 0; } }
   .est-simple .est-actions { margin-top: 20px; }
   .est-simple .est-note { text-align: center; margin-top: 10px; }
   .est-simple .est-consent { margin-top: 14px; }
+  .est-kicker { font-family: var(--font-head); font-weight: 700; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sage-deep); margin-bottom: 8px; }
+  .est-req { color: var(--sage-deep); font-weight: 700; }
+  .est-simple .est-submit { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+  .est-simple .est-submit svg { width: 18px; height: 18px; }
+  .est-simple select { appearance: auto; }
+  .est-talk { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .est-talk svg { width: 18px; height: 18px; color: var(--sage-deep); }
+  .est-talk a { font-family: var(--font-head); font-weight: 800; font-size: 1.1rem; color: var(--choc); text-decoration: none; }

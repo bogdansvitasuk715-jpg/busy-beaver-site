@@ -9,6 +9,7 @@
   const status = $("est-status");
   const KEY = "bb-estimate";
   let sending = false;
+  const btnHTML = submitBtn.innerHTML;
 
   // ---------- saved answers (text only, this tab only) ----------
   const store = {
@@ -16,39 +17,42 @@
     set(v) { try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch {} },
     clear() { try { sessionStorage.removeItem(KEY); } catch {} }
   };
-  const textFields = ["first_name", "last_name", "phone", "address", "email"];
+  const textFields = ["name", "phone", "location", "details", "email", "services"];
   const save = () => {
     const v = { offer: $("f-offer").value };
     textFields.forEach(n => v[n] = form.elements[n].value);
     store.set(v);
   };
 
-  // ---------- service from the link (?service=...) ----------
-  const SERVICE_NAMES = {
-    "tv-mounting": "TV Mounting", "standard-tv-mounting": "TV Mounting", "fireplace-tv-mounting": "TV Mounting",
-    "furniture-assembly": "Furniture Assembly",
-    "drywall-repair": "Drywall Repair", "painting": "Painting", "drywall-painting": "Drywall & Painting",
-    "doors-and-locks": "Doors & Locks", "door-repair": "Door Repair", "garage-doors": "Garage Doors",
-    "shelving": "Shelving & Wall Hanging", "shelf-installation": "Shelf Installation",
-    "general-repairs": "General Home Repairs", "lights-and-fixtures": "Lights & Fixtures",
-    "faucets-and-toilets": "Faucets & Toilets", "gutter-cleaning": "Gutter Cleaning", "junk-removal": "Junk Removal",
-    "property-maintenance": "Property Maintenance", "other": "Other / Multiple Jobs"
-  };
-  const params = new URLSearchParams(location.search);
-  const from = (params.get("service") || "").toLowerCase().replace(/[^a-z-]/g, "");
-  if (from && SERVICE_NAMES[from]) {
-    $("f-services").value = SERVICE_NAMES[from];
-    $("f-page").value = `Request estimate page (from ${from})`;
-    if (from !== "other") { $("est-for-name").textContent = SERVICE_NAMES[from]; $("est-for").hidden = false; }
-  }
-
   // ---------- restore ----------
   const saved = store.get();
   textFields.forEach(n => { if (saved[n]) form.elements[n].value = saved[n]; });
-  // Town or ZIP from the ZIP checker start the address
+
+  // ---------- service from the link (?service=...) picks the matching choice ----------
+  const SERVICE_NAMES = {
+    "tv-mounting": "TV Mounting", "standard-tv-mounting": "TV Mounting", "fireplace-tv-mounting": "TV Mounting",
+    "furniture-assembly": "Furniture Assembly",
+    "drywall-repair": "Drywall Repair", "painting": "Painting", "drywall-painting": "Drywall Repair",
+    "doors-and-locks": "Doors & Locks", "door-repair": "Doors & Locks", "garage-doors": "Garage Doors",
+    "shelving": "Shelving & Wall Hanging", "shelf-installation": "Shelving & Wall Hanging",
+    "general-repairs": "General Home Repairs", "lights-and-fixtures": "Lights & Fixtures",
+    "faucets-and-toilets": "Faucets & Toilets", "gutter-cleaning": "Gutter Cleaning", "junk-removal": "Junk Removal",
+    "property-maintenance": "Property Maintenance", "other": "Not sure yet / several jobs"
+  };
+  const params = new URLSearchParams(location.search);
+  const from = (params.get("service") || "").toLowerCase().replace(/[^a-z-]/g, "");
+  const select = form.elements.services;
+  if (from && SERVICE_NAMES[from]) {
+    select.value = SERVICE_NAMES[from];
+    $("f-page").value = `Request estimate page (from ${from})`;
+  }
+  select.addEventListener("change", save);
+  form.elements.details.addEventListener("input", save);
+
+  // Town or ZIP from the ZIP checker fill the location
   const city = (params.get("city") || "").replace(/[^A-Za-z .'-]/g, "").slice(0, 40);
   const zip = (params.get("zip") || "").replace(/\D/g, "").slice(0, 5);
-  if (!form.elements.address.value && (city || zip)) form.elements.address.value = [city && city + ", KY", zip].filter(Boolean).join(" ");
+  if (!form.elements.location.value && (city || zip)) form.elements.location.value = [city, zip].filter(Boolean).join(" ");
 
   // New-customer offer claimed in the site popup
   const offerBox = $("est-offer");
@@ -60,10 +64,9 @@
   const digits = v => v.replace(/\D/g, "");
   const phoneDigits = v => { const d = digits(v); return d.length === 11 && d[0] === "1" ? d.slice(1) : d; };
   const rules = {
-    first_name: v => v.trim() ? "" : "Enter your first name.",
-    last_name: v => v.trim() ? "" : "Enter your last name.",
+    name: v => v.trim().length >= 2 ? "" : "Enter your name.",
     phone: v => phoneDigits(v).length === 10 ? "" : "Enter a 10-digit phone number.",
-    address: v => v.trim().length >= 5 ? "" : "Enter the address where you need the work done.",
+    location: v => /^\d{5}$/.test(v.trim()) || /[A-Za-z]{2,}/.test(v) ? "" : "Enter your city or 5-digit ZIP code.",
     email: v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? "" : "Check the email address, or leave it blank."
   };
   const check = el => {
@@ -94,7 +97,6 @@
     if (bad.length) { bad[0].focus(); return; }
 
     phone.dispatchEvent(new Event("blur"));
-    $("f-name").value = `${form.elements.first_name.value.trim()} ${form.elements.last_name.value.trim()}`;
     const data = new URLSearchParams(new FormData(form));
 
     sending = true;
@@ -122,7 +124,7 @@
       sending = false;
       submitBtn.disabled = false;
       submitBtn.removeAttribute("aria-busy");
-      submitBtn.textContent = "Get My Free Estimate";
+      submitBtn.innerHTML = btnHTML;
       status.className = "est-status bad";
       status.textContent = "Your request didn't go through. Your answers are still here, so please try again. If it keeps happening, call or text us at (859) 800-5955.";
     }
