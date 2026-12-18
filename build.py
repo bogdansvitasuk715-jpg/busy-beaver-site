@@ -185,8 +185,10 @@ def band(root, title, text, href="#quote", section_id="quote"):
     sid = f' id="{section_id}"' if section_id else ""
     return f"""  <section class="cta-band"{sid} aria-labelledby="{section_id or 'cta'}-title">
     <div class="wrap">
-      <h2 id="{section_id or 'cta'}-title">{esc(title)}</h2>
-      <p>{esc(text)}</p>
+      <div class="cta-copy">
+        <h2 id="{section_id or 'cta'}-title">{esc(title)}</h2>
+        <p>{esc(text)}</p>
+      </div>
       <div class="cta-actions">
         <a class="btn btn-white btn-lg" href="{href}">Get a Free Estimate</a>
         <a class="btn btn-band-ghost btn-lg" data-tel href="#">{icon("i-phone")}<span data-phone></span></a>
@@ -195,7 +197,7 @@ def band(root, title, text, href="#quote", section_id="quote"):
   </section>"""
 
 
-BAND_TEXT = "Free estimates across Lexington and Central Kentucky. Send a few photos and we'll reply with a clear price, usually the same day."
+BAND_TEXT = "Free estimates across Lexington and Central Kentucky. We usually reply the same day."
 
 
 def quote_block(root, title="Ready to get your project done?", page_name="Home", town=None, query=""):
@@ -2140,7 +2142,7 @@ def build_our_work():
     </div>
   </section>
 
-{cta_band(root, "Let's look at your project.", "Tell us what you need and send a few photos. We'll reply with a clear price, usually the same day. Free, no obligation.", "")}"""
+{cta_band(root, "Let's look at your project.", "Send a few photos and get a clear price. Free, no obligation.", "")}"""
     render("our-work.html", "Our Work: Before & After Photos | Busy Beaver Handyman, Lexington KY",
            "Before and after photos of real handyman jobs by Busy Beaver Handyman in Lexington and Central Kentucky: TV mounting, wall panels, shelves, handrails and more.",
            main, root, footer_cta=False)

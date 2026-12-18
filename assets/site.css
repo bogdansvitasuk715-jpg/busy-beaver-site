@@ -1535,3 +1535,12 @@
   .btn-band-ghost:hover { background: rgba(255,255,255,.26); color: var(--white); }
   .btn-band-ghost svg { color: var(--white); }
   @media (max-width: 520px) { .cta-band .cta-actions .btn { width: 100%; justify-content: center; } }
+  /* compact band: text left, buttons right */
+  .cta-band { padding-block: 34px; }
+  .cta-band .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
+  .cta-band h2 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); margin: 0 0 4px; }
+  .cta-band p { font-size: .98rem; margin: 0; }
+  .cta-band .cta-copy { flex: 1 1 420px; min-width: 0; }
+  .cta-band .cta-actions { gap: 12px; }
+  .cta-band .btn-lg { padding: 13px 24px; font-size: 1rem; min-height: 0; }
+  @media (max-width: 520px) { .cta-band { padding-block: 30px; } .cta-band .cta-actions { width: 100%; } }
