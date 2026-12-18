@@ -759,6 +759,62 @@ def home_contact(root):
   </section>"""
 
 
+WHAT_WE_DO = [
+    ("Repairs", "images/services/general-repairs.webp", "Fixes for what's broken, sticking or worn out.", "All repair services", [
+        ("General Home Repairs", "general-repairs"), ("Drywall Repair", "drywall-repair"), ("Doors & Locks", "doors-and-locks"),
+        ("Faucets & Toilets", "faucet-toilet-repair"), ("Cabinet Repair", "cabinet-repair"), ("Garage Doors", "garage-door-repair")]),
+    ("Installations", "images/services/tv-mounting.webp", "Mounted, assembled and hooked up right.", "All installation services", [
+        ("TV Mounting", "tv-mounting"), ("Lights & Fixtures", "lights-and-fixtures"), ("Furniture Assembly", "furniture-assembly"),
+        ("Shelf Installation", "shelf-installation"), ("Ceiling Fans", "ceiling-fan-installation"), ("Smart Home Devices", "smart-home-installation")]),
+    ("Painting & upkeep", "images/services/painting.webp", "Fresh walls, clear gutters, less clutter.", "All painting & upkeep services", [
+        ("Interior Painting", "painting"), ("Gutter Cleaning", "gutter-cleaning"), ("Junk Removal", "junk-removal"),
+        ("Caulking & Weatherproofing", "caulking-weatherproofing"), ("Move-In & Move-Out Repairs", "move-in-move-out-repairs"), ("Honey-Do Lists", "honey-do-list")]),
+]
+
+
+def what_we_do(root):
+    """Homepage 'What we do': one card per service group with a photo, a short line and links to each service."""
+    cards = []
+    for title, photo, line, more, items in WHAT_WE_DO:
+        lis = "".join(f'<li><a href="{root}services/{slug}.html">{esc(n)}</a></li>' for n, slug in items)
+        cards.append(f"""        <li class="wwd-card">
+          <div class="wwd-photo"><img src="{root}{photo}" width="1320" height="812" loading="lazy" decoding="async" alt=""><h3>{esc(title)}</h3></div>
+          <div class="wwd-body">
+            <p>{esc(line)}</p>
+            <ul class="wwd-list">{lis}</ul>
+            <a class="wwd-more" href="{root}services.html">{esc(more)}{icon("i-arrow")}</a>
+          </div>
+        </li>""")
+    return f"""  <section id="services" class="wwd" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="wwd-kicker">What we do</p>
+        <h2 id="services-title">Repairs, installs and upkeep. One local team.</h2>
+        <p>From a sticking door to a full honey-do list, we handle the jobs around your home so you don't have to call three different people.</p>
+      </div>
+      <ul class="wwd-grid">
+{chr(10).join(cards)}
+      </ul>
+      <div class="section-foot center"><a class="btn btn-outline-dark" href="{root}services.html">See all services</a></div>
+    </div>
+  </section>"""
+
+
+def home_trust(root):
+    """Trust strip under the homepage hero: only facts already on the site (no licenses or ratings claimed)."""
+    items = [("Estimates", "Free, no obligation", "Send a few photos, get a price"),
+             ("Pricing", "Clear price first", "Before any work begins"),
+             ("Replies", "Usually same day", "Call, text or send photos")]
+    cols = "".join(f'<li><span class="trust-label">{esc(a)}</span><strong>{esc(b)}</strong><small>{esc(c)}</small></li>' for a, b, c in items)
+    return f"""
+  <div class="home-trust">
+    <div class="wrap home-trust-grid">
+      <p class="home-trust-lead"><span class="home-trust-ico">{icon("i-home")}</span><span><strong>Locally Owned</strong><small>Lexington, Kentucky</small></span></p>
+      <ul class="home-trust-list">{cols}</ul>
+    </div>
+  </div>"""
+
+
 def home_hero(root):
     """Homepage top: full-width photo with a dark overlay, headline, two buttons, short facts and an estimate card."""
     facts = ["Free estimates", "Same-day reply"]
@@ -790,18 +846,9 @@ def home_hero(root):
 def build_home():
     root = ""
     main = "\n\n".join([
-        home_hero(root),
+        home_hero(root) + home_trust(root),
+        what_we_do(root),
         featured_projects(root),
-        f"""  <section id="services" aria-labelledby="services-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="services-title">Our services</h2>
-        <p>One local team for your whole to-do list.</p>
-      </div>
-{service_tiles(root)}
-      <div class="section-foot"><a class="btn btn-outline-dark" href="{root}services.html">See all services</a></div>
-    </div>
-  </section>""",
         home_about(root),
         reviews_section(root).replace('class="reviews alt"', 'class="reviews"', 1),
         home_contact(root),
