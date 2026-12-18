@@ -369,6 +369,77 @@ FINAL_SERVICES = [
         "cta_band": ("Drywall that's past patching?", "Send photos of the damage and tell us what caused it, and we'll get back to you with a clear price."),
         "related": ["services/ceiling-water-damage-repair.html", "services/drywall-installation.html", "services/drywall-taping-finishing.html", "services/drywall-repair.html"],
     },
+    {
+        "slug": "deck-porch-repair", "parent": "general-repairs", "icon": "s-leaf",
+        "name": "Deck and porch repair",
+        "card": "Soft or split boards replaced, wobbly railings and steps made solid, and decks cleaned, stained and sealed.",
+        "title": "Deck & Porch Repair in Lexington, KY",
+        "seo_title": "Deck & Porch Repair in Lexington, KY | Busy Beaver",
+        "meta": "Deck and porch repair in Lexington and Central Kentucky: rotten boards replaced, railings and steps tightened or rebuilt, decks cleaned, stained and sealed.",
+        "lede": "Soft boards, wobbly railings and loose steps make a deck feel unsafe. We replace what's rotten, tighten what's loose and seal the wood so your deck or porch is ready for the next cookout.",
+        "summary": "A deck or porch takes the full Kentucky weather: humid summers, freeze-thaw winters and a lot of rain in between. Boards split, nails pop, railings work loose and steps start to give. Most of it can be repaired without replacing the whole deck. We look at what's there, tell you plainly what needs fixing, and give you a clear price first.",
+        "sections": [
+            {"title": "What we do", "list": [
+                "Rotten, split or soft deck boards replaced",
+                "Loose or wobbly railings tightened or rebuilt",
+                "Deck and porch steps repaired or replaced",
+                "Popped nails and loose boards refastened with deck screws",
+                "Porch floor boards, trim and posts repaired",
+                "Lattice and skirting replaced",
+                "Decks cleaned, stained and sealed",
+            ]},
+            {"title": "Repair first, replace only if needed", "paras": [
+                "A few bad boards or one loose railing doesn't mean you need a new deck. We replace the damaged pieces, match the boards as closely as we can, and refasten the rest. If we find damage in the framing underneath, we'll show you photos and explain your options before doing anything.",
+            ]},
+            {"title": "Keeping a deck in shape", "paras": [
+                "Sweep off leaves so moisture doesn't sit on the wood, and keep planters off the boards or on raised stands. Wood decks need fresh stain or sealer every couple of years to hold up to sun and rain. Soft spots, wobbly railings and rusted fasteners are signs it's time for a look.",
+            ]},
+        ],
+        "faq": [
+            ("Can you match my existing deck boards?", "We'll get as close as we can with the same size and type of lumber. New wood looks lighter at first; staining the deck afterwards evens it out."),
+            ("Can you fix a wobbly railing?", "Yes. Most loose railings need new fasteners or a reinforced post. If a post is rotten at the base, we replace it."),
+            ("Do you stain and seal decks?", "Yes. We clean the wood, let it dry and apply the stain or sealer you choose."),
+            ("How do I get a price?", "Send a few photos of the deck and the problem areas. We'll get back to you with a clear price."),
+        ],
+        "cta_band": ("Deck or porch needs work?", "Send a few photos of the problem spots, and we'll get back to you with a clear price."),
+        "related": ["services/fence-repair.html", "services/painting.html", "services/general-repairs.html", "services/caulking-weatherproofing.html"],
+    },
+    {
+        "slug": "home-maintenance", "parent": "general-repairs", "icon": "i-cycle",
+        "name": "Home maintenance",
+        "card": "Seasonal upkeep and small fixes in one visit, so little problems don't turn into big repairs.",
+        "title": "Home Maintenance in Lexington, KY",
+        "seo_title": "Home Maintenance Services in Lexington, KY | Busy Beaver",
+        "meta": "Home maintenance in Lexington and Central Kentucky: seasonal upkeep, caulking, filters, gutters, doors and small repairs handled in one visit.",
+        "lede": "The small jobs that keep a house in good shape: caulk, filters, gutters, doors, detectors and the list of little fixes. We take care of it in one visit, so small problems don't turn into big repairs.",
+        "summary": "Most expensive home repairs start small: a gap in the caulk, a gutter that overflows, a door that doesn't seal. Regular upkeep catches them early. Tell us what's on your list, or ask us to look around, and we'll handle it in one visit and let you know about anything that needs attention.",
+        "sections": [
+            {"title": "What we take care of", "list": [
+                "Recaulking tubs, showers, sinks and windows",
+                "Weatherstripping and door sweeps",
+                "Gutter cleaning",
+                "HVAC filter changes",
+                "Smoke and CO detector batteries and replacements",
+                "Doors, hinges, locks and cabinet hardware adjusted",
+                "Drywall touch-ups and paint touch-ups",
+                "Light bulbs and fixtures, including the hard-to-reach ones",
+            ]},
+            {"title": "One visit, the whole list", "paras": [
+                "Finding someone for a small job is hard, and nobody wants to schedule five different people. Put everything on one list and we'll work through it in one visit. One appointment, one price.",
+            ]},
+            {"title": "Spring and fall upkeep", "paras": [
+                "Spring is the time to clear gutters, check caulk and screens, and look at the deck after winter. Fall is for gutters again, weatherstripping, door sweeps and filters before the heating season. We can help with both.",
+            ]},
+        ],
+        "faq": [
+            ("Do I need a maintenance plan?", "No. Call or send a request whenever you need help. Many customers schedule a visit in spring and fall."),
+            ("Can you come once and do several small jobs?", "Yes. That's the best way to use a visit. Send your list and we'll price it together."),
+            ("Do you help with rental properties?", "Yes. See our property managers page for turnovers, work orders and regular upkeep."),
+            ("What if you find a bigger problem?", "We'll tell you what we found, show you photos and give you a price before doing anything extra."),
+        ],
+        "cta_band": ("Got a list of small jobs?", "Send your list and a few photos, and we'll get back to you with a clear price."),
+        "related": ["services/honey-do-list.html", "services/caulking-weatherproofing.html", "services/gutter-cleaning.html", "services/senior-home-maintenance.html"],
+    },
 ]
 
 

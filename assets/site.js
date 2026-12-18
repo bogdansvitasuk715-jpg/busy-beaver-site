@@ -9,8 +9,8 @@
       enabled: true,
       tag: "New customer special",
       amount: "$50 OFF",
-      line: "On your first handyman job",
-      terms: "For new customers in our service area. Good on repairs, installs and upkeep. We add it to your estimate automatically.",
+      line: "Any Handyman Service",
+      terms: "For new customers. Valid on repairs, installations and home improvement services.",
       summary: "$50 off first job (new customer)",
       delaySeconds: 6
     }
@@ -59,7 +59,7 @@
   if (CONFIG.offer.enabled) {
     document.querySelectorAll("[data-offer]").forEach(el => el.textContent = CONFIG.offer[el.dataset.offer]);
     document.querySelectorAll("[data-open-offer]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); offer.showModal(); }));
-    const openOffer = () => { if (!document.querySelector("dialog[open]") && helper.hidden) offer.showModal(); };
+    const openOffer = () => { if (!document.querySelector("dialog[open]")) offer.showModal(); };
     if (location.hash === "#offer") setTimeout(openOffer, 400);
     else if (!store.get("bb-offer-seen")) setTimeout(openOffer, CONFIG.offer.delaySeconds * 1000);
     offer.addEventListener("close", () => store.set("bb-offer-seen", "1"));
@@ -67,72 +67,6 @@
     offer.querySelector("[data-offer-claim]").addEventListener("click", () => { offer.close(); goQuote("?offer=1"); });
     document.getElementById("offer-remove")?.addEventListener("click", () => { document.getElementById("q-offer").value = ""; offerChip.hidden = true; });
   }
-
-  // Ask Busy Beaver: answers common questions from what's on this page
-  const helperBtn = document.getElementById("helper-btn");
-  const helper = document.getElementById("helper-panel");
-  const log = document.getElementById("helper-log");
-  const say = (text, who = "bot", actions = []) => {
-    const m = document.createElement("div"); m.className = "msg " + who; m.textContent = text; log.append(m);
-    if (actions.length) { const row = document.createElement("div"); row.className = "msg-actions"; actions.forEach(a => row.append(a)); log.append(row); }
-    log.scrollTop = log.scrollHeight;
-  };
-  const act = (label, fn, solid) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; if (solid) b.className = "solid"; b.addEventListener("click", fn); return b; };
-  const toQuote = () => { setHelper(false); goQuote(); };
-  const answers = {
-    services: () => say("General repairs, drywall, painting, TV mounting, furniture assembly, doors and locks, gutter cleaning, lights and fixtures, and junk removal. Send the whole list and we'll knock out several jobs in one visit.", "bot", [act("Get a free estimate", toQuote, true)]),
-    area: () => say("We're based in Lexington and work in Nicholasville, Georgetown, Versailles, Winchester, Richmond and Paris. Close by but not on the list? Ask us, we'll check your address."),
-    price: () => say("Every job is different, so we price it after a quick look. Send a few photos and you'll get a clear price before any work starts. The estimate is free.", "bot", [act("Send photos for a quote", toQuote, true)]),
-    offer: () => CONFIG.offer.enabled ? say(`New customers get ${CONFIG.offer.amount.toLowerCase()} their first handyman job.`, "bot", [act("Claim offer", () => { setHelper(false); goQuote("?offer=1"); }, true)]) : say("Ask about current specials when you request your estimate."),
-    when: () => say("We reply as soon as we can, usually within a business day, then offer you the next open time that fits your schedule."),
-    insured: () => say("Good question. Please ask us directly by phone or with the quote form, and we'll answer it for your specific job."),
-    book: () => { say("On it! Taking you to the estimate form."); setTimeout(toQuote, 700); },
-    human: () => say(CONFIG.phoneTel ? `Call or text us at ${CONFIG.phoneDisplay}.` : "Our phone line is being set up. For now, the quote form is the fastest way to reach us.", "bot", [act("Open the quote form", toQuote, true)])
-  };
-  const keywords = [
-    ["unknown", /roof|plumb|electric|wiring|hvac|furnace|pest|concrete|foundation|pool/i],
-    ["offer", /deal|discount|offer|coupon|special|promo|%|percent|off\b/i],
-    ["price", /price|cost|how much|quote|estimate|charge|rate|\$/i],
-    ["insured", /insur|licen|bond|guarant/i],
-    ["when", /soon|when|today|tomorrow|week|available|schedule|time/i],
-    ["area", /where|area|come to|town|city|lexington|nicholasville|georgetown|versailles|winchester|richmond|paris|address|zip/i],
-    ["human", /call|phone|text|email|person|human|talk|contact|number/i],
-    ["services", /tv|mount|drywall|paint|door|lock|gutter|furniture|assembl|light|fixture|fan|faucet|junk|haul|repair|fix|install|shelf|do you/i]
-  ];
-  const ask = (q, label) => {
-    say(label, "me");
-    setTimeout(() => (answers[q] || (() => say("Good question, and I don't want to guess. Send it with the quote form and a real person will answer.", "bot", [act("Open the quote form", toQuote, true)])))(), 350);
-  };
-  // The beaver head stays out of the way at first and shows up after a while or once the visitor has read part of the page
-  let helperShown = false;
-  const showHelper = () => {
-    if (helperShown) return;
-    if (document.querySelector("dialog[open]")) { setTimeout(showHelper, 3000); return; }   // never on top of the offer popup
-    helperShown = true; helperBtn.classList.remove("is-away"); helperBtn.classList.add("show-label");
-    setTimeout(() => helperBtn.classList.remove("show-label"), 5000);
-  };
-  setTimeout(showHelper, 25000);
-  const onHelperScroll = () => {
-    const h = document.documentElement.scrollHeight - innerHeight;
-    if (h > 0 && scrollY / h > 0.6) { removeEventListener("scroll", onHelperScroll); showHelper(); }
-  };
-  addEventListener("scroll", onHelperScroll, { passive: true });
-  const setHelper = open => {
-    if (open) { helperShown = true; helperBtn.classList.remove("is-away"); }
-    helper.hidden = !open; helperBtn.setAttribute("aria-expanded", String(open));
-    if (open && !log.children.length) say("Hi, I'm Busy Beaver! Ask me about our services, prices, towns or the new customer deal.");
-    if (open) document.getElementById("helper-input").focus(); else helperBtn.focus();
-  };
-  helperBtn.addEventListener("click", () => setHelper(helper.hidden));
-  document.querySelectorAll("[data-open-helper]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); setHelper(true); }));
-  document.getElementById("helper-close").addEventListener("click", () => setHelper(false));
-  document.getElementById("helper-chips").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) ask(b.dataset.q, b.textContent); });
-  document.getElementById("helper-form").addEventListener("submit", e => {
-    e.preventDefault();
-    const input = document.getElementById("helper-input"); const text = input.value.trim(); if (!text) return;
-    input.value = ""; const hit = keywords.find(([, re]) => re.test(text)); ask(hit ? hit[0] : null, text);
-  });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !helper.hidden) setHelper(false); });
 
   // Scrolling reviews: pause button (hover and keyboard focus pause too, in CSS)
   const reviewsToggle = document.querySelector(".marquee-toggle");
@@ -153,14 +87,15 @@
     const lbCap = document.getElementById("lightbox-caption");
     const lbCount = document.getElementById("lb-count");
     let current = 0;
+    let pool = shots;   // only the photos the gallery filter is showing
     const unzoom = () => { lbImg.classList.remove("zoomed"); lbImg.style.transformOrigin = "50% 50%"; };
     const show = i => {
-      current = (i + shots.length) % shots.length;
-      const s = shots[current];
+      current = (i + pool.length) % pool.length;
+      const s = pool[current];
       unzoom(); lbImg.style.animation = "none"; void lbImg.offsetWidth; lbImg.style.animation = "";
       lbImg.src = s.dataset.full; lbImg.alt = s.querySelector("img").alt;
       lbCap.textContent = s.dataset.title;
-      lbCount.textContent = `${current + 1} of ${shots.length} · Tap the photo to zoom`;
+      lbCount.textContent = `${current + 1} of ${pool.length} · Tap the photo to zoom`;
     };
     const setOrigin = e => {
       const r = lbImg.getBoundingClientRect();
@@ -168,14 +103,31 @@
     };
     lbImg.addEventListener("click", e => { e.stopPropagation(); if (lbImg.classList.contains("zoomed")) { unzoom(); return; } setOrigin(e); lbImg.classList.add("zoomed"); });
     lbImg.addEventListener("pointermove", e => { if (lbImg.classList.contains("zoomed") && e.pointerType === "mouse") setOrigin(e); });
-    shots.forEach((s, i) => s.addEventListener("click", () => { show(i); lb.showModal(); }));
+    shots.forEach(s => s.addEventListener("click", () => {
+      pool = shots.filter(x => !x.closest("[hidden]"));
+      show(pool.indexOf(s)); lb.showModal();
+    }));
     lb.addEventListener("click", e => {
       const a = e.target.closest("[data-lb]")?.dataset.lb;
       if (a === "prev") show(current - 1); else if (a === "next") show(current + 1);
       else if (a === "close" || e.target === lb || e.target.classList.contains("lb-stage")) lb.close();
     });
     lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(current - 1); if (e.key === "ArrowRight") show(current + 1); });
-    lb.addEventListener("close", () => { unzoom(); shots[current].focus(); });
+    lb.addEventListener("close", () => { unzoom(); pool[current].focus(); });
+  }
+
+  // Our Work: filter chips above the photo gallery
+  const wfChips = [...document.querySelectorAll(".wf-chip")];
+  if (wfChips.length) {
+    const items = [...document.querySelectorAll(".wg-item")];
+    const count = document.querySelector("[data-wf-count]"), label = document.querySelector("[data-wf-label]");
+    wfChips.forEach(chip => chip.addEventListener("click", () => {
+      const f = chip.dataset.filter;
+      wfChips.forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+      let n = 0;
+      items.forEach(it => { const on = f === "all" || it.dataset.tags.split(" ").includes(f); it.hidden = !on; if (on) n++; });
+      count.textContent = n; label.textContent = chip.textContent;
+    }));
   }
 
   // ZIP check: tells visitors if we serve them, then opens the quote form with the town filled in
