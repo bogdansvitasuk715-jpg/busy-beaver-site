@@ -1021,6 +1021,26 @@ def service_work(root, s):
       <div class="work-foot"><a class="btn btn-outline-dark" href="{root}our-work.html">See all our work</a></div>
     </div>
   </section>"""
+    if JOB_PHOTOS.get(s["slug"]) and not s.get("install_photos"):
+        items = []
+        for src, alt in JOB_PHOTOS[s["slug"]]:
+            w, h = _img_size(src, (1080, 1440))
+            items.append(f"""        <li><button class="shot photo-shot" type="button" data-full="{root}{src}" data-title="{esc(alt)}">
+          <img src="{root}{src.replace('.webp', '-sm.webp')}" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}">
+          <span class="shot-caption"><span>{esc(alt)}</span><span class="shot-zoom">{icon("i-zoom")}</span></span>
+        </button></li>""")
+        return f"""
+
+  <section class="work" aria-labelledby="svc-work-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="svc-work-title">Recent {esc(s["name"].lower())} jobs.</h2>
+        <p>Photos from our own jobs. Tap a photo to see it full size.</p></div>
+      <ul class="photo-grid photo-grid-3">
+{chr(10).join(items)}
+      </ul>
+      <div class="work-foot"><a class="btn btn-outline-dark" href="{root}our-work.html">See all our work</a></div>
+    </div>
+  </section>"""
     if s.get("install_photos"):
         grid = install_grid(root)
         sub = "Real TV installs from homes and apartments we've worked in. Tap a photo to see it full size."
@@ -1389,7 +1409,7 @@ def build_subservice_custom(x, root, parent, q, check, price, crumb=None, relate
   <div class="sub-body">
     <div class="wrap">
       <div class="sub-summary"><p>{esc(x["summary"])}</p>{price}</div>
-{photo_strip(root, x.get("photos"))}
+{photo_strip(root, job_photos(x["slug"], x.get("photos")))}
 {chr(10).join(blocks)}
       <section class="sub-block" aria-labelledby="faq-title">
         <h2 id="faq-title">Common questions</h2>
@@ -2157,16 +2177,48 @@ VIDEOS = [
 # Our Work gallery: one card per real job. (thumbnail, full-size image, w, h, filter tags, title, alt)
 # Before & after jobs show the finished photo as the thumbnail and open the side-by-side image.
 WORK_GALLERY = [
+    ("work/jobs/shiplap-fireplace-wall-sm", "work/jobs/shiplap-fireplace-wall", 600, 800, ['walls'], "Shiplap wall with an electric fireplace",
+     "Black shiplap feature wall with a long electric fireplace, a wood mantel and a recessed niche above it"),
     ("installs/gas-fireplace-tv", "installs/gas-fireplace-tv", 900, 1200, ["tv"], "TV above a gas fireplace",
      "Flat-screen TV mounted on a green wall above a white fireplace mantel"),
+    ("work/jobs/ceiling-fan-remote-sm", "work/jobs/ceiling-fan-remote", 600, 786, ['fixtures'], "Ceiling fan with a remote",
+     "Black five-blade ceiling fan with a light, installed on a green ceiling, remote control in hand"),
+    ("work/jobs/mailbox-post-front-yard-sm", "work/jobs/mailbox-post-front-yard", 600, 783, ['outdoor'], "Mailbox on a decorative post",
+     "Black mailbox on a decorative post set at the front walk of a stone house"),
+    ("work/jobs/reclaimed-wood-accent-wall-sm", "work/jobs/reclaimed-wood-accent-wall", 600, 800, ['walls'], "Reclaimed wood accent wall",
+     "Reclaimed wood plank accent wall under a white ceiling, above a painted brick wall"),
+    ("work/jobs/smart-keypad-lock-sm", "work/jobs/smart-keypad-lock", 600, 800, ['doors'], "Keypad smart lock",
+     "Keypad smart lock and lever handle installed on a blue front door"),
+    ("work/compare/floating-shelves-after", "work/floating-shelves", 636, 753, ["walls", "ba"], "Three floating shelves",
+     "Three wood floating shelves installed on a wall next to a window"),
+    ("work/jobs/christmas-lights-ladder-sm", "work/jobs/christmas-lights-ladder", 600, 800, ['outdoor'], "Christmas lights on the roofline",
+     "Ladder against a brick and stone house while Christmas lights are hung along the roofline"),
+    ("work/jobs/white-desk-assembly-sm", "work/jobs/white-desk-assembly", 600, 761, ['assembly'], "Desk and chair assembly",
+     "Assembled white desk with chrome legs and a matching office chair"),
     ("work/compare/tv-over-fireplace-after", "work/tv-over-fireplace", 638, 749, ["tv", "ba"], "TV over the mantel",
      "TV mounted above a white fireplace mantel between two windows"),
+    ("work/jobs/closet-shelves-sm", "work/jobs/closet-shelves", 600, 800, ['walls'], "Shelves in a closet nook",
+     "Three dark shelves installed on brackets inside a white closet nook"),
+    ("work/jobs/commercial-door-closer-sm", "work/jobs/commercial-door-closer", 600, 800, ['doors'], "Commercial door closer",
+     "Silver commercial door closer installed at the top of a door"),
+    ("work/jobs/over-toilet-cabinet-sm", "work/jobs/over-toilet-cabinet", 600, 800, ['assembly'], "Over-the-toilet bathroom cabinet",
+     "Wood over-the-toilet cabinet with an arched top and glass doors, assembled in a bathroom"),
     ("installs/slat-wall-tv-hero", "work/slat-wall-tv", 640, 575, ["tv", "ba"], "Framed TV on a slat wall",
      "TV in a wood frame mounted on a slat panel wall"),
+    ("work/jobs/large-art-hanging-sm", "work/jobs/large-art-hanging", 600, 800, ['walls'], "Large painting hung level",
+     "Large colorful canvas painting hung on a living room wall"),
+    ("work/jobs/three-blade-ceiling-fan-sm", "work/jobs/three-blade-ceiling-fan", 600, 800, ['fixtures'], "Three-blade ceiling fan",
+     "Black three-blade ceiling fan with a light kit installed in a bedroom"),
+    ("work/jobs/mailbox-post-street-sm", "work/jobs/mailbox-post-street", 600, 779, ['outdoor'], "Curbside mailbox post",
+     "Black mailbox on a post along a neighborhood street"),
     ("installs/large-living-room-tv", "installs/large-living-room-tv", 1200, 900, ["tv"], "Large living room TV",
      "Large TV mounted on a yellow living room wall"),
-    ("work/compare/floating-shelves-after", "work/floating-shelves", 636, 753, ["shelves", "ba"], "Three floating shelves",
-     "Three wood floating shelves installed on a wall next to a window"),
+    ("work/jobs/christmas-lights-roofline-sm", "work/jobs/christmas-lights-roofline", 600, 800, ['outdoor'], "Holiday lights on a two-story home",
+     "Ladder set up at a two-story brick and stone house for hanging holiday lights"),
+    ("work/jobs/garbage-disposal-sm", "work/jobs/garbage-disposal", 600, 800, ['fixtures'], "Garbage disposal install",
+     "New garbage disposal installed under a kitchen sink"),
+    ("work/jobs/door-lock-cylinder-sm", "work/jobs/door-lock-cylinder", 600, 800, ['doors'], "Door lock cylinder swap",
+     "Lock cylinder removed from a patio door during a lock change"),
     ("installs/slat-wall-green-hero", "installs/slat-wall-green-hero", 640, 481, ["tv"], "TV on a wood slat accent wall",
      "TV mounted on a wood slat accent wall next to a dark green wall"),
     ("work/compare/bedroom-tv-after", "work/bedroom-tv", 638, 749, ["tv", "ba"], "Bedroom TV above a dresser",
@@ -2176,8 +2228,10 @@ WORK_GALLERY = [
     ("installs/small-living-room-tv", "installs/small-living-room-tv", 900, 1200, ["tv"], "TV in a small living room",
      "TV mounted on a beige wall in a small living room"),
 ]
-WORK_FILTERS = [("all", "All work"), ("tv", "TV mounting"), ("shelves", "Shelves"), ("ba", "Before & after")]
-WORK_TAG_LABEL = {"tv": "TV mounting", "shelves": "Shelves"}
+WORK_FILTERS = [("all", "All work"), ("tv", "TV mounting"), ("walls", "Walls & shelves"), ("fixtures", "Fans & fixtures"),
+                ("doors", "Doors & locks"), ("assembly", "Assembly"), ("outdoor", "Outdoor"), ("ba", "Before & after")]
+WORK_TAG_LABEL = {"tv": "TV mounting", "walls": "Walls & shelves", "fixtures": "Fans & fixtures", "doors": "Doors & locks",
+                  "assembly": "Assembly", "outdoor": "Outdoor"}
 
 
 def work_filter_gallery(root):
@@ -2230,7 +2284,7 @@ def build_our_work():
     </div>
   </section>"""
     main = svc_hero(root, "Real Work. Real Results.",
-                    "Photos from real jobs in homes around Lexington and Central Kentucky. TV mounts, shelves and the finished result, before and after.",
+                    "Photos from real jobs in homes and businesses around Lexington and Central Kentucky. TV mounts, ceiling fans, locks, shelves, mailboxes and more.",
                     crumb_trail(root, [("Our Work", "")]), "Our work", "images/pages/home-hero.webp") + f"""
 
   <section class="wg-section" aria-labelledby="gallery-title">
@@ -2250,7 +2304,7 @@ def build_our_work():
 
 {cta_band(root, "Let's look at your project.", "Send a few photos and get a clear price. Free, no obligation.", "")}"""
     render("our-work.html", "Our Work: Before & After Photos | Busy Beaver Handyman, Lexington KY",
-           "Before and after photos of real handyman jobs by Busy Beaver Handyman in Lexington and Central Kentucky: TV mounting, wall panels, shelves, handrails and more.",
+           "Before and after photos of real handyman jobs by Busy Beaver Handyman in Lexington and Central Kentucky: TV mounting, ceiling fans, door locks, shelves, accent walls, mailboxes and more.",
            main, root, footer_cta=False)
 
 
@@ -2413,6 +2467,51 @@ def build_town(t):
     render(f"service-areas/{t['slug']}.html", title, town_meta(t), main, root)
 
 
+# Real job photos (images/work/jobs/) shown on the matching service pages, first in the strip
+_J = "images/work/jobs/"
+JOB_PHOTOS = {
+    "ceiling-fan-installation": [(_J + "ceiling-fan-remote.webp", "Five-blade ceiling fan with a light and remote, installed on a green ceiling"),
+                                 (_J + "three-blade-ceiling-fan.webp", "Black three-blade ceiling fan with a light kit in a bedroom")],
+    "lights-and-fixtures": [(_J + "ceiling-fan-remote.webp", "Five-blade ceiling fan with a light and remote, installed on a green ceiling"),
+                            (_J + "three-blade-ceiling-fan.webp", "Black three-blade ceiling fan with a light kit in a bedroom"),
+                            (_J + "garbage-disposal.webp", "New garbage disposal installed under a kitchen sink")],
+    "mailbox-installation": [(_J + "mailbox-post-front-yard.webp", "Black mailbox on a decorative post at the front walk"),
+                             (_J + "mailbox-post-street.webp", "Black mailbox on a post along a neighborhood street")],
+    "christmas-light-installation": [(_J + "christmas-lights-ladder.webp", "Hanging Christmas lights along the roofline of a brick home"),
+                                     (_J + "christmas-lights-roofline.webp", "Ladder set up at a two-story home for holiday lights")],
+    "smart-home-installation": [(_J + "smart-keypad-lock.webp", "Keypad smart lock installed on a blue front door")],
+    "doors-and-locks": [(_J + "smart-keypad-lock.webp", "Keypad smart lock installed on a blue front door"),
+                        (_J + "commercial-door-closer.webp", "Commercial door closer installed at the top of a door"),
+                        (_J + "door-lock-cylinder.webp", "Lock cylinder removed from a patio door during a lock change")],
+    "furniture-assembly": [(_J + "white-desk-assembly.webp", "Assembled white desk with chrome legs and a matching chair"),
+                           (_J + "over-toilet-cabinet.webp", "Over-the-toilet bathroom cabinet with an arched top, assembled")],
+    "office-furniture-assembly": [(_J + "white-desk-assembly.webp", "Assembled white desk with chrome legs and a matching office chair")],
+    "bathroom-accessory-installation": [(_J + "over-toilet-cabinet.webp", "Over-the-toilet bathroom cabinet with an arched top, assembled and secured")],
+    "shelf-installation": [(_J + "closet-shelves.webp", "Three dark shelves on brackets inside a white closet nook")],
+    "finish-carpentry": [(_J + "shiplap-fireplace-wall.webp", "Black shiplap feature wall with an electric fireplace and wood mantel"),
+                         (_J + "reclaimed-wood-accent-wall.webp", "Reclaimed wood plank accent wall above painted brick")],
+    "mirror-installation": [(_J + "large-art-hanging.webp", "Large canvas painting hung level on a living room wall")],
+    "faucet-toilet-repair": [(_J + "garbage-disposal.webp", "New garbage disposal installed under a kitchen sink")],
+    "commercial-handyman-services": [(_J + "commercial-door-closer.webp", "Commercial door closer installed on an office door"),
+                                     (_J + "closet-shelves.webp", "Shelves installed in a closet nook at a business")],
+}
+
+
+def job_photos(slug, existing=None):
+    """Real job photos for a page first, then any photos it already lists (no repeats, at most 3)."""
+    out, seen = [], set()
+    for src, alt in JOB_PHOTOS.get(slug, []) + list(existing or []):
+        if src not in seen:
+            seen.add(src)
+            out.append((src, alt))
+    return out[:3]
+
+
+def _thumb(src):
+    small = src.replace(".webp", "-sm.webp")
+    return small if src.startswith(_J) and (ROOT / small).exists() else src
+
+
 def photo_strip(root, photos):
     if not photos:
         return ""
@@ -2420,7 +2519,7 @@ def photo_strip(root, photos):
     for src, alt in photos:
         w, h = _img_size(src, (900, 1200))
         items.append(f"""        <li><button class="shot photo-shot" type="button" data-full="{root}{src}" data-title="{esc(alt)}">
-          <img src="{root}{src}" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}">
+          <img src="{root}{_thumb(src)}" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}">
           <span class="shot-caption"><span>{esc(alt)}</span><span class="shot-zoom">{icon("i-zoom")}</span></span>
         </button></li>""")
     return '      <section class="sub-block" aria-label="Photos from our jobs">\n      <ul class="photo-grid photo-grid-3">\n' + "\n".join(items) + "\n      </ul>\n      </section>"

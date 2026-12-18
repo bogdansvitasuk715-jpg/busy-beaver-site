@@ -30,3 +30,9 @@ Supplied by the site owner (December 2026) for the caulking, grout, home mainten
 General Home Repairs and Drywall Repair homepage tiles (general-repairs-tile.webp, drywall-repair-tile.webp),
 finish carpentry, cabinet repair and bathroom accessory pages. Source and license not recorded yet:
 confirm the right to use each photo before these pages go live.
+
+## Real job photos (images/work/jobs/)
+
+Owner-supplied photos from Busy Beaver's own jobs (ceiling fans, mailboxes, holiday lights,
+locks, door closer, assembly, shelves, accent walls, art hanging, garbage disposal).
+The customer's name sign in `reclaimed-wood-accent-wall` is blurred for privacy.
