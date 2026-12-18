@@ -2423,7 +2423,9 @@ def build_extra_service(x):
              f'<a href="{root}services/{parent["slug"]}.html">{esc(pname)}</a> <span aria-hidden="true">/</span> ')
     children = [f"services/{e['slug']}.html" for e in EXTRA_SERVICES if e["parent"] == x["slug"]]
     paths = list(dict.fromkeys(children + x["related"]))
-    build_subservice_custom(x, root, parent, q, check, "", crumb=crumb, related=rel_cards(root, paths), path=f"services/{x['slug']}.html", top=top["slug"])
+    own = f"images/services/sub/{x['slug']}.webp"   # the page's own photo, if we have one
+    build_subservice_custom(x, root, parent, q, check, "", crumb=crumb, related=rel_cards(root, paths), path=f"services/{x['slug']}.html", top=top["slug"],
+                            photo=own if (ROOT / own).exists() else None)
 
 
 def build_city_service(x):

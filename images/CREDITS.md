@@ -24,3 +24,8 @@ Real photos of each town from Wikimedia Commons, used under the license shown. T
 - `mount-sterling-ky.webp`: "Downtown Mount Sterling, Kentucky" by Publichall, Public domain. Source: https://commons.wikimedia.org/wiki/File:Downtown_Mount_Sterling,_Kentucky.JPG
 - `louisville-ky.webp`: "Downtown Louisville at Dusk" by Scott Oves, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0). Source: https://commons.wikimedia.org/wiki/File:Downtown_Louisville_at_Dusk.jpg
 - `harrodsburg-ky.webp`: "Main Street — Harrodsburg, Kentucky" by Christopher L. Riley, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Source: https://commons.wikimedia.org/wiki/File:Main_Street_%E2%80%94_Harrodsburg,_Kentucky.jpg
+
+## Service page photos (images/services/sub/)
+Supplied by the site owner (December 2026) for the caulking, grout, home maintenance, ceiling water damage,
+finish carpentry, cabinet repair and bathroom accessory pages. Source and license not recorded yet:
+confirm the right to use each photo before these pages go live.
