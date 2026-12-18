@@ -1363,7 +1363,11 @@ def build_areas_hub():
     cards = "\n".join(
         f'        <li><a class="area-card" href="service-areas/{t["slug"]}.html"><strong>{icon("i-pin")}{esc(t["name"])}, KY</strong>'
         f'<span>{esc(t["county"])} · {esc(t["distance"])}</span></a></li>' for t in TOWNS)
-    map_html = f'<figure class="map" style="margin:0">{map_svg(root)}<figcaption>Simplified map. Tap a town to see its page.</figcaption></figure>'
+    map_html = f"""<figure class="real-map">
+        <iframe src="https://www.google.com/maps?q=Lexington,+KY&amp;z=9&amp;output=embed" title="Map of Lexington, Kentucky and the surrounding towns we serve" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <figcaption><span>{icon("i-pin")}Based in Lexington, working across Central Kentucky.</span>
+          <a href="https://www.google.com/maps/place/Lexington,+KY" target="_blank" rel="noopener">Open in Google Maps{icon("i-arrow")}</a></figcaption>
+      </figure>"""
     main = svc_hero(root, "Your Local Handyman, Wherever You Call Home.",
                     "Professional handyman services in Lexington and surrounding Central Kentucky communities.",
                     crumb_trail(root, [("Service Areas", "")]), "Proudly serving Central Kentucky", "images/pages/service-areas.webp", variant="green") + f"""
