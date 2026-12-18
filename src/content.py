@@ -330,9 +330,8 @@ TOWNS = [
         "seo_title": "Handyman in Nicholasville, KY | Jessamine County | Busy Beaver",
         "meta": "Handyman in Nicholasville and Jessamine County, KY: TV mounting, drywall, doors and locks, fixtures, assembly and repairs. Wilmore and Keene too.",
         "hero_line": "Repairs, installs and upkeep for homes and rentals in Nicholasville, Wilmore and the rest of Jessamine County. Send a few photos and get a clear price, usually the same day.",
-        "intro": "We're in Nicholasville often. It's a short drive down US-27 from Lexington, and we cover the town and the rest of Jessamine County nearby.",
+        "intro": "Handyman help in Nicholasville and the rest of Jessamine County.",
         "local": [
-            "Nicholasville is a straight run down US-27 from Lexington, and we work here regularly. That covers the older streets around Main Street and downtown, the newer subdivisions on the edges of town, and the rest of Jessamine County, including Wilmore and Keene.",
             "Most handyman work isn't one big project. It's a short list: a TV to mount, a door that sticks, a couple of drywall patches, a light fixture to swap. Put the whole list in one request and we'll price it together, so you don't need three different trades for three small jobs.",
         ],
         "sections": [
