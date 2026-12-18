@@ -84,6 +84,39 @@ def nav_links(root, items):
     return "\n".join(f'          <a class="drop-link" href="{root}{h}"><strong>{esc(t)}</strong>' + (f'<span>{esc(n)}</span>' if n else "") + "</a>" for h, t, n in items)
 
 
+# Services menu (desktop dropdown and phone menu): (group, [(label, service slug), ...])
+NAV_SERVICE_GROUPS = [
+    ("Handyman & Repairs", [("General Home Repairs", "general-repairs"), ("Caulking & Sealing", "caulking-weatherproofing"),
+                            ("Flooring & Tile", "flooring-installation-repair"), ("Home Maintenance", "home-maintenance"), ("Honey-Do Lists", "honey-do-list")]),
+    ("Drywall & Painting", [("Drywall Repair", "drywall-repair"), ("Interior Painting", "painting"),
+                            ("Drywall Installation", "drywall-installation"), ("Ceiling & Water Damage", "ceiling-water-damage-repair")]),
+    ("Carpentry & Doors", [("Carpentry & Trim", "finish-carpentry"), ("Doors & Locks", "doors-and-locks"),
+                           ("Windows & Screens", "window-screen-repair"), ("Cabinet Repair", "cabinet-repair"), ("Shelf Installation", "shelf-installation")]),
+    ("Fixtures & Lighting", [("Faucets & Toilets", "faucet-toilet-repair"), ("Bathroom Accessories", "bathroom-accessory-installation"),
+                             ("Lights & Fixtures", "lights-and-fixtures"), ("Ceiling Fans", "ceiling-fan-installation"), ("Smart Home Devices", "smart-home-installation")]),
+    ("Installation & Mounting", [("TV Mounting", "tv-mounting"), ("Furniture Assembly", "furniture-assembly"),
+                                 ("Mirrors & Wall Hanging", "mirror-installation"), ("Curtain Rods & Blinds", "curtain-rod-installation")]),
+    ("Outdoor & Garage", [("Deck & Porch Repair", "deck-porch-repair"), ("Fence & Gate Repair", "fence-repair"), ("Gutter Cleaning", "gutter-cleaning"),
+                          ("Garage Door Repair", "garage-door-repair"), ("Junk Removal", "junk-removal")]),
+]
+
+
+def nav_icon(slug):
+    s = SERVICE_BY_SLUG.get(slug) or next(e for e in EXTRA_SERVICES if e["slug"] == slug)
+    return s["icon"]
+
+
+def mobile_services(root):
+    """Phone menu: Services opens a list grouped like the desktop dropdown."""
+    chev = '<svg class="nav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    groups = "\n".join(
+        f'        <p class="mnav-head">{esc(name)}</p>\n'
+        + "\n".join(f'        <a class="mnav-link" href="{root}services/{x}.html">{icon(nav_icon(x))}{esc(label)}</a>' for label, x in items)
+        for name, items in NAV_SERVICE_GROUPS)
+    return (f'<details class="mnav-svc">\n      <summary>Services{chev}</summary>\n      <div class="mnav-groups">\n{groups}\n'
+            f'        <a class="mnav-all" href="{root}services.html">All services{icon("i-arrow")}</a>\n      </div>\n    </details>')
+
+
 def main_nav(root):
     """Desktop navigation; each item opens a panel with its sections on hover or keyboard focus."""
     chev = '<svg class="nav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -92,8 +125,8 @@ def main_nav(root):
                 f'        <div class="nav-drop{" nav-drop-wide" if wide else ""}"><div class="drop-panel">\n{panel}\n        </div></div>\n      </div>')
     cols = "\n".join(
         f'          <div class="drop-col"><p class="drop-head">{esc(name)}</p>\n'
-        + "\n".join(f'            <a class="drop-plain" href="{root}services/{x}.html">{esc(SERVICE_BY_SLUG[x]["name"])}</a>' for x in slugs)
-        + "\n          </div>" for name, _sub, slugs in SERVICE_GROUPS)
+        + "\n".join(f'            <a class="drop-plain drop-ic" href="{root}services/{x}.html">{icon(nav_icon(x))}{esc(label)}</a>' for label, x in items)
+        + "\n          </div>" for name, items in NAV_SERVICE_GROUPS)
     biz = (f'          <div class="drop-col"><p class="drop-head">For businesses</p>\n'
            f'            <a class="drop-plain" href="{root}property-managers.html">Property Managers</a>\n'
            f'            <a class="drop-plain" href="{root}property-managers.html#pm-services">What we handle</a>\n'
@@ -662,7 +695,7 @@ def render(path, title, description, main, root, schema="", noindex=False, cta_q
     if minimal:
         header, footer, script = part("header-minimal.html"), part("footer-minimal.html"), "estimate.js"
     else:
-        header = part("header.html").replace("{{main_nav}}", main_nav(root))
+        header = part("header.html").replace("{{main_nav}}", main_nav(root)).replace("{{mobile_services}}", mobile_services(root))
         footer = (part("footer.html")
                   .replace("{{footer_services}}", footer_services(root))
                   .replace("{{footer_areas}}", footer_areas(root)))
