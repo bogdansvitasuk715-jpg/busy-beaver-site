@@ -339,3 +339,22 @@ document.querySelectorAll(".cmp").forEach((box) => {
   // A fast jump (anchor, End key) can skip blocks; show anything already scrolled past
   addEventListener("scroll", () => els.forEach((el) => { if (!el.classList.contains("in") && el.getBoundingClientRect().top < innerHeight) { el.classList.add("in"); io.unobserve(el); } }), { passive: true });
 })();
+
+/* Blog hub: category filter */
+(function () {
+  var btns = document.querySelectorAll(".blog-filter");
+  if (!btns.length) return;
+  var cards = document.querySelectorAll(".blog-list .blog-grid > li");
+  var empty = document.querySelector(".blog-empty");
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.getAttribute("data-filter"), shown = 0;
+      btns.forEach(function (x) { var on = x === b; x.classList.toggle("is-active", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+      cards.forEach(function (c) {
+        var ok = f === "all" || (" " + (c.getAttribute("data-tags") || "") + " ").indexOf(" " + f + " ") > -1;
+        c.hidden = !ok; if (ok) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    });
+  });
+})();
