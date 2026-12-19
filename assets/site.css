@@ -1743,3 +1743,15 @@
 .logo-text-lg .logo-sub::before, .logo-text-lg .logo-sub::after { width: auto; }
 @media (max-width: 980px) { .logo-text .logo-name { font-size: 22px; } .logo-text .logo-sub { font-size: 8.5px; gap: 8px; margin-top: 5px; } .logo-text .logo-sub::before, .logo-text .logo-sub::after { width: auto; } }
 .est-header .logo-text .logo-name { font-size: 22px; }
+
+/* ---------- Trust strip: light icon tile, four even columns ---------- */
+.home-trust-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; gap: 0; }
+.home-trust-list { display: contents; }
+.home-trust-lead, .home-trust-list li { padding: 4px clamp(16px, 2.4vw, 32px); border: 0; border-left: 1px solid var(--line); margin: 0; min-width: 0; }
+.home-trust-lead { padding-left: 0; border-left: 0; }
+.home-trust-ico { background: var(--white); color: var(--sage-deep); border: 1.5px solid var(--line); box-shadow: 0 2px 8px rgba(20,28,44,.06); }
+@media (max-width: 980px) {
+  .home-trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+  .home-trust-lead, .home-trust-list li { border-left: 0; padding: 0 12px 0 0; border-bottom: 0; }
+}
+@media (max-width: 560px) { .home-trust-grid { grid-template-columns: 1fr; row-gap: 16px; } }
