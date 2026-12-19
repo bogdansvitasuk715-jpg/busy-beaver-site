@@ -76,8 +76,13 @@ def icon(sym, cls=""):
 # ---------- shared blocks ----------
 
 def footer_services(root):
-    items = "\n".join(f'          <li><a href="{root}services/{s["slug"]}.html">{esc(s["name"])}</a></li>' for s in SERVICES)
-    return f'<nav class="footer-col" aria-label="Services">\n        <h3>Services</h3>\n        <ul>\n{items}\n        </ul>\n      </nav>'
+    """Footer: every service from the menu, in the same groups, across the full width."""
+    groups = "\n".join(
+        f'          <div class="fsvc-group"><p class="fsvc-head">{esc(name)}</p><ul>'
+        + "".join(f'<li><a href="{root}services/{x}.html">{esc(label)}</a></li>' for label, x in items)
+        + "</ul></div>" for name, items in NAV_SERVICE_GROUPS)
+    return (f'<nav class="footer-services" aria-label="Services">\n        <h3><a href="{root}services.html">Services</a></h3>\n'
+            f'        <div class="fsvc-grid">\n{groups}\n        </div>\n      </nav>')
 
 
 def nav_links(root, items):
