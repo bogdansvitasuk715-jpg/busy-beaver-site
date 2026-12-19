@@ -80,7 +80,7 @@ FAQ_GROUPS = [
         ("Do you work for businesses?", "Yes. We handle handyman-scale repairs and installs for offices, small shops and rental properties."),
     ]),
     ("Service area", [
-        ("Where do you work?", "Lexington and Central Kentucky, including Nicholasville, Georgetown, Versailles, Winchester, Richmond, Paris, Frankfort, Lawrenceburg, Danville, Harrodsburg, Berea and Mount Sterling. We take Louisville jobs by appointment."),
+        ("Where do you work?", "Lexington and Central Kentucky, including Nicholasville, Georgetown, Versailles, Winchester, Richmond, Paris, Frankfort, Lawrenceburg, Danville, Harrodsburg, Berea and Mount Sterling."),
         ("I'm not in one of those towns. Can you still help?", "Maybe. Send your address with your request and we'll tell you honestly whether we can make it work."),
         ("Do you have an office I can visit?", "We're a mobile handyman business based in Lexington. We come to you; there's no walk-in office."),
     ]),

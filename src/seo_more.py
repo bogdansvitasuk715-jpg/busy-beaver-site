@@ -93,7 +93,7 @@ MORE_SERVICES = [
         "seo_title": "IKEA Furniture Assembly in Lexington, KY | Busy Beaver",
         "meta": "IKEA furniture assembly in Lexington and Central Kentucky: PAX wardrobes, dressers, beds, KALLAX and BESTÅ, built square and anchored to the wall.",
         "lede": "Flat-pack furniture built square, tight and anchored to the wall, from a single bookcase to a full PAX wardrobe system. Boxes broken down when we're done.",
-        "summary": "The nearest IKEA stores are in Louisville and Cincinnati, so flat-pack furniture in Lexington usually arrives by delivery or after a long drive, as a stack of boxes in the hallway. We build it in place, follow the instructions properly, and fit the wall anchors that come in the box, which is the step most often skipped. We're an independent handyman and not affiliated with IKEA.",
+        "summary": "There's no IKEA store in Lexington, so flat-pack furniture usually arrives by delivery, as a stack of boxes in the hallway. We build it in place, follow the instructions properly, and fit the wall anchors that come in the box, which is the step most often skipped. We're an independent handyman and not affiliated with IKEA.",
         "sections": [
             {"title": "What we assemble most", "list": [
                 "PAX wardrobes, including doors, drawers and interior fittings",
@@ -767,7 +767,6 @@ MORE_PM = [
             ("Can you work between same-day checkouts and check-ins?", "Sometimes. Send the checkout and check-in times when you book and we'll tell you honestly whether the job fits in the gap."),
             ("Do you install smart locks for hosts?", "Yes, on existing doors. We set up the lock and show you how to manage codes in the app."),
             ("Can my cleaner report issues to you directly?", "Yes, if you'd like. We still send the estimate to you for approval before any work."),
-            ("Do you serve short-term rentals in Louisville?", "We serve Louisville by appointment and are best suited to a list of work there. See our Louisville page for details."),
         ],
         "cta_band": ("Running a short-term rental?", "Send the list and the address, and we'll get back to you with a clear price."),
     },
