@@ -40,7 +40,7 @@ CITY_SERVICES = [
         "seo_title": "TV Mounting in Nicholasville, KY | Busy Beaver Handyman",
         "meta": "TV mounting in Nicholasville and Jessamine County: living rooms, bedrooms, fireplaces and bonus rooms. Level, secure, cables tidied. Starts at $99.",
         "lede": "TV mounting in Nicholasville and around Jessamine County, from new-build living rooms and bonus rooms to fireplace walls in established neighborhoods.",
-        "summary": "Nicholasville has grown quickly, and many homes here are newer builds with open living rooms, bonus rooms over the garage and fireplace walls designed with a TV in mind. That makes TV mounting one of our most common Nicholasville jobs, often paired with shelves or furniture assembly in the same visit.",
+        "summary": "Many homes in Nicholasville are newer builds with open living rooms, bonus rooms over the garage and fireplace walls designed with a TV in mind. That makes TV mounting one of our most common Nicholasville jobs, often paired with shelves or furniture assembly in the same visit.",
         "photos": [("images/installs/gas-fireplace-tv.webp", "Flat-screen TV mounted on a green wall above a white fireplace mantel"),
                    ("images/installs/small-living-room-tv.webp", "TV mounted on a beige wall in a small living room")],
         "sections": [

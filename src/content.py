@@ -330,9 +330,8 @@ TOWNS = [
         "seo_title": "Handyman in Nicholasville, KY | Jessamine County | Busy Beaver",
         "meta": "Handyman in Nicholasville and Jessamine County, KY: TV mounting, drywall, doors and locks, fixtures, assembly and repairs. Wilmore and Keene too.",
         "hero_line": "Repairs, installs and upkeep for homes and rentals in Nicholasville, Wilmore and the rest of Jessamine County. Send a few photos and get a clear price, usually the same day.",
-        "intro": "We're in Nicholasville often. It's a short drive down US-27 from Lexington, and we cover the town and the rest of Jessamine County nearby.",
+        "intro": "Handyman help in Nicholasville and the rest of Jessamine County.",
         "local": [
-            "Nicholasville is a straight run down US-27 from Lexington, and we work here regularly. That covers the older streets around Main Street and downtown, the newer subdivisions on the edges of town, and the rest of Jessamine County, including Wilmore and Keene.",
             "Most handyman work isn't one big project. It's a short list: a TV to mount, a door that sticks, a couple of drywall patches, a light fixture to swap. Put the whole list in one request and we'll price it together, so you don't need three different trades for three small jobs.",
         ],
         "sections": [
@@ -368,9 +367,9 @@ TOWNS = [
     {
         "slug": "georgetown-ky", "name": "Georgetown", "county": "Scott County", "distance": "About 15 miles north of Lexington",
         "title": "Handyman in Georgetown, KY",
-        "intro": "Georgetown sits just up I-75 from Lexington, and we cover the town and the surrounding parts of Scott County.",
+        "intro": "We cover the town and the surrounding parts of Scott County.",
         "local": [
-            "Georgetown has grown fast, and a lot of the calls we get there are for newer homes: TV mounting, furniture assembly, shelves and the punch-list items that show up after the first year. Homes closer to the historic downtown and Georgetown College tend to need more repair work, like doors, trim and drywall.",
+            "A lot of the calls we get in Georgetown are for newer homes: TV mounting, furniture assembly, shelves and the punch-list items that show up after the first year. Homes closer to the historic downtown and Georgetown College tend to need more repair work, like doors, trim and drywall.",
             "Busy schedule with work shifts? Send your list and photos any time, and we'll work out a visit that fits.",
         ],
         "popular": ["tv-mounting", "furniture-assembly", "drywall-repair", "lights-and-fixtures"],
@@ -379,7 +378,7 @@ TOWNS = [
     {
         "slug": "versailles-ky", "name": "Versailles", "county": "Woodford County", "distance": "About 13 miles west of Lexington",
         "title": "Handyman in Versailles, KY",
-        "intro": "Versailles is a short drive west of Lexington through horse country. We cover the town and homes out in the surrounding parts of Woodford County.",
+        "intro": "We cover the town and homes out in the surrounding parts of Woodford County.",
         "local": [
             "Homes around Versailles range from older houses near Main Street to farmhouses and newer homes outside town. Older homes often need doors and trim adjusted, caulking and weatherstripping redone, and gutters kept clear under big trees.",
             "Out in the county? Include your address in the request and we'll confirm before scheduling.",
@@ -390,7 +389,7 @@ TOWNS = [
     {
         "slug": "winchester-ky", "name": "Winchester", "county": "Clark County", "distance": "About 20 miles east of Lexington",
         "title": "Handyman in Winchester, KY",
-        "intro": "Winchester is about 20 miles east of Lexington on I-64. We cover the town and nearby parts of Clark County.",
+        "intro": "We cover the town and nearby parts of Clark County.",
         "local": [
             "Winchester has a historic downtown with older homes and plenty of neighborhoods built over the last few decades. Older houses tend to call for drywall and plaster patches, door adjustments and fixture updates. Newer ones are more about mounting, shelving and assembly.",
             "Grouping a few jobs into one visit makes the most of a trip, so send us the whole list.",
@@ -401,7 +400,7 @@ TOWNS = [
     {
         "slug": "richmond-ky", "name": "Richmond", "county": "Madison County", "distance": "About 26 miles south of Lexington",
         "title": "Handyman in Richmond, KY",
-        "intro": "Richmond is down I-75 from Lexington, home to Eastern Kentucky University. We help homeowners, landlords and property managers around town.",
+        "intro": "We help homeowners, landlords and property managers around town.",
         "local": [
             "With a university in town, Richmond has a lot of rental homes. Between tenants, they usually need the same things: drywall patches, fresh paint, new locks, and fixtures that work. We can handle the whole turnover list in one visit.",
             "Homeowners in Richmond call us for the usual mix too: TV mounting, doors, gutters and the small repairs that add up.",
@@ -412,7 +411,7 @@ TOWNS = [
     {
         "slug": "paris-ky", "name": "Paris", "county": "Bourbon County", "distance": "About 18 miles northeast of Lexington",
         "title": "Handyman in Paris, KY",
-        "intro": "Paris is a pretty drive up the Paris Pike from Lexington. We cover the town and nearby parts of Bourbon County.",
+        "intro": "We cover the town and nearby parts of Bourbon County.",
         "local": [
             "Paris has a historic downtown full of older homes with character, which means settled doors, original trim, plaster walls and old fixtures. That kind of work takes patience, and it's work we enjoy.",
             "Outside of town, we also help with farmhouses and newer homes. Send your address with your request and we'll confirm.",

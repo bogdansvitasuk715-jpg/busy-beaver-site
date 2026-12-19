@@ -6,7 +6,7 @@ NEW_TOWNS = [
     {
         "slug": "frankfort-ky", "name": "Frankfort", "county": "Franklin County", "distance": "About 28 miles west of Lexington",
         "title": "Handyman in Frankfort, KY",
-        "intro": "Frankfort is a straight run west of Lexington on I-64. We help homeowners, landlords and small offices around the capital with repairs, installs and upkeep.",
+        "intro": "We help homeowners, landlords and small offices in Frankfort with repairs, installs and upkeep.",
         "local": [
             "Frankfort's older neighborhoods, like South Frankfort and the streets around downtown, are full of houses with real age on them: plaster walls, wood trim that has been painted many times, and doors that have shifted as the house settled. Those homes need careful, unhurried repair work rather than a quick patch.",
             "Newer subdivisions on the edges of town are a different story. There the calls are mostly for TV mounting, shelves, furniture assembly and the small fixes that pile up in the first few years.",
@@ -22,9 +22,9 @@ NEW_TOWNS = [
     {
         "slug": "lawrenceburg-ky", "name": "Lawrenceburg", "county": "Anderson County", "distance": "About 30 miles west of Lexington",
         "title": "Handyman in Lawrenceburg, KY",
-        "intro": "Lawrenceburg sits west of Versailles on US-62, between Lexington and Frankfort. We take repair and installation jobs in town and across Anderson County.",
+        "intro": "We take repair and installation jobs in town and across Anderson County.",
         "local": [
-            "Lawrenceburg has grown steadily, and a lot of the homes here were built in the last twenty or thirty years. That usually means the jobs are about finishing and personalizing a house: mounting TVs, hanging shelves and mirrors, assembling furniture and swapping out builder-grade light fixtures.",
+            "A lot of the homes in Lawrenceburg were built in the last twenty or thirty years. That usually means the jobs are about finishing and personalizing a house: mounting TVs, hanging shelves and mirrors, assembling furniture and swapping out builder-grade light fixtures.",
             "Homes out in the county bring their own list, like gutters under big trees, fence and gate repairs, and mailboxes knocked over by a plow or a passing truck.",
             "Because Lawrenceburg is a longer drive from Lexington, it helps to send the whole list at once. One well-planned visit gets more done than several short ones.",
         ],
@@ -38,7 +38,7 @@ NEW_TOWNS = [
     {
         "slug": "danville-ky", "name": "Danville", "county": "Boyle County", "distance": "About 35 miles southwest of Lexington",
         "title": "Handyman in Danville, KY",
-        "intro": "Danville is a college town southwest of Lexington, home to Centre College and a well-kept historic downtown. We help homeowners and landlords there with repairs, installs and upkeep.",
+        "intro": "We help homeowners and landlords in Danville with repairs, installs and upkeep.",
         "local": [
             "Many houses near downtown Danville are older and full of character, with tall ceilings, original doors and plaster walls. Repairs in those homes are about keeping what's good and fixing what isn't: easing a door that sticks, patching plaster so it disappears, and swapping hardware without damaging old trim.",
             "With a college in town, Danville also has a steady market of rental houses and apartments. Between tenants they usually need the same things: patched walls, touch-up paint, working locks and fixtures, and a general once-over.",
@@ -54,9 +54,9 @@ NEW_TOWNS = [
     {
         "slug": "harrodsburg-ky", "name": "Harrodsburg", "county": "Mercer County", "distance": "About 32 miles southwest of Lexington",
         "title": "Handyman in Harrodsburg, KY",
-        "intro": "Harrodsburg is down US-68 from Lexington and is known as the oldest town in Kentucky. We help homeowners across Harrodsburg and Mercer County with repairs and installations.",
+        "intro": "We help homeowners across Harrodsburg and Mercer County with repairs and installations.",
         "local": [
-            "A town this old has a wide range of houses, from historic homes near Main Street to farmhouses and newer builds outside town. Older homes often need doors rehung or adjusted, worn hardware replaced, and walls patched where plaster has cracked.",
+            "Harrodsburg has a wide range of houses, from historic homes near Main Street to farmhouses and newer builds outside town. Older homes often need doors rehung or adjusted, worn hardware replaced, and walls patched where plaster has cracked.",
             "Out in the county, the list tends to include exterior work: gutter cleaning, fence and gate repairs, mailbox replacement and porch railings that have worked loose.",
             "If you live near Herrington Lake or out toward Burgin, tell us your address with your request and we'll confirm scheduling.",
         ],
@@ -70,7 +70,7 @@ NEW_TOWNS = [
     {
         "slug": "berea-ky", "name": "Berea", "county": "Madison County", "distance": "About 40 miles south of Lexington",
         "title": "Handyman in Berea, KY",
-        "intro": "Berea is south of Richmond on I-75, home to Berea College and known for its arts and crafts. We help homeowners and landlords in Berea with repairs, installs and maintenance.",
+        "intro": "We help homeowners and landlords in Berea with repairs, installs and maintenance.",
         "local": [
             "Berea has a mix of older homes near the college and Old Town, newer neighborhoods off the interstate, and rental houses that turn over with the school year. That spread means the work ranges from careful repairs on older houses to quick installs in newer ones.",
             "For landlords, the busiest stretch is usually late spring and summer, when tenants move out. Getting the list to us early helps us plan the visit before the next lease starts.",
@@ -86,7 +86,7 @@ NEW_TOWNS = [
     {
         "slug": "mount-sterling-ky", "name": "Mount Sterling", "county": "Montgomery County", "distance": "About 33 miles east of Lexington",
         "title": "Handyman in Mount Sterling, KY",
-        "intro": "Mount Sterling is east of Winchester on I-64. We take repair, installation and maintenance jobs in town and around Montgomery County.",
+        "intro": "We take repair, installation and maintenance jobs in town and around Montgomery County.",
         "local": [
             "Mount Sterling has a historic downtown with older homes, neighborhoods built over the past several decades, and plenty of farmland around it. Older houses tend to need drywall and plaster patches, door adjustments and fixture updates. Newer ones are more about mounting, shelving and assembly.",
             "Homes outside town often have exterior items on the list too, like gutters, fence and gate repairs, and mailbox posts.",

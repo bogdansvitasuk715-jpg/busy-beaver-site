@@ -816,7 +816,7 @@ MORE_CITY = [
         "seo_title": "TV Mounting in Richmond, KY | Busy Beaver Handyman",
         "meta": "TV mounting in Richmond, KY for homes, apartments and rentals near EKU: level, into the studs, cables tidied, patching on move-out. Starts at $99.",
         "lede": "TV mounting in Richmond for homes, apartments and rentals near EKU, mounted level into the studs with the cables tidied, and taken down and patched when it's time to move.",
-        "summary": "Richmond is a quick run down I-75 from Lexington. With Eastern Kentucky University in town, a lot of Richmond housing is rented: students, families and landlords who'd rather have a TV mounted properly than have tenants try it themselves. Newer neighborhoods off the bypass have plenty of living room and bedroom walls waiting for a TV too.",
+        "summary": "With Eastern Kentucky University in town, a lot of Richmond housing is rented: students, families and landlords who'd rather have a TV mounted properly than have tenants try it themselves. Newer neighborhoods off the bypass have plenty of living room and bedroom walls waiting for a TV too.",
         "sections": [
             {"title": "Renting? Ask first, then mount right", "paras": [
                 "Most leases say something about holes in the walls. Check with your landlord before booking; many agree when the TV is mounted into studs by a handyman and the holes are patched at move-out. We can take the mount down and patch and touch up the wall when you leave.",
@@ -847,7 +847,7 @@ MORE_CITY = [
         "seo_title": "Furniture Assembly in Georgetown, KY | Busy Beaver",
         "meta": "Furniture assembly in Georgetown, KY: beds, dressers, wardrobes, desks, home gyms and patio sets built square and anchored. Free estimates from photos.",
         "lede": "Beds, dressers, wardrobes, desks, home gym equipment and patio sets assembled in Georgetown homes, built square and anchored to the wall where they should be.",
-        "summary": "Georgetown keeps growing, and new houses mean new furniture. Families moving into newer subdivisions often need a house full of boxes turned into bedrooms, an office and a patio. We work through the whole list in one visit when we can.",
+        "summary": "New houses mean new furniture. Families moving into newer subdivisions often need a house full of boxes turned into bedrooms, an office and a patio. We work through the whole list in one visit when we can.",
         "sections": [
             {"title": "What we assemble in Georgetown", "list": [
                 "Beds, bunk beds and dressers for kids' rooms",
