@@ -46,6 +46,19 @@ EXTRA_SERVICES = EXTRA_SERVICES + MORE_SERVICES + FINAL_SERVICES
 CITY_SERVICES = CITY_SERVICES + MORE_CITY + FINAL_CITY + CITY_MORE
 PM_SERVICES = PM_SERVICES + MORE_PM
 
+# Towns we're not taking work in right now: their pages, links and ZIP codes stay out of the build
+# (the content is kept in src/ so a town can come back by removing it from this set).
+PAUSED_TOWNS = {"louisville-ky"}
+TOWNS = [t for t in TOWNS if t["slug"] not in PAUSED_TOWNS]
+for _t in TOWNS:
+    _t["nearby"] = [n for n in _t.get("nearby", []) if n not in PAUSED_TOWNS]
+CITY_SERVICES = [x for x in CITY_SERVICES if x["town"] not in PAUSED_TOWNS]
+NEW_ZIPS = {k: v for k, v in NEW_ZIPS.items() if f"{k.lower().replace(' ', '-')}-ky" not in PAUSED_TOWNS}
+
+
+def _paused_path(p):
+    return any(f"service-areas/{slug}" in p for slug in PAUSED_TOWNS)
+
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
 DIST = ROOT / "dist"
@@ -2285,7 +2298,7 @@ def page_index():
     """Name and one-line description for every content page, keyed by root-relative path."""
     idx = {
         "services.html": ("All services", "Everything we fix, install and maintain."),
-        "service-areas.html": ("Service areas", "Lexington, Central Kentucky towns and Louisville."),
+        "service-areas.html": ("Service areas", "Lexington and the towns across Central Kentucky."),
         "our-work.html": ("Our work", "Before and after photos from real jobs."),
         "property-managers.html": ("Property managers", "Work orders, turnovers and upkeep for rentals."),
         "faq.html": ("Handyman FAQ", "Pricing, booking, services and service area."),
@@ -2312,6 +2325,8 @@ def rel_cards(root, paths):
     idx = page_index()
     out = []
     for p in paths:
+        if _paused_path(p):
+            continue
         if p not in idx:
             raise KeyError(f"related link to unknown page: {p}")
         name, card = idx[p]
