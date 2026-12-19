@@ -15,6 +15,7 @@ import math
 
 from src.content import SERVICES, TOWNS
 from src.blog import POSTS
+from src.service_stories import STORIES
 from src.reviews import RATING, REVIEWS
 from src.pm_services import PM_SERVICES
 from src.subservices import SUBSERVICES, MOUNT_TEXT, WALLS, WALLS_NOTE
@@ -1265,7 +1266,12 @@ def build_service(s):
     root = "../"
     others = [x["slug"] for x in SERVICES if x["slug"] != s["slug"]][:3]
     checklist = "\n".join(f'          <li>{icon("i-check")}{esc(i)}</li>' for i in s["includes"])
-    body = "\n".join(f"        <p>{esc(p)}</p>" for p in s["body"])
+    story = STORIES.get(s["slug"])
+    if story:
+        body = "\n".join(f"        <h3>{esc(v)}</h3>" if k == "h3" else f"        <p>{esc(v)}</p>" for k, v in story["story"])
+    else:
+        body = "\n".join(f"        <p>{esc(p)}</p>" for p in s["body"])
+    how_title = esc(story["title"]) if story else "How we do it"
     extra = ""
     if s.get("mount"):
         extra += "\n        <h2>Do you need to buy your own mount?</h2>\n" + "\n".join(f"        <p>{esc(p)}</p>" for p in s["mount"])
@@ -1297,8 +1303,8 @@ def build_service(s):
 
   <section class="alt" aria-labelledby="included-title">
     <div class="wrap content-grid">
-      <div class="prose">
-        <h2 id="included-title">How we do it</h2>
+      <div class="prose{' prose-story' if story else ''}">
+        <h2 id="included-title">{how_title}</h2>
 {body}{extra}
       </div>
 {aside_card(root)}
@@ -1309,8 +1315,8 @@ def build_service(s):
 
   <section aria-labelledby="included-title">
     <div class="wrap content-grid">
-      <div class="prose">
-        <h2 id="included-title">How we do it</h2>
+      <div class="prose{' prose-story' if story else ''}">
+        <h2 id="included-title">{how_title}</h2>
 {body}{extra}
       </div>
 {aside_card(root)}
