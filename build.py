@@ -1889,14 +1889,16 @@ def build_about():
     checks = "\n".join(f"          <li>{icon('i-check')}{esc(t)}</li>" for t in ABOUT_CHECKS)
     main = svc_hero(root, "Local People. Quality Work. Honest Service.",
                     "We're a locally owned handyman team in Lexington, fixing, installing and maintaining homes and rental properties across Central Kentucky.",
-                    crumb_trail(root, [("About", "")]), "About Busy Beaver", hero_bg,
-                    h1_html='Local People. <span class="accent">Quality Work.</span> Honest Service.') + f"""
+                    crumb_trail(root, [("About", "")]), "Locally owned in Lexington, KY", hero_bg, variant="about",
+                    h1_html='Local People. Quality Work. <span class="u-swoosh">Honest Service.</span>') + f"""
 
-  <section class="about-quick-sec" aria-label="Busy Beaver in short">
+  <section class="about-story-sec" aria-labelledby="about-story-title">
     <div class="wrap">
-      <div class="about-quick rv">
-        <p class="about-quick-label">In short</p>
-        <p>Busy Beaver Handyman is a locally owned handyman team based in Lexington, Kentucky. We take care of repairs, installations and upkeep for homeowners, renters, landlords, property managers and small businesses across Central Kentucky. Send us your list with a few photos and we'll reply with a clear price, usually the same day.</p>
+      <div class="about-story rv">
+        <h2 id="about-story-title">The list you keep putting off. <span class="u-swoosh">Handled.</span></h2>
+        <p>Busy Beaver Handyman is a locally owned team in Lexington, built on a simple idea: you should be able to hand one crew the whole list. The loose railing, the TV still leaning against the wall, the door that sticks, the drywall patch left over from the last move.</p>
+        <p>Send the list with a few photos and you get a clear price before anything is scheduled, usually the same day. We show up when we say we will, and we tell you straight what a job costs.</p>
+        <p>We work for homeowners, renters, landlords, property managers and small businesses across Central Kentucky. Our job is simple: get the small jobs done, so they stop sitting on your list.</p>
         <div class="about-quick-actions">
           <a class="btn btn-primary" data-tel href="#">{icon("i-phone")}Call <span data-phone></span></a>
           <a class="btn btn-outline-dark" href="sms:{PHONE_TEL}">{icon("i-chat")}Text us</a>
