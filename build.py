@@ -782,6 +782,25 @@ def featured_projects(root):
   </section>"""
 
 
+def home_priority(root):
+    """Homepage: short 'who we are' block with a photo on the right (copy supplied by the owner)."""
+    return f"""  <section class="home-priority" aria-labelledby="priority-title">
+    <div class="wrap home-priority-grid">
+      <div class="home-priority-copy rv">
+        <p class="prio-kicker">Dependable service. Personal care.</p>
+        <h2 id="priority-title">Your Home. Our Priority.</h2>
+        <p>At Busy Beaver Handyman, we believe taking care of your home should be simple and stress-free.</p>
+        <p>From everyday repairs and furniture assembly to TV mounting and home improvements, we deliver quality workmanship, honest pricing, and attention to detail.</p>
+        <p>Serving Lexington and surrounding communities, we're here to make your home a better place to live.</p>
+        <a class="btn btn-outline-dark" href="{root}about.html">More About Us</a>
+      </div>
+      <figure class="home-priority-photo rv">
+        <img src="{root}images/pages/home-priority.webp" srcset="{root}images/pages/home-priority-768.webp 768w, {root}images/pages/home-priority.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" width="1024" height="684" loading="lazy" decoding="async" alt="Opening the curtains on a bright, tidy room">
+      </figure>
+    </div>
+  </section>"""
+
+
 def home_about(root):
     r = RATING
     facts = [(r["score"], "Average rating"), (str(r["count"]), "Customer reviews"),
@@ -927,6 +946,7 @@ def build_home():
         home_hero(root) + home_trust(root),
         what_we_do(root),
         featured_projects(root),
+        home_priority(root),
         home_about(root),
         reviews_section(root).replace('class="reviews alt"', 'class="reviews"', 1),
         home_contact(root),
