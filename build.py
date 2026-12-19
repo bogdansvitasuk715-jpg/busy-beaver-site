@@ -1583,10 +1583,36 @@ def post_body(root, post):
     return "\n".join(out)
 
 
+BLOG_FILTERS = ["Home Improvement", "Home Maintenance", "DIY Tips & Guides", "Handyman Advice", "TV Mounting"]
+BLOG_TAGS = {
+    "fall-home-checklist": ["Home Maintenance"],
+    "quote-from-photos": ["Handyman Advice"],
+    "tv-mounting-walls": ["TV Mounting", "Home Improvement"],
+    "spring-storm-prep": ["Home Maintenance"],
+    "anchor-tall-furniture": ["DIY Tips & Guides", "Home Improvement"],
+    "light-fixture-or-electrician": ["Handyman Advice", "Home Improvement"],
+    "drywall-repair-diy-or-hire": ["Handyman Advice", "DIY Tips & Guides"],
+    "rental-turnover-checklist": ["Home Maintenance"],
+    "handyman-list-one-visit": ["Handyman Advice", "Home Maintenance"],
+    "floating-shelf-weight": ["DIY Tips & Guides", "Home Improvement"],
+    "mailbox-height-rules": ["Home Improvement", "DIY Tips & Guides"],
+    "hang-heavy-mirror": ["DIY Tips & Guides", "Home Improvement"],
+    "tv-mounting-height": ["TV Mounting", "DIY Tips & Guides"],
+    "handyman-or-contractor": ["Handyman Advice"],
+    "handyman-price-factors": ["Handyman Advice"],
+    "sticking-door-fixes": ["DIY Tips & Guides", "Home Maintenance"],
+}
+
+
+def tag_slug(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+
 def post_cards(root, posts, cta=False):
     items = []
     for p in posts:
-        items.append(f"""        <li><article class="post">
+        tags = " ".join(tag_slug(t) for t in BLOG_TAGS.get(p["slug"], []))
+        items.append(f"""        <li data-tags="{tags}"><article class="post">
           {post_image(root, p)}
           <div class="post-body">
             <p class="post-meta">{esc(p["category"])} · {read_time(p)} min read</p>
@@ -1607,31 +1633,34 @@ def post_cards(root, posts, cta=False):
 
 def build_blog_hub():
     root = ""
-    top, rest = POSTS_SORTED[0], POSTS_SORTED[1:]
+    filter_items = "\n".join(
+        f'          <li><button type="button" class="blog-filter" data-filter="{tag_slug(t)}" aria-pressed="false">{esc(t)}</button></li>'
+        for t in BLOG_FILTERS)
     main = page_hero(root, [("Blog", "")], "Helpful Tips for a Better Home.",
                      "Practical advice, maintenance tips, and simple solutions for everyday home projects.",
                      eyebrow="The Busy Beaver Blog", bg="images/pages/blog.webp", pos="50% 45%", overlay=.5,
                      size="sm", actions=()) + f"""
 
-  <section aria-labelledby="latest-title">
-    <div class="wrap">
-      <h2 id="latest-title" class="vh">Latest article</h2>
-      <a class="featured" href="blog/{top["slug"]}.html">
-        {post_image(root, top)}
-        <div class="featured-body">
-          <p class="post-meta">Latest · {esc(top["category"])} · {read_time(top)} min read</p>
-          <h2>{esc(top["title"])}</h2>
-          <p>{esc(top["summary"])}</p>
-          <span class="read-more">Read article{icon("i-arrow")}</span>
-        </div>
-      </a>
+  <section class="blog-intro" aria-labelledby="blog-intro-title">
+    <div class="wrap blog-intro-grid">
+      <div class="blog-intro-head">
+        <h2 id="blog-intro-title">The Busy Beaver Blog.</h2>
+        <p class="blog-intro-sub">Practical advice for a better home.</p>
+      </div>
+      <p class="blog-intro-text">Discover practical home improvement tips, expert handyman advice, and simple maintenance solutions. From TV mounting and furniture assembly to home repairs and seasonal upkeep, we're here to help you keep your home looking and working its best.</p>
+      <nav class="blog-filters" aria-label="Article categories">
+        <ul>
+          <li><button type="button" class="blog-filter is-active" data-filter="all" aria-pressed="true">All Articles</button></li>
+{filter_items}
+        </ul>
+      </nav>
     </div>
   </section>
 
-  <section class="alt" aria-labelledby="all-title">
+  <section class="blog-list" aria-label="Articles">
     <div class="wrap">
-      <div class="section-head"><h2 id="all-title">All articles</h2></div>
-{post_cards(root, rest)}
+{post_cards(root, POSTS_SORTED)}
+      <p class="blog-empty" hidden>No articles in this category yet.</p>
     </div>
   </section>
 
