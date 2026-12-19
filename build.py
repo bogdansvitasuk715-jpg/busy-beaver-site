@@ -873,15 +873,51 @@ WWD_TILES = [
 ]
 
 
-def what_we_do(root):
-    """Homepage 'What we do': a grid of photo tiles, one per popular service."""
+# Service slug on the tiles -> slug used by town+service pages (service-areas/<town>/<slug>.html)
+TOWN_TILE_SLUGS = {
+    "general-repairs": "home-repairs", "painting": "interior-painting", "doors-and-locks": "door-repair",
+    "lights-and-fixtures": "light-fixtures-ceiling-fans",
+}
+
+
+def wwd_tiles(root, town=None):
+    """The 16 photo tiles. With a town, a tile links to that town's service page when one exists."""
     items = []
+    local = {x["slug"] for x in CITY_SERVICES if town and x["town"] == town}
     for name, ic, href, ph in WWD_TILES:
+        if town and href.startswith("services/"):
+            slug = href[len("services/"):-len(".html")]
+            loc = TOWN_TILE_SLUGS.get(slug, slug)
+            if loc in local:
+                href = f"service-areas/{town}/{loc}.html"
         photo = (f'<img class="svc-tile-photo" src="{root}{ph}" width="1320" height="812" loading="lazy" decoding="async" alt="">' if (ROOT / ph).exists()
                  else f'<span class="svc-tile-photo svc-tile-empty">{icon(ic)}</span>')
         items.append(f'        <li><a class="svc-tile" href="{root}{href}">{photo}'
                      f'<span class="svc-tile-bar"><span class="svc-tile-icon">{icon(ic)}</span>'
                      f'<span class="svc-tile-name">{esc(name)}</span><span class="svc-tile-go">{icon("i-arrow")}</span></span></a></li>')
+    return chr(10).join(items)
+
+
+def town_fix_grid(root, t):
+    """Town pages: the homepage service tiles, near the end of the page."""
+    return f"""
+
+  <section class="wwd wwd-town" aria-labelledby="fix-title">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="wwd-kicker">What we do</p>
+        <h2 id="fix-title">What we can fix for you</h2>
+        <p>Pick a service to see how we handle it in {esc(t['name'])}, or send us the whole list.</p>
+      </div>
+      <ul class="svc-tiles wwd-tiles">
+{wwd_tiles(root, t['slug'])}
+      </ul>
+    </div>
+  </section>"""
+
+
+def what_we_do(root):
+    """Homepage 'What we do': a grid of photo tiles, one per popular service."""
     return f"""  <section id="services" class="wwd" aria-labelledby="services-title">
     <div class="wrap">
       <div class="section-head center">
@@ -890,7 +926,7 @@ def what_we_do(root):
         <p>Pick a service to see how we do it, or send us the whole list. From a sticking door to a full honey-do list, one call covers it.</p>
       </div>
       <ul class="svc-tiles wwd-tiles">
-{chr(10).join(items)}
+{wwd_tiles(root)}
       </ul>
       <div class="section-foot center"><a class="btn btn-primary" href="{root}services.html">Browse all handyman services</a></div>
     </div>
@@ -2489,7 +2525,7 @@ def build_town(t):
       <div class="section-head"><h2 id="nearby-title">Nearby towns we serve</h2></div>
 {nearby}
     </div>
-  </section>
+  </section>{town_fix_grid(root, t)}
 
 {quote_block(root, f"Get a quote in {t['name']}", t["name"], town=t["name"])}"""
     title = t.get("seo_title") or f"{t['title']} | Home Repairs | Busy Beaver"
