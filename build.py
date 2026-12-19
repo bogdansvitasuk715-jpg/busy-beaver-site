@@ -335,8 +335,10 @@ def hero(root, h1, line, crumbs=None, trail=None, photo=None, alt="", pos="50% 5
 
 def page_hero(root, crumbs, h1, lede, eyebrow=None, bg=None, pos="50% 50%", overlay=None,
               size="md", actions=(ESTIMATE, CALL_NOW), side="", h1_html=None):
-    """Interior page header (kept for its callers): the shared hero with the page's own photo."""
-    return hero(root, h1, lede, crumbs=crumbs, photo=bg, pos=pos, h1_html=h1_html)
+    """Interior page header: the same blue full-width photo hero as the service and town pages."""
+    photo = bg if bg and (ROOT / bg).exists() else "images/pages/services.webp"
+    return svc_hero(root, h1, lede, crumb_trail(root, crumbs), eyebrow or "", photo, h1_html=h1_html,
+                    primary=actions[0] if actions else ("Get a Free Estimate", "#quote"))
 
 
 def aside_card(root):
@@ -1111,7 +1113,7 @@ def service_photo(slug):
     return "images/pages/home-hero.webp"
 
 
-def svc_hero(root, h1, line, trail, kicker, photo, variant="", credit="", h1_html=None):
+def svc_hero(root, h1, line, trail, kicker, photo, variant="", credit="", h1_html=None, buttons=True, primary=("Get a Free Estimate", "#quote")):
     """Service page top: full-width photo with a blue tint, breadcrumbs, kicker, headline, two buttons."""
     first, rest = short_line(line, limit=240)
     first = first or HERO_FALLBACK
@@ -1126,13 +1128,13 @@ def svc_hero(root, h1, line, trail, kicker, photo, variant="", credit="", h1_htm
     <img class="svc-hero-bg" src="{root}{photo}"{srcset} width="{w}" height="{hgt}" fetchpriority="high" alt="">{credit_html}
     <div class="wrap svc-hero-inner">
       <nav class="breadcrumb svc-crumbs" aria-label="Breadcrumb">{trail}</nav>
-      <p class="svc-kicker">{esc(kicker)}</p>
+      {f'<p class="svc-kicker">{esc(kicker)}</p>' if kicker else ""}
       <h1>{h1_html or esc(h1)}</h1>
-      <p class="svc-hero-line">{esc(first)}</p>
+      <p class="svc-hero-line">{esc(first)}</p>{f"""
       <div class="home-hero-actions">
-        <a class="btn btn-primary btn-lg" href="#quote">Get a Free Estimate</a>
+        <a class="btn btn-primary btn-lg" href="{primary[1]}">{esc(primary[0])}</a>
         <a class="btn btn-ghost btn-lg" href="tel:{PHONE_TEL}">{icon("i-phone")}{PHONE_DISPLAY}</a>
-      </div>
+      </div>""" if buttons else ""}
     </div>
   </div>{intro}"""
 
@@ -1611,7 +1613,7 @@ def build_post(post):
 """
     trail = (f'<a href="{root}index.html">Home</a> <span aria-hidden="true">/</span> <a href="{root}blog.html">Blog</a> '
              f'<span aria-hidden="true">/</span> <span aria-current="page">{esc(post["category"])}</span>')
-    main = hero(root, post["title"], post["summary"], trail=trail) + f"""
+    main = svc_hero(root, post["title"], post["summary"], trail, "Busy Beaver Blog", "images/pages/blog.webp") + f"""
 
   <section aria-label="Article">
     <div class="wrap">
@@ -2554,7 +2556,7 @@ def build_project(p):
     city = f'<li>{icon("i-pin")}{esc(p["city"])}, KY</li>' if p.get("city") else ""
     others = [y for y in PROJECTS if y["slug"] != p["slug"]][:3]
     main = page_hero(root, [("Our Work", f"{root}our-work.html"), (p["title"], "")], p["title"], p["summary"],
-                     eyebrow=f"Project · {p['service']}", size="sm", actions=(ESTIMATE, CALL_NOW)) + f"""
+                     eyebrow=f"Project · {p['service']}", bg=f"images/work/{p['image']}.webp", size="sm", actions=(ESTIMATE, CALL_NOW)) + f"""
 
   <section aria-labelledby="proj-about">
     <div class="wrap content-grid">
