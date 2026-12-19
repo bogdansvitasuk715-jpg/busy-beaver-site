@@ -12,7 +12,8 @@
       line: "Any Handyman Service",
       terms: "For new customers. Valid on repairs, installations and home improvement services.",
       summary: "$50 off first job (new customer)",
-      delaySeconds: 6
+      delaySeconds: 6,
+      holidayUntil: "2027-01-06"   // winter "Happy Holidays" look until this date, then the regular popup
     }
   };
 
@@ -57,6 +58,7 @@
   };
   if (!CONFIG.offer.enabled) document.querySelectorAll("[data-offer-only]").forEach(el => el.hidden = true);
   if (CONFIG.offer.enabled) {
+    if (offer && CONFIG.offer.holidayUntil && new Date() < new Date(CONFIG.offer.holidayUntil + "T00:00:00")) offer.classList.add("offer--holiday");
     document.querySelectorAll("[data-offer]").forEach(el => el.textContent = CONFIG.offer[el.dataset.offer]);
     document.querySelectorAll("[data-open-offer]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); offer.showModal(); }));
     const openOffer = () => { if (!document.querySelector("dialog[open]")) offer.showModal(); };
