@@ -1644,10 +1644,10 @@ def build_blog_hub():
   <section class="blog-intro" aria-labelledby="blog-intro-title">
     <div class="wrap blog-intro-grid">
       <div class="blog-intro-head">
-        <h2 id="blog-intro-title">The Busy Beaver Blog.</h2>
-        <p class="blog-intro-sub">Practical advice for a better home.</p>
+        <h2 id="blog-intro-title">The Busy Beaver Blog</h2>
+        <p class="blog-intro-sub">Expert Tips for a Better Home.</p>
       </div>
-      <p class="blog-intro-text">Discover practical home improvement tips, expert handyman advice, and simple maintenance solutions. From TV mounting and furniture assembly to home repairs and seasonal upkeep, we're here to help you keep your home looking and working its best.</p>
+      <p class="blog-intro-text">Discover helpful advice, practical repair guides, home maintenance tips, and inspiration for your next project. Whether you're tackling small repairs or planning bigger improvements, Busy Beaver Handyman is here to help you make your home more comfortable, functional, and beautiful.</p>
       <nav class="blog-filters" aria-label="Article categories">
         <ul>
           <li><button type="button" class="blog-filter is-active" data-filter="all" aria-pressed="true">All Articles</button></li>
