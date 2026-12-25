@@ -1855,3 +1855,9 @@
 @media (max-width: 640px) {
   .blog-intro-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Logo: beaver mascot logo back in header and footer ---------- */
+.logo img { height: 72px; width: auto; display: block; }
+.est-header .logo img { height: 52px; }
+@media (max-width: 980px) { .logo img { height: 64px; } }
+.footer-brand img { height: 110px; width: auto; display: block; }
